@@ -1,0 +1,210 @@
+{
+  "filas": [
+    {
+      "id": "cr01",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.7058,
+      "acierto": true,
+      "fuentes": [
+        "fisica_ox_05",
+        "fisica_ox_05",
+        "fisica_ox_08",
+        "fisica_ox_08"
+      ]
+    },
+    {
+      "id": "cr02",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.6687,
+      "acierto": true,
+      "fuentes": [
+        "fisica_ox_05",
+        "fisica_ox_05",
+        "fisica_ox_05",
+        "fisica_ox_05"
+      ]
+    },
+    {
+      "id": "cr03",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.7423,
+      "acierto": true,
+      "fuentes": [
+        "fisica_ox_03",
+        "fisica_ox_03",
+        "fisica_ox_03",
+        "fisica_ox_03"
+      ]
+    },
+    {
+      "id": "cr04",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.6371,
+      "acierto": true,
+      "fuentes": [
+        "fisica_ox_06",
+        "fisica_ox_06",
+        "fisica_ox_06",
+        "fisica_ox_06"
+      ]
+    },
+    {
+      "id": "cr05",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.7379,
+      "acierto": true,
+      "fuentes": [
+        "fisica_ox_08",
+        "fisica_ox_08",
+        "fisica_ox_08",
+        "fisica_ox_08"
+      ]
+    },
+    {
+      "id": "cr06",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.7087,
+      "acierto": true,
+      "fuentes": [
+        "fisica_ox_07",
+        "fisica_ox_07",
+        "fisica_ox_07",
+        "fisica_ox_07"
+      ]
+    },
+    {
+      "id": "cr07",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.6356,
+      "acierto": true,
+      "fuentes": [
+        "quimica_ox_01",
+        "quimica_ox_01",
+        "quimica_ox_01",
+        "quimica_ox_01"
+      ]
+    },
+    {
+      "id": "cr08",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.6838,
+      "acierto": true,
+      "fuentes": [
+        "quimica_ox_02",
+        "quimica_ox_02",
+        "quimica_ox_02",
+        "quimica_ox_02"
+      ]
+    },
+    {
+      "id": "cr09",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.6803,
+      "acierto": true,
+      "fuentes": [
+        "quimica_ox_03",
+        "fisica_ox_06",
+        "quimica_ox_03",
+        "quimica_ox_03"
+      ]
+    },
+    {
+      "id": "cr10",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.7709,
+      "acierto": true,
+      "fuentes": [
+        "quimica_04",
+        "quimica_05",
+        "quimica_04",
+        "quimica_04"
+      ]
+    },
+    {
+      "id": "cr11",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.7001,
+      "acierto": true,
+      "fuentes": [
+        "quimica_05",
+        "quimica_05",
+        "quimica_05",
+        "quimica_05"
+      ]
+    },
+    {
+      "id": "cr12",
+      "grupo": "con_respuesta",
+      "mejor_similitud": 0.7644,
+      "acierto": true,
+      "fuentes": [
+        "fisica_ox_02",
+        "fisica_ox_02",
+        "fisica_ox_02",
+        "fisica_ox_02"
+      ]
+    },
+    {
+      "id": "sr01",
+      "grupo": "sin_respuesta",
+      "mejor_similitud": 0.3953,
+      "acierto": null,
+      "fuentes": [
+        "historia_mexico_02",
+        "historia_mexico_02",
+        "fisica_ox_04",
+        "quimica_ox_03"
+      ]
+    },
+    {
+      "id": "sr02",
+      "grupo": "sin_respuesta",
+      "mejor_similitud": 0.4687,
+      "acierto": null,
+      "fuentes": [
+        "fisica_ox_05",
+        "quimica_ox_02",
+        "fisica_ox_05",
+        "fisica_ox_03"
+      ]
+    },
+    {
+      "id": "sr03",
+      "grupo": "sin_respuesta",
+      "mejor_similitud": 0.5102,
+      "acierto": null,
+      "fuentes": [
+        "quimica_ox_03",
+        "biologia_05",
+        "quimica_ox_03",
+        "fisica_ox_08"
+      ]
+    },
+    {
+      "id": "sr04",
+      "grupo": "sin_respuesta",
+      "mejor_similitud": 0.5285,
+      "acierto": null,
+      "fuentes": [
+        "quimica_ox_03",
+        "quimica_ox_03",
+        "quimica_ox_01",
+        "quimica_ox_03"
+      ]
+    },
+    {
+      "id": "sr05",
+      "grupo": "sin_respuesta",
+      "mejor_similitud": 0.51,
+      "acierto": null,
+      "fuentes": [
+        "quimica_ox_03",
+        "fisica_ox_06",
+        "quimica_ox_04",
+        "fisica_ox_08"
+      ]
+    }
+  ],
+  "min_positivos": 0.6356,
+  "max_negativos": 0.5285
+}

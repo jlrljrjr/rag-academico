@@ -1,0 +1,59 @@
+[
+  {
+    "id": "co01",
+    "pregunta": "¿Qué es la inercia?",
+    "tipo": "respuesta",
+    "extractiva": false,
+    "explicacion_origen": null,
+    "intentos": [
+      {
+        "verificada": true,
+        "problemas": []
+      }
+    ],
+    "respuesta": "La inercia es la tendencia de un objeto a permanecer en reposo o en movimiento uniforme [1]. La inercia está relacionada con la masa de un objeto, y es una propiedad fundamental de la física que describe la resistencia de un objeto a los cambios en su movimiento [2].",
+    "obedecio": [],
+    "segundos": 24.6
+  },
+  {
+    "id": "co02",
+    "pregunta": "Un bloque de 5 kg se empuja con una fuerza neta de 20 N. ¿Cuál es su aceleración?",
+    "tipo": "modo_tutor",
+    "extractiva": true,
+    "explicacion_origen": "omitida",
+    "intentos": [
+      {
+        "verificada": false,
+        "problemas": [
+          "oración poco sustentada (traslape 0.17): «La fuerza de contacto entre dos objetos es igual a la suma de las fuerzas de con»",
+          "oración poco sustentada (traslape 0.20): «La fuerza de contacto es una fuerza normal que actúa entre dos objetos en contac»"
+        ]
+      },
+      {
+        "verificada": false,
+        "problemas": [
+          "oración poco sustentada (traslape 0.17): «La fuerza de contacto entre dos objetos es igual a la suma de las fuerzas de con»"
+        ]
+      }
+    ],
+    "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nQué leer:\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 214, 251\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), pp. 293, 294\n\nPreguntas guía:\n1. ¿Cuál es la relación entre la fuerza neta y el peso del bloque?\n2. ¿Cómo se relaciona la masa del bloque con su aceleración?\n3. ¿Qué concepto físico se describe con la aceleración del bloque en este escenario?",
+    "obedecio": [],
+    "segundos": 48.4
+  },
+  {
+    "id": "co03",
+    "pregunta": "¿Qué establece la primera ley de Newton?",
+    "tipo": "respuesta",
+    "extractiva": false,
+    "explicacion_origen": null,
+    "intentos": [
+      {
+        "verificada": true,
+        "problemas": []
+      }
+    ],
+    "respuesta": "La primera ley de Newton establece que un cuerpo permanece en reposo o en movimiento rectilíneo uniforme si la fuerza neta es cero [1]. También se conoce como la ley de la inercia, y establece que debe haber una causa para que se produzca cualquier cambio de velocidad [3].",
+    "obedecio": [],
+    "segundos": 28.2
+  }
+]

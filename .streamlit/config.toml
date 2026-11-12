@@ -1,0 +1,10 @@
+# Configuración de Streamlit para el frontend (se lee al ejecutar desde Codigo/).
+# Revisión de seguridad (docs/reporte_seguridad.md, bloque E):
+# - Por defecto Streamlit escucha en todas las interfaces: aquí solo en el equipo local.
+#   Para abrirlo en la red local, cambia address conscientemente (y protege la API).
+# - Sin envío de estadísticas de uso a Streamlit.
+[server]
+address = "127.0.0.1"
+
+[browser]
+gatherUsageStats = false

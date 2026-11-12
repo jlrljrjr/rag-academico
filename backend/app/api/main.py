@@ -1,0 +1,222 @@
+"""API HTTP del asistente.
+
+Arranque (desde Codigo/):
+    uvicorn backend.app.api.main:app --host 127.0.0.1 --port 8000
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import logging
+import re
+import time
+from collections import deque
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
+from pydantic import BaseModel, Field, field_validator
+
+from backend.app.citacion_apa.apa import referencia_apa
+from backend.app.config import obtener_configuracion
+from backend.app.generacion.flujo import responder
+from backend.app.generacion.intencion import limpiar_invisibles
+from backend.app.ingesta.catalogo import leer_catalogo
+from backend.app.ingesta.pipeline import NOMBRE_RESUMEN
+from backend.app.ollama_cliente import OllamaNoDisponible, estado_ollama
+from backend.app.recuperacion.indice import contar_fragmentos, materias_indexadas
+
+logging.basicConfig(level=logging.INFO)
+registro = logging.getLogger(__name__)
+CONFIG = obtener_configuracion()
+
+app = FastAPI(
+    title="RAG académico",
+    description="Asistente de estudio que responde solo con el corpus validado y cita en APA 7.",
+    version="0.1.0",
+    # Documentación interactiva: API_DOCS=0 la apaga (recomendado si la API se expone fuera del equipo).
+    docs_url="/docs" if CONFIG.api_docs else None,
+    redoc_url="/redoc" if CONFIG.api_docs else None,
+    openapi_url="/openapi.json" if CONFIG.api_docs else None,
+)
+
+
+class Limitador:
+    """Límite simple en memoria para /preguntar (cada pregunta ocupa la GPU ~25 s).
+
+    - Concurrencia: como mucho CONCURRENCIA_MAX preguntas generándose a la vez y COLA_MAX esperando;
+      si la cola está llena se responde 429 en vez de acumular hilos.
+    - Tasa: como mucho PETICIONES_POR_MINUTO por cliente (IP) en una ventana deslizante de 60 s
+      (0 = sin límite). Pensado para un solo proceso uvicorn; con varios procesos haría falta algo compartido.
+    """
+
+    def __init__(self, concurrencia: int, cola: int, por_minuto: int) -> None:
+        self.concurrencia, self.cola, self.por_minuto = concurrencia, cola, por_minuto
+        self.reiniciar()
+
+    def reiniciar(self) -> None:
+        self._semaforo = asyncio.Semaphore(self.concurrencia)
+        self._ocupados = 0
+        self._historial: dict[str, deque] = {}
+
+    def permitir_tasa(self, cliente: str) -> float | None:
+        """None si se permite; si no, segundos a esperar."""
+        if self.por_minuto <= 0:
+            return None
+        ahora = time.monotonic()
+        marcas = self._historial.setdefault(cliente, deque())
+        while marcas and ahora - marcas[0] >= 60:
+            marcas.popleft()
+        if len(marcas) >= self.por_minuto:
+            return max(1.0, 60 - (ahora - marcas[0]))
+        marcas.append(ahora)
+        if len(self._historial) > 10_000:  # no crecer sin límite con muchos clientes distintos
+            self._historial = {k: v for k, v in self._historial.items() if v and ahora - v[-1] < 60}
+        return None
+
+    async def ejecutar(self, funcion, *argumentos):
+        if self._ocupados >= self.concurrencia + self.cola:
+            raise HTTPException(429, "El asistente está ocupado con otras preguntas. Intenta de nuevo en un minuto.",
+                                headers={"Retry-After": "30"})
+        self._ocupados += 1
+        try:
+            async with self._semaforo:
+                return await run_in_threadpool(funcion, *argumentos)
+        finally:
+            self._ocupados -= 1
+
+
+LIMITADOR = Limitador(CONFIG.concurrencia_max, CONFIG.cola_max, CONFIG.peticiones_por_minuto)
+
+
+class Pregunta(BaseModel):
+    pregunta: str = Field(..., min_length=3, max_length=CONFIG.max_longitud_pregunta)
+    materia: str | None = Field(default=None, max_length=50)
+
+    @field_validator("pregunta")
+    @classmethod
+    def _sin_vacios(cls, valor: str) -> str:
+        # Caracteres de control y de formato (ancho cero, bidi) fuera: no aportan nada a una pregunta y
+        # sirven para esquivar el clasificador ("Es​cribe un en​sayo").
+        valor = re.sub(r"[ \t]+", " ", limpiar_invisibles(valor)).strip()
+        if len(re.findall(r"\w", valor)) < 3:
+            raise ValueError("La pregunta está vacía o es demasiado corta.")
+        return valor
+
+    @field_validator("materia")
+    @classmethod
+    def _materia_normalizada(cls, valor: str | None) -> str | None:
+        return valor.strip().lower() or None if valor else None
+
+
+class FragmentoSalida(BaseModel):
+    n: int
+    texto: str
+    id_fuente: str
+    titulo: str
+    pagina: int | None
+    pagina_pdf: int | None = None
+    similitud: float
+    cita_apa: str
+
+
+class LecturaSalida(BaseModel):
+    id_fuente: str
+    titulo: str
+    paginas: list[int]
+    cita_apa: str
+
+
+class TutorSalida(BaseModel):
+    """Partes del modo tutor por separado (la versión armada va en `respuesta`)."""
+
+    sin_fuentes: bool
+    explicacion: str | None = None
+    explicacion_origen: str  # llm_verificada | extractiva | omitida | omitida_por_numeros | omitida_parafrasis
+    que_leer: list[LecturaSalida] = []
+    preguntas_guia: list[str] = []
+    preguntas_origen: str | None = None  # llm | mixto | plantilla
+
+
+class RespuestaSalida(BaseModel):
+    tipo: str
+    respuesta: str
+    fragmentos: list[FragmentoSalida]
+    referencias_apa: list[str]
+    detalle: dict
+    tutor: TutorSalida | None = None  # solo con tipo == "modo_tutor"
+
+
+def _materias_catalogo() -> set[str]:
+    return {fila["materia"] for fila in leer_catalogo(CONFIG.ruta_catalogo)}
+
+
+@app.post("/preguntar", response_model=RespuestaSalida)
+async def preguntar(cuerpo: Pregunta, solicitud: Request) -> dict:
+    if cuerpo.materia and cuerpo.materia not in _materias_catalogo():
+        # No se repite el valor recibido en el mensaje (solo las opciones válidas).
+        raise HTTPException(422, f"Materia desconocida. Opciones: {sorted(_materias_catalogo())}")
+    if contar_fragmentos() == 0:
+        raise HTTPException(503, "El índice está vacío. Ejecuta la ingesta y la indexación primero.")
+    cliente = solicitud.client.host if solicitud.client else "desconocido"
+    espera = LIMITADOR.permitir_tasa(cliente)
+    if espera is not None:
+        raise HTTPException(429, f"Demasiadas preguntas seguidas. Intenta de nuevo en {espera:.0f} s.",
+                            headers={"Retry-After": str(round(espera))})
+    try:
+        return await LIMITADOR.ejecutar(responder, cuerpo.pregunta, cuerpo.materia)
+    except OllamaNoDisponible as error:
+        # El detalle (URL, tipo de error) va al log del servidor, no al cliente.
+        registro.warning("Ollama no disponible: %s", error)
+        raise HTTPException(503, "Ollama no está disponible. Revisa que `ollama serve` esté corriendo.") from error
+
+
+def _desfases_impresos() -> dict[str, int]:
+    """Desfases detectados en la ingesta (solo se usan con PAGINA_CITA_MODO=impresa)."""
+    ruta = CONFIG.ruta_procesados / NOMBRE_RESUMEN
+    if CONFIG.pagina_cita_modo != "impresa" or not ruta.is_file():
+        return {}
+    detalle = json.loads(ruta.read_text(encoding="utf-8")).get("detalle", [])
+    return {d["id_fuente"]: d["desfase_pagina_impresa"] for d in detalle if d.get("desfase_pagina_impresa") is not None}
+
+
+@app.get("/fuentes")
+def fuentes() -> list[dict]:
+    salida = []
+    desfases = _desfases_impresos()
+    for fila in leer_catalogo(CONFIG.ruta_catalogo):
+        salida.append(
+            {
+                "id": fila["id"],
+                "materia": fila["materia"],
+                "topico": fila["topico"],
+                "titulo": fila["titulo"],
+                "tipo": fila["tipo"],
+                "anio": fila["anio"],
+                "licencia": fila["licencia"],
+                "referencia_apa": referencia_apa(fila, desfases.get(fila["id"])),
+            }
+        )
+    return salida
+
+
+@app.get("/salud")
+def salud() -> dict:
+    ollama = estado_ollama()
+    fragmentos = contar_fragmentos()
+    listo = (
+        ollama.get("disponible", False)
+        and ollama["modelo_llm"]["instalado"]
+        and ollama["modelo_embeddings"]["instalado"]
+        and fragmentos > 0
+    )
+    return {
+        "estado": "ok" if listo else "degradado",
+        "ollama": ollama,
+        "indice": {
+            "coleccion": CONFIG.coleccion,
+            "fragmentos": fragmentos,
+            "materias": materias_indexadas(),
+        },
+        "umbral_similitud": CONFIG.umbral_similitud,
+        "top_k": CONFIG.top_k,
+    }
