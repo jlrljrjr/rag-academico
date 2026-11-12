@@ -90,7 +90,7 @@ def referencia_apa(fila: dict[str, str], desfase_impreso: int | None = None) -> 
     return re.sub(r"\s+", " ", texto).strip()
 
 
-def cita_en_texto(fila: dict[str, str], pagina: int | None = None) -> str:
+def cita_en_texto(fila: dict[str, str], pagina: int | str | None = None) -> str:
     """Cita parentética: (Apellido, 2021, p. 345); 2 autores con 'y'; 3+ con 'et al.'."""
     autores = normalizar_autores(fila.get("autores", ""))
     if not autores:

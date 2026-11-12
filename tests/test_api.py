@@ -3,6 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.api import main
+from backend.app.ingesta.catalogo import leer_catalogo
 from backend.app.ollama_cliente import OllamaNoDisponible
 
 
@@ -103,7 +104,7 @@ def test_respuesta_sin_bloque_tutor_es_nulo(cliente, monkeypatch):
 
 def test_fuentes_incluye_referencia_apa(cliente):
     fuentes = cliente.get("/fuentes").json()
-    assert len(fuentes) == 31
+    assert len(fuentes) == len(leer_catalogo(main.CONFIG.ruta_catalogo))
     assert all(f["referencia_apa"] for f in fuentes)
 
 

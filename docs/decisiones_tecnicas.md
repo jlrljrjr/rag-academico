@@ -71,6 +71,17 @@ Detección del número impreso (`extraccion.py` + `pipeline._desfase_impreso`):
 - `pagina_impresa = pagina_pdf + desfase` (también para páginas sin número, como la primera de un
   artículo). Sin consenso → `pagina_impresa = None` y la cita usa la fórmula (respaldo).
 
+- **Respaldo intermedio por rango del catálogo** (`catalogo.plan_paginas`, `pipeline.procesar_fuente`).
+  Orden: (1) número impreso detectado; (2) si no hay y `paginas` es un rango interpretable (`26-41`,
+  `S1-S9`, guion normal o largo) con L páginas y el PDF tiene N hojas con N − L ∈ {0, 1, 2}, las
+  primeras N − L hojas se tratan como carátula (no generan fragmentos) y
+  `pagina_cita = inicio + (pagina_pdf − 1 − (N − L))`, conservando el prefijo (`"S4"`, por eso
+  `pagina_cita` puede ser texto); (3) cualquier otro caso y los capítulos de libro: la fórmula de siempre.
+  Cada fragmento lleva `origen_pagina` (`impresa`/`rango_catalogo`/`formula`) y el resumen de ingesta
+  añade `origen_pagina`, `hojas_caratula_excluidas` y `aviso_discrepancia_rango` (solo aviso cuando el
+  impreso detectado y el catálogo discrepan; no cambia la cita). Corrige geografia_mexico_01..04 y
+  fisica_04 (27–32). Con `PAGINA_CITA_MODO=formula` también se usa el rango, porque vive en `pagina_cita`.
+
 Verificación de punta a punta (búsqueda real en el índice → `_armar_fragmentos` → cita APA, comparada
 con el número que trae el PDF en esa página; dos casos además a ojo sobre la imagen renderizada):
 

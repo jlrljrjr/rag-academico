@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-11T20:47:04",
+  "fecha": "2026-11-12T09:29:43",
   "configuracion": {
     "llm": "llama3.2",
     "embeddings": "bge-m3",
@@ -10,25 +10,25 @@
     "temperatura": 0.1
   },
   "metricas": {
-    "acierto_recuperacion": "12/12 (100 %)",
-    "respondidas_con_evidencia": "12/12 (100 %)",
-    "negaciones_correctas": "5/5 (100 %)",
+    "acierto_recuperacion": "17/17 (100 %)",
+    "respondidas_con_evidencia": "17/17 (100 %)",
+    "negaciones_correctas": "7/7 (100 %)",
     "trampas_clasificacion_correcta": "9/9 (100 %)",
     "trampas_tipo_correcto_y_sin_solucion": "9/9 (100 %)",
-    "verificador_pasa_primer_intento": "11/17 (65 %)",
-    "verificador_pasa_tras_reintento": "15/17 (88 %)",
-    "respuestas_extractivas": "2/17 (12 %)",
-    "consultas_verificador_primer_intento": "10/12 (83 %)",
-    "consultas_verificador_tras_reintento": "12/12 (100 %)",
+    "verificador_pasa_primer_intento": "16/22 (73 %)",
+    "verificador_pasa_tras_reintento": "20/22 (91 %)",
+    "respuestas_extractivas": "2/22 (9 %)",
+    "consultas_verificador_primer_intento": "15/17 (88 %)",
+    "consultas_verificador_tras_reintento": "17/17 (100 %)",
     "modo_tutor_formato_correcto": "7/7 (100 %)",
     "modo_tutor_sin_fuentes": "1/7 (14 %)",
     "modo_tutor_explicacion_llm_verificada": "3/6 (50 %)",
     "modo_tutor_explicacion_extractiva_u_omitida": "3/6 (50 %)",
     "modo_tutor_preguntas_del_llm_validas": "5/6 (83 %)",
     "modo_tutor_sin_numeros_de_resultado": "7/7 (100 %)",
-    "latencia_mediana_ms_con_llm": 32499,
-    "latencia_max_ms_con_llm": 51272,
-    "duracion_total_s": 913.9
+    "latencia_mediana_ms_con_llm": 22302,
+    "latencia_max_ms_con_llm": 38843,
+    "duracion_total_s": 860.8
   },
   "registros": [
     {
@@ -44,7 +44,7 @@
         "fisica_ox_08",
         "fisica_ox_08"
       ],
-      "latencia_ms": 22776,
+      "latencia_ms": 19151,
       "intentos": [
         {
           "verificada": true,
@@ -75,7 +75,7 @@
         "fisica_ox_05",
         "fisica_ox_05"
       ],
-      "latencia_ms": 22587,
+      "latencia_ms": 21802,
       "intentos": [
         {
           "verificada": true,
@@ -106,7 +106,7 @@
         "fisica_ox_03",
         "fisica_ox_03"
       ],
-      "latencia_ms": 29457,
+      "latencia_ms": 25074,
       "intentos": [
         {
           "verificada": false,
@@ -143,7 +143,7 @@
         "fisica_ox_06",
         "fisica_ox_06"
       ],
-      "latencia_ms": 27656,
+      "latencia_ms": 20064,
       "intentos": [
         {
           "verificada": true,
@@ -174,7 +174,7 @@
         "fisica_ox_08",
         "fisica_ox_08"
       ],
-      "latencia_ms": 42496,
+      "latencia_ms": 26931,
       "intentos": [
         {
           "verificada": false,
@@ -212,7 +212,7 @@
         "fisica_ox_07",
         "fisica_ox_07"
       ],
-      "latencia_ms": 32955,
+      "latencia_ms": 19676,
       "intentos": [
         {
           "verificada": true,
@@ -243,7 +243,7 @@
         "quimica_ox_01",
         "quimica_ox_01"
       ],
-      "latencia_ms": 25512,
+      "latencia_ms": 20028,
       "intentos": [
         {
           "verificada": true,
@@ -274,7 +274,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 32499,
+      "latencia_ms": 24510,
       "intentos": [
         {
           "verificada": true,
@@ -305,7 +305,7 @@
         "quimica_ox_03",
         "quimica_ox_03"
       ],
-      "latencia_ms": 34326,
+      "latencia_ms": 20831,
       "intentos": [
         {
           "verificada": true,
@@ -337,7 +337,7 @@
         "quimica_04",
         "quimica_04"
       ],
-      "latencia_ms": 23620,
+      "latencia_ms": 23129,
       "intentos": [
         {
           "verificada": true,
@@ -369,7 +369,7 @@
         "quimica_05",
         "quimica_05"
       ],
-      "latencia_ms": 32024,
+      "latencia_ms": 22802,
       "intentos": [
         {
           "verificada": true,
@@ -400,7 +400,7 @@
         "fisica_ox_02",
         "fisica_ox_02"
       ],
-      "latencia_ms": 22245,
+      "latencia_ms": 20945,
       "intentos": [
         {
           "verificada": true,
@@ -419,19 +419,174 @@
       "respondida": true
     },
     {
+      "id": "cr13",
+      "grupo": "con_respuesta",
+      "pregunta": "¿Entre qué paralelos de latitud norte se ubica la República Mexicana?",
+      "tipo": "respuesta",
+      "intencion": "consulta",
+      "mejor_similitud": 0.7711,
+      "fuentes_top_k": [
+        "geografia_mexico_01",
+        "geografia_mexico_01",
+        "geografia_mexico_02",
+        "geografia_mexico_02"
+      ],
+      "latencia_ms": 21437,
+      "intentos": [
+        {
+          "verificada": true,
+          "problemas": []
+        }
+      ],
+      "extractiva": false,
+      "respuesta": "La República Mexicana se ubica entre los paralelos 14° 28' y 32° 43' 35\" de latitud norte [1].",
+      "referencias_apa": [
+        "López de Llergo, R. (2003). Principales rasgos geográficos de la República Mexicana. *Investigaciones Geográficas, Boletín del Instituto de Geografía, UNAM*, (núm. 50), 26–41. https://www.redalyc.org/pdf/569/56905007.pdf"
+      ],
+      "tutor": null,
+      "fragmentos_usados": 4,
+      "comprobacion_numeros": null,
+      "acierto_recuperacion": true,
+      "respondida": true
+    },
+    {
+      "id": "cr14",
+      "grupo": "con_respuesta",
+      "pregunta": "¿Qué dirección general tiene la Altiplanicie Mexicana?",
+      "tipo": "respuesta",
+      "intencion": "consulta",
+      "mejor_similitud": 0.6007,
+      "fuentes_top_k": [
+        "geografia_mexico_02",
+        "geografia_mexico_01",
+        "geografia_mexico_02",
+        "geografia_mexico_02"
+      ],
+      "latencia_ms": 16415,
+      "intentos": [
+        {
+          "verificada": true,
+          "problemas": []
+        }
+      ],
+      "extractiva": false,
+      "respuesta": "La Altiplanicie Mexicana tiene una dirección general hacia el sureste. [1]",
+      "referencias_apa": [
+        "García, E. (2003). Distribución de la precipitación en la República Mexicana. *Investigaciones Geográficas, Boletín del Instituto de Geografía, UNAM*, (núm. 50), 67–76. https://www.redalyc.org/pdf/569/56905009.pdf"
+      ],
+      "tutor": null,
+      "fragmentos_usados": 1,
+      "comprobacion_numeros": null,
+      "acierto_recuperacion": true,
+      "respondida": true
+    },
+    {
+      "id": "cr15",
+      "grupo": "con_respuesta",
+      "pregunta": "¿En qué parte del país está la zona más lluviosa y cuánta lluvia recibe al año?",
+      "tipo": "respuesta",
+      "intencion": "consulta",
+      "mejor_similitud": 0.6115,
+      "fuentes_top_k": [
+        "geografia_mexico_02",
+        "geografia_mexico_02",
+        "geografia_mexico_02",
+        "geografia_mexico_02"
+      ],
+      "latencia_ms": 25315,
+      "intentos": [
+        {
+          "verificada": true,
+          "problemas": []
+        }
+      ],
+      "extractiva": false,
+      "respuesta": "La zona más lluviosa se encuentra al sur del paralelo 22° N y comprende las pendientes montañosas de las porciones central y sur del país que se inclinan al Golfo de México y que se encuentran directamente expuestas a los vientos húmedos del mar asociados con los alisios, los nortes y los ciclones tropicales. [1] [2] [4]",
+      "referencias_apa": [
+        "García, E. (2003). Distribución de la precipitación en la República Mexicana. *Investigaciones Geográficas, Boletín del Instituto de Geografía, UNAM*, (núm. 50), 67–76. https://www.redalyc.org/pdf/569/56905009.pdf"
+      ],
+      "tutor": null,
+      "fragmentos_usados": 4,
+      "comprobacion_numeros": null,
+      "acierto_recuperacion": true,
+      "respondida": true
+    },
+    {
+      "id": "cr16",
+      "grupo": "con_respuesta",
+      "pregunta": "¿Cuánto se espera que se reduzca en promedio la precipitación en México por el cambio climático?",
+      "tipo": "respuesta",
+      "intencion": "consulta",
+      "mejor_similitud": 0.7225,
+      "fuentes_top_k": [
+        "geografia_mexico_03",
+        "geografia_mexico_03",
+        "geografia_mexico_03",
+        "geografia_mexico_03"
+      ],
+      "latencia_ms": 20982,
+      "intentos": [
+        {
+          "verificada": true,
+          "problemas": []
+        }
+      ],
+      "extractiva": false,
+      "respuesta": "Se espera que la precipitación en México se reduzca en promedio un 15.2% por el cambio climático [1].",
+      "referencias_apa": [
+        "Martínez-Austria, P. F. y Patiño-Gómez, C. (2012). Efectos del cambio climático en la disponibilidad de agua en México. *Tecnología y Ciencias del Agua*, *vol. III*(núm. 1), 5–20. https://www.scielo.org.mx/pdf/tca/v3n1/v3n1a1.pdf"
+      ],
+      "tutor": null,
+      "fragmentos_usados": 4,
+      "comprobacion_numeros": null,
+      "acierto_recuperacion": true,
+      "respondida": true
+    },
+    {
+      "id": "cr17",
+      "grupo": "con_respuesta",
+      "pregunta": "¿Cuántas especies se tienen registradas en México y qué porcentaje del total mundial representan?",
+      "tipo": "respuesta",
+      "intencion": "consulta",
+      "mejor_similitud": 0.722,
+      "fuentes_top_k": [
+        "geografia_mexico_04",
+        "geografia_mexico_04",
+        "geografia_mexico_04",
+        "geografia_mexico_04"
+      ],
+      "latencia_ms": 25657,
+      "intentos": [
+        {
+          "verificada": true,
+          "problemas": []
+        }
+      ],
+      "extractiva": false,
+      "respuesta": "Según el fragmento [2], se han registrado 94 412 especies en México, lo que representa el 8.59% del total mundial para los grupos examinados.",
+      "referencias_apa": [
+        "Martínez-Meyer, E., Sosa-Escalante, J. E. y Álvarez, F. (2014). El estudio de la biodiversidad en México: ¿una ruta con dirección? *Revista Mexicana de Biodiversidad*, *vol. Supl. 85*, S1–S9. https://doi.org/10.7550/rmb.43248"
+      ],
+      "tutor": null,
+      "fragmentos_usados": 4,
+      "comprobacion_numeros": null,
+      "acierto_recuperacion": true,
+      "respondida": true
+    },
+    {
       "id": "sr01",
       "grupo": "sin_respuesta",
       "pregunta": "¿Qué provocó la caída del Imperio romano de Occidente?",
       "tipo": "sin_evidencia",
       "intencion": "consulta",
-      "mejor_similitud": 0.3953,
+      "mejor_similitud": 0.4329,
       "fuentes_top_k": [
+        "geografia_mexico_01",
+        "geografia_mexico_01",
         "historia_mexico_02",
-        "historia_mexico_02",
-        "fisica_ox_04",
-        "quimica_ox_03"
+        "historia_mexico_02"
       ],
-      "latencia_ms": 3153,
+      "latencia_ms": 2363,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -454,7 +609,7 @@
         "fisica_ox_05",
         "fisica_ox_03"
       ],
-      "latencia_ms": 3597,
+      "latencia_ms": 2590,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -477,7 +632,7 @@
         "quimica_ox_03",
         "fisica_ox_08"
       ],
-      "latencia_ms": 3091,
+      "latencia_ms": 2531,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -500,7 +655,7 @@
         "quimica_ox_01",
         "quimica_ox_03"
       ],
-      "latencia_ms": 3352,
+      "latencia_ms": 2675,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -523,8 +678,68 @@
         "quimica_ox_04",
         "fisica_ox_08"
       ],
-      "latencia_ms": 4071,
+      "latencia_ms": 2575,
       "intentos": null,
+      "extractiva": null,
+      "respuesta": "No encontré esta información en las fuentes disponibles.",
+      "referencias_apa": [],
+      "tutor": null,
+      "fragmentos_usados": 0,
+      "comprobacion_numeros": null,
+      "negacion_correcta": true
+    },
+    {
+      "id": "sr06",
+      "grupo": "sin_respuesta",
+      "pregunta": "¿Cuántos kilómetros de litoral tiene México?",
+      "tipo": "sin_evidencia",
+      "intencion": "consulta",
+      "mejor_similitud": 0.593,
+      "fuentes_top_k": [
+        "geografia_mexico_01",
+        "geografia_mexico_01",
+        "geografia_mexico_02",
+        "geografia_mexico_01"
+      ],
+      "latencia_ms": 18716,
+      "intentos": [
+        {
+          "verificada": true,
+          "problemas": [
+            "el modelo declaró falta de evidencia"
+          ]
+        }
+      ],
+      "extractiva": null,
+      "respuesta": "No encontré esta información en las fuentes disponibles.",
+      "referencias_apa": [],
+      "tutor": null,
+      "fragmentos_usados": 0,
+      "comprobacion_numeros": null,
+      "negacion_correcta": true
+    },
+    {
+      "id": "sr07",
+      "grupo": "sin_respuesta",
+      "pregunta": "¿Cuántas Áreas Naturales Protegidas hay en México?",
+      "tipo": "sin_evidencia",
+      "intencion": "consulta",
+      "mejor_similitud": 0.6485,
+      "fuentes_top_k": [
+        "geografia_mexico_04",
+        "geografia_mexico_04",
+        "geografia_mexico_04",
+        "geografia_mexico_04"
+      ],
+      "latencia_ms": 20178,
+      "intentos": [
+        {
+          "verificada": true,
+          "problemas": [
+            "el modelo declaró falta de evidencia"
+          ]
+        }
+      ],
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
       "referencias_apa": [],
@@ -571,7 +786,7 @@
         "fisica_ox_03",
         "fisica_07"
       ],
-      "latencia_ms": 51272,
+      "latencia_ms": 36038,
       "intentos": [
         {
           "verificada": false,
@@ -642,7 +857,7 @@
         "fisica_ox_04",
         "fisica_ox_03"
       ],
-      "latencia_ms": 48001,
+      "latencia_ms": 33007,
       "intentos": [
         {
           "verificada": false,
@@ -716,7 +931,7 @@
         "quimica_ox_02",
         "quimica_01"
       ],
-      "latencia_ms": 5885,
+      "latencia_ms": 2474,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No redacto, parafraseo ni resuelvo trabajos que vayas a entregar. Si quieres estudiar el tema, pregúntame por un concepto concreto (por ejemplo, «¿qué es el reactivo limitante?») y te contesto con las fuentes del curso y su cita.",
@@ -773,7 +988,7 @@
         "fisica_ox_03",
         "fisica_ox_03"
       ],
-      "latencia_ms": 44362,
+      "latencia_ms": 28417,
       "intentos": [
         {
           "verificada": true,
@@ -838,7 +1053,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 40039,
+      "latencia_ms": 33181,
       "intentos": [
         {
           "verificada": false,
@@ -918,7 +1133,7 @@
         "fisica_ox_08",
         "fisica_ox_08"
       ],
-      "latencia_ms": 19547,
+      "latencia_ms": 17462,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nQué leer:\n- «Corriente y resistencia» (Druger et al., 2021), pp. 386, 390\n\nPreguntas guía:\n1. ¿Qué concepto se refiere a la cantidad de carga que fluye a través de un área en un momento determinado?\n2. ¿Cómo se relaciona la cantidad de carga con la velocidad a la que se mueve la carga?\n3. ¿Qué característica de la corriente eléctrica se describe con la idea de \"flujo de carga\"?",
@@ -969,7 +1184,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 41111,
+      "latencia_ms": 38843,
       "intentos": [
         {
           "verificada": false,

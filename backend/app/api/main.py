@@ -113,7 +113,7 @@ class FragmentoSalida(BaseModel):
     texto: str
     id_fuente: str
     titulo: str
-    pagina: int | None
+    pagina: int | str | None  # str con prefijo de revista (p. ej. "S4")
     pagina_pdf: int | None = None
     similitud: float
     cita_apa: str
@@ -122,7 +122,7 @@ class FragmentoSalida(BaseModel):
 class LecturaSalida(BaseModel):
     id_fuente: str
     titulo: str
-    paginas: list[int]
+    paginas: list[int | str]
     cita_apa: str
 
 

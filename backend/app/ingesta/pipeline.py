@@ -13,7 +13,15 @@ from collections import Counter
 from pathlib import Path
 
 from backend.app.config import obtener_configuracion
-from backend.app.ingesta.catalogo import es_capitulo_openstax, leer_catalogo, pagina_cita_formula
+from backend.app.ingesta.catalogo import (
+    ORIGEN_IMPRESA,
+    ORIGEN_RANGO,
+    PlanPaginas,
+    es_capitulo_openstax,
+    leer_catalogo,
+    pagina_cita_formula,
+    plan_paginas,
+)
 from backend.app.ingesta.extraccion import extraer_documento
 from backend.app.ingesta.fragmentado import fragmentar_parrafos
 
@@ -44,13 +52,37 @@ def _desfase_impreso(paginas) -> int | None:
     return desfase
 
 
+def _aviso_discrepancia(plan: PlanPaginas, desfase: int, hojas_pdf: int) -> str | None:
+    """Compara el número impreso detectado con el rango del catálogo (solo aviso, no cambia la cita)."""
+    if plan.longitud is None:
+        return None
+    sobrantes = hojas_pdf - plan.longitud
+    primera, ultima = 1 + desfase, hojas_pdf + desfase
+    rango = f"{plan.prefijo}{plan.inicio}-{plan.prefijo}{plan.inicio + plan.longitud - 1}"
+    if 0 <= sobrantes <= 2:
+        esperado = plan.inicio - 1 - sobrantes
+        if desfase != esperado:
+            return f"impresa {primera}-{ultima} (desfase {desfase}) vs catálogo {rango} (desfase esperado {esperado})"
+    elif ultima < plan.inicio or primera > plan.inicio + plan.longitud - 1:
+        return f"impresa {primera}-{ultima} fuera del catálogo {rango} (N={hojas_pdf}, L={plan.longitud})"
+    return None
+
+
 def procesar_fuente(fila: dict[str, str], ruta_corpus: Path, tamano: int, traslape: int) -> tuple[list[dict], dict]:
     ruta_pdf = ruta_corpus / fila["archivo"]
     openstax = es_capitulo_openstax(fila)
     documento = extraer_documento(ruta_pdf, es_openstax=openstax)
     desfase = _desfase_impreso(documento.paginas)
+    hojas_pdf = len(documento.paginas)
+    plan = plan_paginas(fila, hojas_pdf)
+    # Orden de preferencia: (1) número impreso detectado, (2) rango del catálogo, (3) fórmula.
+    origen = ORIGEN_IMPRESA if desfase is not None else plan.origen
+    caratulas = plan.caratulas if origen == ORIGEN_RANGO else 0
+    aviso = _aviso_discrepancia(plan, desfase, hojas_pdf) if desfase is not None else None
     fragmentos = []
     for pagina in documento.paginas:
+        if pagina.numero <= caratulas:
+            continue
         for indice, texto in enumerate(fragmentar_parrafos(pagina.parrafos, tamano, traslape)):
             fragmentos.append(
                 {
@@ -60,16 +92,22 @@ def procesar_fuente(fila: dict[str, str], ruta_corpus: Path, tamano: int, trasla
                     "topico": fila["topico"],
                     "titulo": fila["titulo"],
                     "pagina_pdf": pagina.numero,
-                    "pagina_cita": pagina_cita_formula(fila, pagina.numero),
+                    "pagina_cita": plan.pagina_cita(fila, pagina.numero) if origen == ORIGEN_RANGO else pagina_cita_formula(fila, pagina.numero),
                     "pagina_impresa": pagina.numero + desfase if desfase is not None else None,
+                    "origen_pagina": origen,
                     "texto": texto,
                 }
             )
     estadistica = {
         "id_fuente": fila["id"],
-        "paginas": len(documento.paginas),
+        "paginas": hojas_pdf,
         "fragmentos": len(fragmentos),
         "desfase_pagina_impresa": desfase,
+        "origen_pagina": origen,
+        "rango_catalogo": fila.get("paginas", ""),
+        "longitud_rango": plan.longitud,
+        "hojas_caratula_excluidas": caratulas,
+        "aviso_discrepancia_rango": aviso,
         "secciones_excluidas": documento.secciones_excluidas,
         "recuadros_excluidos": len(documento.recuadros_excluidos),
         "paginas_con_numero_impreso": sum(
@@ -102,6 +140,8 @@ def ejecutar_ingesta(materias: set[str] | None = None) -> dict:
         todos.extend(fragmentos)
         estadisticas.append(estadistica)
         print(f"  {fila['id']}: {estadistica['paginas']} págs → {estadistica['fragmentos']} fragmentos")
+        if estadistica["aviso_discrepancia_rango"]:
+            print(f"    AVISO {fila['id']}: {estadistica['aviso_discrepancia_rango']}")
 
     config.ruta_procesados.mkdir(parents=True, exist_ok=True)
     with open(config.ruta_procesados / NOMBRE_ARCHIVO_FRAGMENTOS, "w", encoding="utf-8") as salida:

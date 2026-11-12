@@ -48,11 +48,18 @@ MENSAJE_NO_ACADEMICA = (
 PREGUNTAS_GUIA_GENERICAS = tutor.PREGUNTAS_GUIA_GENERICAS
 
 
-def pagina_para_cita(metadatos: dict) -> int | None:
+def pagina_para_cita(metadatos: dict) -> int | str | None:
     """Página que se muestra en la cita según PAGINA_CITA_MODO (formula | impresa)."""
     if obtener_configuracion().pagina_cita_modo == "impresa" and metadatos.get("pagina_impresa"):
         return metadatos["pagina_impresa"]
     return metadatos.get("pagina_cita")
+
+
+def _clave_pagina(pagina: int | str) -> tuple[str, int]:
+    """Orden natural: "S2" antes de "S10"; las páginas sin prefijo (enteros) primero."""
+    texto = str(pagina)
+    prefijo = texto.rstrip("0123456789")
+    return prefijo, int(texto[len(prefijo):] or 0)
 
 
 def _desfase(metadatos: dict) -> int | None:
@@ -97,7 +104,7 @@ def _referencias(fragmentos: list[dict], numeros: set[int] | None = None) -> lis
 
 def que_leer(fragmentos: list[dict]) -> list[dict]:
     """Parte (b) del modo tutor: fuentes y páginas de los fragmentos recuperados, sin LLM."""
-    paginas: OrderedDict[str, list[int]] = OrderedDict()
+    paginas: OrderedDict[str, list[int | str]] = OrderedDict()
     for f in fragmentos:
         paginas.setdefault(f["id_fuente"], [])
         if f["pagina"] is not None and f["pagina"] not in paginas[f["id_fuente"]]:
@@ -105,7 +112,7 @@ def que_leer(fragmentos: list[dict]) -> list[dict]:
     lecturas = []
     for id_fuente, lista in paginas.items():
         fila = _fila(id_fuente)
-        lista.sort()
+        lista.sort(key=_clave_pagina)
         cita = cita_en_texto(fila).strip("()")
         prefijo = "p." if len(lista) == 1 else "pp."
         texto = f"«{fila.get('titulo', id_fuente)}» ({cita})"

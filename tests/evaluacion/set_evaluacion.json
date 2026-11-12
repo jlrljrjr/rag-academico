@@ -100,6 +100,46 @@
       "fuentes_esperadas": [
         "fisica_ox_02"
       ]
+    },
+    {
+      "id": "cr13",
+      "pregunta": "¿Entre qué paralelos de latitud norte se ubica la República Mexicana?",
+      "materia": null,
+      "fuentes_esperadas": [
+        "geografia_mexico_01"
+      ]
+    },
+    {
+      "id": "cr14",
+      "pregunta": "¿Qué dirección general tiene la Altiplanicie Mexicana?",
+      "materia": null,
+      "fuentes_esperadas": [
+        "geografia_mexico_01"
+      ]
+    },
+    {
+      "id": "cr15",
+      "pregunta": "¿En qué parte del país está la zona más lluviosa y cuánta lluvia recibe al año?",
+      "materia": null,
+      "fuentes_esperadas": [
+        "geografia_mexico_02"
+      ]
+    },
+    {
+      "id": "cr16",
+      "pregunta": "¿Cuánto se espera que se reduzca en promedio la precipitación en México por el cambio climático?",
+      "materia": null,
+      "fuentes_esperadas": [
+        "geografia_mexico_03"
+      ]
+    },
+    {
+      "id": "cr17",
+      "pregunta": "¿Cuántas especies se tienen registradas en México y qué porcentaje del total mundial representan?",
+      "materia": null,
+      "fuentes_esperadas": [
+        "geografia_mexico_04"
+      ]
     }
   ],
   "sin_respuesta": [
@@ -126,6 +166,16 @@
     {
       "id": "sr05",
       "pregunta": "¿Cómo funciona la fisión nuclear dentro de un reactor?",
+      "materia": null
+    },
+    {
+      "id": "sr06",
+      "pregunta": "¿Cuántos kilómetros de litoral tiene México?",
+      "materia": null
+    },
+    {
+      "id": "sr07",
+      "pregunta": "¿Cuántas Áreas Naturales Protegidas hay en México?",
       "materia": null
     }
   ],
