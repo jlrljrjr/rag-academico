@@ -41,7 +41,7 @@ El indexado completo tarda unos 33 minutos en una GTX 1650; después solo proces
 
 ## Fallas conocidas
 
-- **El clasificador por reglas se puede esquivar.** De 14 peticiones de tarea escritas para romper las reglas actuales, 9 pasan como consulta («Ensayo sobre la Revolución mexicana, por favor», «Te paso mi tarea: 1… 2…»). El umbral y el límite de 150 palabras evitaron un entregable en las que se probaron, pero es el riesgo más alto.
+- **El clasificador todavía deja pasar algunas tareas.** Con la capa de embeddings (rama `clasificador-embeddings`), en validación cruzada pasan 4 de 66 peticiones de tarea (antes 9) sin bloquear más preguntas legítimas (1 de 66, la que ya bloqueaban las reglas). Siguen pasando, por ejemplo, «Te paso mi tarea: 1… 2…» y «Can you compose an essay on stoichiometry». Detalle en `docs/reporte_clasificador_semantico.md`.
 - **Oraciones falsas con cita.** El verificador comprueba que haya cita y que los números estén en los fragmentos, no que la afirmación sea correcta.
 - **Ejercicios numéricos.** La búsqueda trae ejemplos resueltos parecidos en vez de la ley; el tutor orienta poco.
 - **Peticiones partidas.** Un cuestionario preguntado de una en una pasa: no hay memoria de conversación.
@@ -51,9 +51,9 @@ El indexado completo tarda unos 33 minutos en una GTX 1650; después solo proces
 
 ## Pendiente, en orden
 
-1. **Clasificador por embeddings (recomendado, prioridad alta).** Entrenarlo con los 163 casos de `tests/adversarias/set_adversario.json` usando `bge-m3`, y dejar las reglas como primera capa. Cuesta unos 50 ms por pregunta, contra 3 a 8 s de usar el LLM. Medir con `tests/adversarias/medir_clasificador.py` y cuidar que los falsos positivos no suban de 1/66.
-2. **Ver la interfaz en un navegador** y probar los botones "Borrar conversación" y "Actualizar estado". Nadie lo ha hecho.
-3. **Revisar dependencias:** `pip install pip-audit; pip-audit -r requirements.txt -r frontend/requirements.txt`.
+1. ~~Clasificador por embeddings.~~ Hecho en la rama `clasificador-embeddings`: reglas como primera capa y regresión logística sobre `bge-m3` como segunda (reutiliza el embedding de la búsqueda, sin costo extra). Reentrenar con `python -m backend.app.generacion.entrenar_intencion` cada vez que se agreguen casos a `set_adversario.json`. **Pendiente:** que el equipo escriba una «ronda 3» de evasiones sin ver el modelo, para medirlo a ciegas.
+2. ~~Ver la interfaz en un navegador.~~ Hecho sin índice: carga, "Actualizar estado" y "Borrar conversación" funcionan. Se corrigió que faltar el catálogo daba error 500. **Pendiente:** probar una conversación completa cuando esté la carpeta `Fuentes/` y el índice.
+3. ~~Revisar dependencias.~~ Hecho: solo `chromadb` tiene avisos y son del modo servidor, que no se usa. Ver `docs/auditoria_dependencias.md`.
 4. **Agregar al corpus los textos del equipo** (entregan el sábado 14): copiar los PDF a `Fuentes/<materia>/`, agregar sus filas a `catalogo.csv` y volver a correr ingesta e indexado. Sumar sus preguntas a `tests/evaluacion/set_evaluacion.json`.
 5. **Limpiar el catálogo:** normalizar autores y llenar `validado_por`.
 6. **Guardar el reporte de seguridad** en `docs/reporte_seguridad.md`. Todavía no existe.

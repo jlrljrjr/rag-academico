@@ -105,3 +105,13 @@ def test_fuentes_incluye_referencia_apa(cliente):
     fuentes = cliente.get("/fuentes").json()
     assert len(fuentes) == 31
     assert all(f["referencia_apa"] for f in fuentes)
+
+
+def test_sin_catalogo_da_503_con_mensaje_claro(monkeypatch, tmp_path):
+    monkeypatch.setattr(main, "CONFIG", main.CONFIG.__class__(**{**main.CONFIG.__dict__, "ruta_catalogo": tmp_path / "no_existe.csv"}))
+    cliente = TestClient(main.app)
+    respuesta = cliente.get("/fuentes")
+    assert respuesta.status_code == 503
+    assert "catálogo de fuentes" in respuesta.json()["detail"]
+    respuesta = cliente.post("/preguntar", json={"pregunta": "¿Qué es la inercia?", "materia": "fisica"})
+    assert respuesta.status_code == 503

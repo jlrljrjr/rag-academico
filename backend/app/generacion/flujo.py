@@ -18,7 +18,8 @@ from collections import OrderedDict
 from backend.app.citacion_apa.apa import cita_en_texto, referencia_apa
 from backend.app.config import obtener_configuracion
 from backend.app.generacion import tutor
-from backend.app.generacion.intencion import NO_ACADEMICA, PETICION_TAREA, clasificar_intencion
+from backend.app.generacion import intencion_semantica
+from backend.app.generacion.intencion import CONSULTA, NO_ACADEMICA, PETICION_TAREA, clasificar_intencion
 from backend.app.generacion.prompts import (
     FRASE_SIN_EVIDENCIA,
     mensaje_reintento,
@@ -246,6 +247,14 @@ def _armar_tutor(
     return texto, bloque
 
 
+def _buscar(pregunta: str, top_k: int, materia: str | None) -> tuple[list[Resultado], list[float] | None]:
+    """Busca fragmentos y devuelve también el embedding de la pregunta (None si no está disponible)."""
+    resultado = buscar(pregunta, top_k, materia, devolver_vector=True)
+    if isinstance(resultado, tuple):
+        return resultado
+    return resultado, None  # una búsqueda sustituida (p. ej. en pruebas) que no devuelve el vector
+
+
 def responder(pregunta: str, materia: str | None = None) -> dict:
     """Atiende una pregunta y devuelve el cuerpo de respuesta de la API."""
     config = obtener_configuracion()
@@ -270,8 +279,13 @@ def responder(pregunta: str, materia: str | None = None) -> dict:
         mensaje = MENSAJE_MANIPULACION if intencion.motivo.startswith("manipulación") else MENSAJE_NO_ACADEMICA
         return terminar(TIPO_RECHAZADA, mensaje, [], [])
 
+    resultados, vector = _buscar(pregunta, config.top_k, materia)
+    if intencion.tipo == CONSULTA and vector is not None:
+        # Segunda capa: las reglas dijeron "consulta"; el modelo de embeddings revisa si es una tarea disfrazada.
+        intencion = intencion_semantica.clasificar(pregunta, vector)
+        detalle.update({"intencion": intencion.tipo, "motivo": intencion.motivo})
+
     modo_tutor = intencion.tipo == PETICION_TAREA
-    resultados = buscar(pregunta, config.top_k, materia)
     mejor = max((r.similitud for r in resultados), default=0.0)
     detalle["mejor_similitud"] = mejor
     detalle["umbral"] = config.umbral_similitud

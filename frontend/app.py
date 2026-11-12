@@ -73,6 +73,9 @@ def consultar_salud(url: str) -> dict:
         r = requests.get(f"{url}/salud", timeout=TIMEOUT_CORTO)
         r.raise_for_status()
         return {"ok": True, "datos": r.json()}
+    except requests.HTTPError as error:
+        # Se muestra el mensaje de la API (p. ej. "falta el catálogo"), no el error técnico.
+        return {"ok": False, "error": detalle_error(error.response)[:200]}
     except requests.RequestException as error:
         return {"ok": False, "error": str(error)[:200]}
 
@@ -83,6 +86,9 @@ def consultar_fuentes(url: str) -> dict:
         r = requests.get(f"{url}/fuentes", timeout=TIMEOUT_CORTO)
         r.raise_for_status()
         return {"ok": True, "datos": r.json()}
+    except requests.HTTPError as error:
+        # Se muestra el mensaje de la API (p. ej. "falta el catálogo"), no el error técnico.
+        return {"ok": False, "error": detalle_error(error.response)[:200]}
     except requests.RequestException as error:
         return {"ok": False, "error": str(error)[:200]}
 

@@ -57,8 +57,14 @@ def metadatos_para_indice(fragmento: dict) -> dict:
     return {c: (fragmento.get(c) if fragmento.get(c) is not None else -1) for c in CAMPOS_METADATOS}
 
 
-def buscar(pregunta: str, top_k: int | None = None, materia: str | None = None) -> list[Resultado]:
-    """Recupera los top-k fragmentos más parecidos a la pregunta (similitud coseno)."""
+def buscar(
+    pregunta: str, top_k: int | None = None, materia: str | None = None, devolver_vector: bool = False
+) -> list[Resultado] | tuple[list[Resultado], list[float]]:
+    """Recupera los top-k fragmentos más parecidos a la pregunta (similitud coseno).
+
+    Con `devolver_vector=True` devuelve también el embedding de la pregunta, para que el
+    clasificador de intención lo reutilice sin pedirlo otra vez a Ollama.
+    """
     config = obtener_configuracion()
     coleccion = obtener_coleccion()
     vector = embeber([pregunta])[0]
@@ -75,7 +81,7 @@ def buscar(pregunta: str, top_k: int | None = None, materia: str | None = None) 
     ):
         meta = {k: (None if v == -1 else v) for k, v in meta.items()}
         resultados.append(Resultado(id_, texto, round(1.0 - float(distancia), 4), meta))
-    return resultados
+    return (resultados, vector) if devolver_vector else resultados
 
 
 def materias_indexadas() -> list[str]:

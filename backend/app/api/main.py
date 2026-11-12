@@ -146,8 +146,23 @@ class RespuestaSalida(BaseModel):
     tutor: TutorSalida | None = None  # solo con tipo == "modo_tutor"
 
 
+MENSAJE_SIN_CATALOGO = (
+    "No se encontró el catálogo de fuentes (catalogo.csv). Copia la carpeta Fuentes junto al repositorio "
+    "o revisa RUTA_CORPUS / RUTA_CATALOGO en config/.env."
+)
+
+
+def _catalogo() -> list[dict[str, str]]:
+    """Filas del catálogo; si falta el archivo, un 503 con un mensaje claro (no un error 500)."""
+    try:
+        return leer_catalogo(CONFIG.ruta_catalogo)
+    except FileNotFoundError as error:
+        registro.warning("Catálogo no encontrado: %s", CONFIG.ruta_catalogo)
+        raise HTTPException(503, MENSAJE_SIN_CATALOGO) from error
+
+
 def _materias_catalogo() -> set[str]:
-    return {fila["materia"] for fila in leer_catalogo(CONFIG.ruta_catalogo)}
+    return {fila["materia"] for fila in _catalogo()}
 
 
 @app.post("/preguntar", response_model=RespuestaSalida)
@@ -183,7 +198,7 @@ def _desfases_impresos() -> dict[str, int]:
 def fuentes() -> list[dict]:
     salida = []
     desfases = _desfases_impresos()
-    for fila in leer_catalogo(CONFIG.ruta_catalogo):
+    for fila in _catalogo():
         salida.append(
             {
                 "id": fila["id"],
