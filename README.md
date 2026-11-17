@@ -14,7 +14,7 @@ de reglas y no hace la tarea: si le piden redactar un trabajo o resolver un ejer
 ## Estructura
 
 ```
-Codigo/
+02_rag_academico/
 ├── backend/app/
 │   ├── config.py            # Lee config/.env
 │   ├── ollama_cliente.py    # /api/embed, /api/chat, /api/tags de Ollama
@@ -35,9 +35,9 @@ Codigo/
 
 - Windows 11 / Python 3.13 (probado con 3.13.0).
 - [Ollama](https://ollama.com) 0.33 o superior con los modelos `llama3.2` y `bge-m3`.
-- El corpus en `../Fuentes` (carpeta hermana de `Codigo/`) con `catalogo.csv`.
+- El corpus en `../Fuentes` (carpeta hermana de la del repositorio) con `catalogo.csv`.
 
-## Instalación (PowerShell, desde `Codigo/`)
+## Instalación (PowerShell, desde la raíz del repositorio)
 
 ```powershell
 py -3.13 -m venv .venv
@@ -53,7 +53,7 @@ ollama serve      # solo si el servidor de Ollama no está corriendo ya
 ## Construir el índice
 
 ```powershell
-# 1) PDF → fragmentos limpios (≈10 s para las 31 fuentes)
+# 1) PDF → fragmentos limpios (≈20 s para las 16 fuentes actuales)
 .\.venv\Scripts\python.exe -m backend.app.ingesta.pipeline
 
 # 2) Fragmentos → embeddings bge-m3 → ChromaDB (idempotente; solo embebe lo nuevo o cambiado)

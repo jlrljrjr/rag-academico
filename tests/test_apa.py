@@ -103,6 +103,20 @@ def test_referencia_capitulo_con_paginas_impresas():
     assert "(pp. 61–116)" in referencia_apa(CAPITULO, desfase_impreso=60)
 
 
+def test_referencia_libro_completo():
+    libro = {
+        "tipo": "libro",
+        "autores": "Ramírez Granados, Gabriela Saraith; Enríquez Barajas, María Isabel Olimpia",
+        "anio": "2024",
+        "titulo": "Libro de texto para la asignatura de Biología 1",
+        "revista_o_editorial": "Colegio de Ciencias y Humanidades, UNAM",
+    }
+    assert referencia_apa(libro) == (
+        "Ramírez Granados, G. S. y Enríquez Barajas, M. I. O. (2024). "
+        "*Libro de texto para la asignatura de Biología 1*. Colegio de Ciencias y Humanidades, UNAM."
+    )
+
+
 def test_sin_anio_usa_sf():
     assert "(s. f.)" in referencia_apa(dict(ARTICULO, anio=""))
 

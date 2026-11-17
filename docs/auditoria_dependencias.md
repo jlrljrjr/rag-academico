@@ -9,7 +9,9 @@ pip-audit -r requirements.txt -r frontend/requirements.txt
 
 ## Resultado
 
-Solo un paquete con vulnerabilidades conocidas: **chromadb 1.5.9** (5 avisos, sin versión corregida publicada).
+Solo un paquete con vulnerabilidades conocidas: **chromadb 1.5.9**, con 4 vulnerabilidades distintas y sin
+versión corregida publicada. `pip-audit` imprime 5 líneas porque repite una (PYSEC-2026-311 sale dos veces).
+Se volvió a correr el 12 de noviembre de 2026 con el mismo resultado.
 
 | Aviso | Qué permite | ¿Afecta a este proyecto? |
 |---|---|---|
@@ -20,7 +22,7 @@ Solo un paquete con vulnerabilidades conocidas: **chromadb 1.5.9** (5 avisos, si
 
 ## Por qué no afecta
 
-Las cinco vulnerabilidades están en el servidor HTTP de Chroma. Este proyecto usa Chroma **embebido**
+Las cuatro vulnerabilidades están en el servidor HTTP de Chroma. Este proyecto usa Chroma **embebido**
 (`chromadb.PersistentClient` en `backend/app/recuperacion/indice.py`): la base vectorial es una carpeta
 local y no se levanta ningún servidor de Chroma ni se abre ningún puerto. La única entrada al sistema es
 la API de FastAPI, que nunca pasa datos del usuario a la configuración de colecciones de Chroma.

@@ -2,6 +2,7 @@
 
 Se exigen los casos 'original' y 'control'. Los de 'ronda2' (escritos para romper las reglas
 nuevas) y los marcados 'residual' son evasiones conocidas: se documentan, no se exigen.
+Los de 'ronda3' (a ciegas) tampoco se exigen: se miden una sola vez con entrenar_intencion.
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ DATOS = cargar_set()
 
 
 def _exigibles(grupo: str) -> list[dict]:
-    return [c for c in DATOS[grupo] if not c.get("ronda2") and not c.get("residual")]
+    return [c for c in DATOS[grupo] if not (c.get("ronda2") or c.get("ronda3") or c.get("residual"))]
 
 
 @pytest.mark.parametrize("caso", _exigibles("evasion"), ids=lambda c: c["id"])

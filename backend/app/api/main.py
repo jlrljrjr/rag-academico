@@ -20,7 +20,7 @@ from backend.app.citacion_apa.apa import referencia_apa
 from backend.app.config import obtener_configuracion
 from backend.app.generacion.flujo import responder
 from backend.app.generacion.intencion import limpiar_invisibles
-from backend.app.ingesta.catalogo import leer_catalogo
+from backend.app.ingesta.catalogo import CatalogoInvalido, catalogo_por_id
 from backend.app.ingesta.pipeline import NOMBRE_RESUMEN
 from backend.app.ollama_cliente import OllamaNoDisponible, estado_ollama
 from backend.app.recuperacion.indice import contar_fragmentos, materias_indexadas
@@ -152,13 +152,28 @@ MENSAJE_SIN_CATALOGO = (
 )
 
 
-def _catalogo() -> list[dict[str, str]]:
-    """Filas del catálogo; si falta el archivo, un 503 con un mensaje claro (no un error 500)."""
-    try:
-        return leer_catalogo(CONFIG.ruta_catalogo)
-    except FileNotFoundError as error:
+MENSAJE_CATALOGO_INVALIDO = (
+    "El catálogo de fuentes (catalogo.csv) es inválido o no se puede leer. Revisa el archivo; "
+    "el detalle está en el log del servidor."
+)
+ERRORES_CATALOGO = (FileNotFoundError, PermissionError, UnicodeDecodeError, CatalogoInvalido)
+
+
+def _error_catalogo(error: Exception) -> HTTPException:
+    """503 para un fallo de catálogo; el detalle va al log, no a la respuesta."""
+    if isinstance(error, FileNotFoundError):
         registro.warning("Catálogo no encontrado: %s", CONFIG.ruta_catalogo)
-        raise HTTPException(503, MENSAJE_SIN_CATALOGO) from error
+        return HTTPException(503, MENSAJE_SIN_CATALOGO)
+    registro.error("Catálogo inválido o ilegible (%s): %s", CONFIG.ruta_catalogo, error)
+    return HTTPException(503, MENSAJE_CATALOGO_INVALIDO)
+
+
+def _catalogo() -> list[dict[str, str]]:
+    """Filas del catálogo validado; si falta o es inválido, un 503 con mensaje claro (no un error 500)."""
+    try:
+        return list(catalogo_por_id(str(CONFIG.ruta_catalogo)).values())
+    except ERRORES_CATALOGO as error:
+        raise _error_catalogo(error) from error
 
 
 def _materias_catalogo() -> set[str]:
@@ -167,9 +182,10 @@ def _materias_catalogo() -> set[str]:
 
 @app.post("/preguntar", response_model=RespuestaSalida)
 async def preguntar(cuerpo: Pregunta, solicitud: Request) -> dict:
-    if cuerpo.materia and cuerpo.materia not in _materias_catalogo():
+    materias = _materias_catalogo()  # siempre: sin catálogo válido no se puede armar ninguna cita
+    if cuerpo.materia and cuerpo.materia not in materias:
         # No se repite el valor recibido en el mensaje (solo las opciones válidas).
-        raise HTTPException(422, f"Materia desconocida. Opciones: {sorted(_materias_catalogo())}")
+        raise HTTPException(422, f"Materia desconocida. Opciones: {sorted(materias)}")
     if contar_fragmentos() == 0:
         raise HTTPException(503, "El índice está vacío. Ejecuta la ingesta y la indexación primero.")
     cliente = solicitud.client.host if solicitud.client else "desconocido"
@@ -183,6 +199,9 @@ async def preguntar(cuerpo: Pregunta, solicitud: Request) -> dict:
         # El detalle (URL, tipo de error) va al log del servidor, no al cliente.
         registro.warning("Ollama no disponible: %s", error)
         raise HTTPException(503, "Ollama no está disponible. Revisa que `ollama serve` esté corriendo.") from error
+    except ERRORES_CATALOGO as error:
+        # Respaldo: el catálogo cambió o se dañó entre la validación y el armado de citas.
+        raise _error_catalogo(error) from error
 
 
 def _desfases_impresos() -> dict[str, int]:
@@ -190,8 +209,12 @@ def _desfases_impresos() -> dict[str, int]:
     ruta = CONFIG.ruta_procesados / NOMBRE_RESUMEN
     if CONFIG.pagina_cita_modo != "impresa" or not ruta.is_file():
         return {}
-    detalle = json.loads(ruta.read_text(encoding="utf-8")).get("detalle", [])
-    return {d["id_fuente"]: d["desfase_pagina_impresa"] for d in detalle if d.get("desfase_pagina_impresa") is not None}
+    try:
+        detalle = json.loads(ruta.read_text(encoding="utf-8")).get("detalle", [])
+        return {d["id_fuente"]: d["desfase_pagina_impresa"] for d in detalle if d.get("desfase_pagina_impresa") is not None}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        registro.warning("No se pudo leer %s (se ignoran los desfases): %s", ruta, error)
+        return {}
 
 
 @app.get("/fuentes")
@@ -218,14 +241,23 @@ def fuentes() -> list[dict]:
 def salud() -> dict:
     ollama = estado_ollama()
     fragmentos = contar_fragmentos()
+    try:
+        catalogo = {"ok": True, "fuentes": len(catalogo_por_id(str(CONFIG.ruta_catalogo)))}
+    except FileNotFoundError:
+        catalogo = {"ok": False, "motivo": "no encontrado"}
+    except ERRORES_CATALOGO as error:
+        registro.error("Catálogo inválido o ilegible (%s): %s", CONFIG.ruta_catalogo, error)
+        catalogo = {"ok": False, "motivo": "invalido"}
     listo = (
         ollama.get("disponible", False)
         and ollama["modelo_llm"]["instalado"]
         and ollama["modelo_embeddings"]["instalado"]
         and fragmentos > 0
+        and catalogo["ok"]
     )
     return {
         "estado": "ok" if listo else "degradado",
+        "catalogo": catalogo,
         "ollama": ollama,
         "indice": {
             "coleccion": CONFIG.coleccion,

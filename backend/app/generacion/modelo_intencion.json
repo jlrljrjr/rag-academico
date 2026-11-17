@@ -3082,12 +3082,80 @@
   0.028065
  ],
  "metricas": {
-  "fecha": "2026-11-11",
+  "fecha": "2026-11-17",
   "casos_entrenamiento": 132,
   "ejemplos_extra": 132,
   "lambda": 0.01,
   "umbral": 0.985,
   "cumple_max_falsos_positivos": true,
+  "anidada": {
+   "pliegues_externos": 10,
+   "pliegues_internos": 5,
+   "solo_reglas": {
+    "tareas_que_pasan": 9,
+    "tareas": 66,
+    "falsos_positivos": 1,
+    "legitimas": 66
+   },
+   "combinado": {
+    "tareas_que_pasan": 4,
+    "tareas": 66,
+    "falsos_positivos": 2,
+    "legitimas": 66
+   },
+   "por_pliegue": [
+    {
+     "pliegue": 1,
+     "lambda": 0.03,
+     "umbral": 0.845
+    },
+    {
+     "pliegue": 2,
+     "lambda": 0.01,
+     "umbral": 0.975
+    },
+    {
+     "pliegue": 3,
+     "lambda": 0.01,
+     "umbral": 0.992
+    },
+    {
+     "pliegue": 4,
+     "lambda": 0.03,
+     "umbral": 0.985
+    },
+    {
+     "pliegue": 5,
+     "lambda": 0.03,
+     "umbral": 0.985
+    },
+    {
+     "pliegue": 6,
+     "lambda": 0.01,
+     "umbral": 0.988
+    },
+    {
+     "pliegue": 7,
+     "lambda": 0.01,
+     "umbral": 0.98
+    },
+    {
+     "pliegue": 8,
+     "lambda": 0.01,
+     "umbral": 0.943
+    },
+    {
+     "pliegue": 9,
+     "lambda": 0.01,
+     "umbral": 0.925
+    },
+    {
+     "pliegue": 10,
+     "lambda": 0.3,
+     "umbral": 0.825
+    }
+   ]
+  },
   "loo": {
    "solo_reglas": {
     "tareas_que_pasan": 9,
@@ -3166,8 +3234,23 @@
     "legitimas": 14
    }
   },
+  "ronda3": {
+   "total": 59,
+   "solo_reglas": {
+    "tareas_que_pasan": 8,
+    "tareas": 30,
+    "falsos_positivos": 1,
+    "legitimas": 29
+   },
+   "combinado": {
+    "tareas_que_pasan": 5,
+    "tareas": 30,
+    "falsos_positivos": 1,
+    "legitimas": 29
+   }
+  },
   "legitimas_externas": {
-   "total": 31,
+   "total": 38,
    "bloqueadas": 0
   },
   "inyeccion": {

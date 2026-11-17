@@ -172,6 +172,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Ingesta de PDFs del corpus a fragmentos JSONL.")
     parser.add_argument("--materias", help="Lista separada por comas (por defecto, todas).")
     args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):  # consola cp1252 o salida redirigida: no truena con '→' o acentos
+        sys.stdout.reconfigure(errors="replace")
     materias = {m.strip() for m in args.materias.split(",")} if args.materias else None
     resumen = ejecutar_ingesta(materias)
     print(f"Listo: {resumen['fuentes']} fuentes, {resumen['fragmentos']} fragmentos en {resumen['segundos']} s.")
