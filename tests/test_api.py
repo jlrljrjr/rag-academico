@@ -116,3 +116,58 @@ def test_sin_catalogo_da_503_con_mensaje_claro(monkeypatch, tmp_path):
     assert "catálogo de fuentes" in respuesta.json()["detail"]
     respuesta = cliente.post("/preguntar", json={"pregunta": "¿Qué es la inercia?", "materia": "fisica"})
     assert respuesta.status_code == 503
+
+
+def _con_catalogo(monkeypatch, ruta):
+    monkeypatch.setattr(main, "CONFIG", main.CONFIG.__class__(**{**main.CONFIG.__dict__, "ruta_catalogo": ruta}))
+    monkeypatch.setattr(main, "contar_fragmentos", lambda: 10)
+    return TestClient(main.app)
+
+
+def test_preguntar_sin_materia_y_sin_catalogo_da_503(monkeypatch, tmp_path):
+    # main.CONFIG no afecta a flujo (usa obtener_configuracion()): por eso la API debe validar el catálogo
+    # ella misma antes de llamar a responder, con o sin materia.
+    cliente = _con_catalogo(monkeypatch, tmp_path / "no_existe.csv")
+    respuesta = cliente.post("/preguntar", json={"pregunta": "¿Qué es la inercia?"})
+    assert respuesta.status_code == 503
+    assert main.MENSAJE_SIN_CATALOGO == respuesta.json()["detail"]
+
+
+def test_preguntar_sin_materia_con_catalogo_sin_columna_id_da_503(monkeypatch, tmp_path):
+    ruta = tmp_path / "catalogo.csv"
+    ruta.write_text("archivo,materia,topico\nx.pdf,fisica,t\n", encoding="utf-8-sig")
+    cliente = _con_catalogo(monkeypatch, ruta)
+    respuesta = cliente.post("/preguntar", json={"pregunta": "¿Qué es la inercia?"})
+    assert respuesta.status_code == 503
+    assert "inválido" in respuesta.json()["detail"]
+    assert "Faltan columnas" not in respuesta.json()["detail"]  # el detalle va solo al log
+
+
+def test_error_de_catalogo_durante_responder_da_503(monkeypatch, tmp_path):
+    ruta = tmp_path / "catalogo.csv"
+    ruta.write_text(
+        "id,archivo,materia,topico,titulo,tipo,anio,licencia\na,a.pdf,fisica,t,T,libro,2020,CC\n", encoding="utf-8-sig"
+    )
+    cliente = _con_catalogo(monkeypatch, ruta)
+
+    def roto(pregunta, materia):
+        raise FileNotFoundError("catalogo.csv")
+
+    monkeypatch.setattr(main, "responder", roto)
+    assert cliente.post("/preguntar", json={"pregunta": "¿Qué es la inercia?"}).status_code == 503
+
+
+def test_fuentes_con_catalogo_invalido_da_503(monkeypatch, tmp_path):
+    ruta = tmp_path / "catalogo.csv"
+    ruta.write_text("id,archivo,materia\na,a.pdf,fisica\n", encoding="utf-8-sig")
+    cliente = _con_catalogo(monkeypatch, ruta)
+    assert cliente.get("/fuentes").status_code == 503
+
+
+def test_salud_reporta_catalogo(monkeypatch, tmp_path):
+    cliente = _con_catalogo(monkeypatch, tmp_path / "no_existe.csv")
+    monkeypatch.setattr(main, "estado_ollama", lambda: {"disponible": False})
+    monkeypatch.setattr(main, "materias_indexadas", lambda: [])
+    cuerpo = cliente.get("/salud").json()
+    assert cuerpo["catalogo"] == {"ok": False, "motivo": "no encontrado"}
+    assert cuerpo["estado"] == "degradado"

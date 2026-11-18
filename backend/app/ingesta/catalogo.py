@@ -7,7 +7,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-TIPOS_CAPITULO = {"capitulo_libro", "book-chapter"}
+# "libro": libro completo; se cita como libro (título en cursiva + editorial), sin rango de páginas.
+TIPOS_CAPITULO = {"capitulo_libro", "book-chapter", "libro"}
 
 
 def leer_catalogo(ruta_catalogo: Path) -> list[dict[str, str]]:
@@ -19,9 +20,45 @@ def leer_catalogo(ruta_catalogo: Path) -> list[dict[str, str]]:
     return filas
 
 
+class CatalogoInvalido(Exception):
+    """El catálogo existe pero no tiene la estructura esperada."""
+
+
+COLUMNAS_REQUERIDAS = ("id", "archivo", "materia", "topico", "titulo", "tipo", "anio", "licencia")
+
+
+def validar_catalogo(filas: list[dict[str, str]]) -> None:
+    """Lanza CatalogoInvalido si faltan columnas requeridas, hay ids vacíos o ids duplicados."""
+    if not filas:
+        raise CatalogoInvalido("El catálogo no tiene filas.")
+    columnas = set().union(*(fila.keys() for fila in filas))
+    faltan = [c for c in COLUMNAS_REQUERIDAS if c not in columnas]
+    if faltan:
+        raise CatalogoInvalido(f"Faltan columnas requeridas en el catálogo: {faltan}.")
+    vacios = [i for i, fila in enumerate(filas, start=2) if not fila.get("id")]
+    if vacios:
+        raise CatalogoInvalido(f"Hay filas con id vacío (líneas del CSV: {vacios}).")
+    vistos: set[str] = set()
+    duplicados: list[str] = []
+    for fila in filas:
+        if fila["id"] in vistos and fila["id"] not in duplicados:
+            duplicados.append(fila["id"])
+        vistos.add(fila["id"])
+    if duplicados:
+        raise CatalogoInvalido(f"Hay ids duplicados en el catálogo: {duplicados}.")
+
+
 @lru_cache(maxsize=4)
+def _catalogo_por_id_cacheado(ruta_catalogo: str, mtime_ns: int) -> dict[str, dict[str, str]]:
+    # mtime_ns forma parte de la clave: si el archivo cambia, la entrada vieja deja de usarse.
+    filas = leer_catalogo(Path(ruta_catalogo))
+    validar_catalogo(filas)
+    return {fila["id"]: fila for fila in filas}
+
+
 def catalogo_por_id(ruta_catalogo: str) -> dict[str, dict[str, str]]:
-    return {fila["id"]: fila for fila in leer_catalogo(Path(ruta_catalogo))}
+    """Catálogo indexado por id, validado y con caché por (ruta, fecha de modificación)."""
+    return _catalogo_por_id_cacheado(ruta_catalogo, Path(ruta_catalogo).stat().st_mtime_ns)
 
 
 def es_capitulo_openstax(fila: dict[str, str]) -> bool:

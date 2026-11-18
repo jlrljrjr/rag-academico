@@ -42,6 +42,7 @@ class Configuracion:
     llm_temperatura: float
     llm_timeout: float
     llm_contexto: int
+    llm_max_tokens: int
     embeddings_modelo: str
     embeddings_lote: int
     ruta_corpus: Path
@@ -62,7 +63,8 @@ class Configuracion:
     concurrencia_max: int = 1
     cola_max: int = 4
     peticiones_por_minuto: int = 6
-    api_docs: bool = True
+    tiempo_max_pregunta: float = 150.0
+    api_docs: bool = False
 
 
 @lru_cache(maxsize=1)
@@ -76,6 +78,7 @@ def obtener_configuracion() -> Configuracion:
         llm_temperatura=_flotante("LLM_TEMPERATURA", 0.1),
         llm_timeout=_flotante("LLM_TIMEOUT", 180.0),
         llm_contexto=_entero("LLM_CONTEXTO", 4096),
+        llm_max_tokens=max(64, _entero("LLM_MAX_TOKENS", 1024)),
         embeddings_modelo=os.getenv("EMBEDDINGS_MODELO", "bge-m3"),
         embeddings_lote=_entero("EMBEDDINGS_LOTE", 16),
         ruta_corpus=ruta_corpus,
@@ -97,5 +100,6 @@ def obtener_configuracion() -> Configuracion:
         concurrencia_max=max(1, _entero("CONCURRENCIA_MAX", 1)),
         cola_max=max(0, _entero("COLA_MAX", 4)),
         peticiones_por_minuto=max(0, _entero("PETICIONES_POR_MINUTO", 6)),
-        api_docs=_booleano("API_DOCS", True),
+        tiempo_max_pregunta=max(0.0, _flotante("TIEMPO_MAX_PREGUNTA", 150.0)),
+        api_docs=_booleano("API_DOCS", False),
     )

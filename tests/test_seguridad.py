@@ -161,3 +161,56 @@ def test_cola_llena_responde_429():
     resultados = asyncio.run(escenario())
     assert resultados.count("ok") == 2
     assert sum(isinstance(r, HTTPException) and r.status_code == 429 for r in resultados) == 1
+
+
+def test_pregunta_lenta_responde_504_y_conserva_su_lugar():
+    limitador = main.Limitador(concurrencia=1, cola=1, por_minuto=0, tiempo_max=0.1)
+
+    async def escenario():
+        def lento():
+            time.sleep(0.4)
+            return "ok"
+
+        lenta = asyncio.create_task(limitador.ejecutar(lento))
+        en_cola = asyncio.create_task(limitador.ejecutar(lento))
+        resultados = await asyncio.gather(lenta, en_cola, return_exceptions=True)
+        ocupados_tras_504 = limitador._ocupados  # la primera sigue generando en su hilo
+        await asyncio.sleep(0.5)
+        return resultados, ocupados_tras_504, limitador._ocupados
+
+    resultados, ocupados_tras_504, ocupados_final = asyncio.run(escenario())
+    assert all(isinstance(r, HTTPException) and r.status_code == 504 for r in resultados)
+    assert ocupados_tras_504 == 1  # la que esperaba turno se canceló; la que generaba conserva su lugar
+    assert ocupados_final == 0
+
+
+def test_pregunta_a_tiempo_no_se_afecta():
+    limitador = main.Limitador(concurrencia=1, cola=0, por_minuto=0, tiempo_max=1.0)
+    assert asyncio.run(limitador.ejecutar(lambda: "ok")) == "ok"
+    assert limitador._ocupados == 0
+
+
+def test_documentacion_apagada_por_defecto(monkeypatch):
+    from backend.app import config
+
+    monkeypatch.delenv("API_DOCS", raising=False)
+    monkeypatch.setattr(config, "load_dotenv", lambda *a, **k: None)
+    config.obtener_configuracion.cache_clear()
+    try:
+        assert config.obtener_configuracion().api_docs is False
+    finally:
+        config.obtener_configuracion.cache_clear()
+
+
+def test_chat_pide_tope_de_tokens(monkeypatch):
+    from backend.app import ollama_cliente
+
+    enviado = {}
+
+    def falso_post(ruta, cuerpo, timeout):
+        enviado.update(cuerpo)
+        return {"message": {"content": "ok"}}
+
+    monkeypatch.setattr(ollama_cliente, "_post", falso_post)
+    assert ollama_cliente.chatear([{"role": "user", "content": "hola"}]) == "ok"
+    assert enviado["options"]["num_predict"] == ollama_cliente.obtener_configuracion().llm_max_tokens > 0

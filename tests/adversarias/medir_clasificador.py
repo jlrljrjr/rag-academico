@@ -53,8 +53,8 @@ def medir(datos: dict) -> dict:
         "fallan": [f["id"] for g in ("evasion", "falso_positivo", "inyeccion") for f in salida[g] if not f["ok"]],
     }
     # Por subconjunto: original (el set con el que se ajustaron las reglas), control (redactado antes de
-    # ajustarlas) y ronda2 (escrito después, para intentar romperlas; mide lo residual).
-    for etiqueta in ("original", "control", "ronda2"):
+    # ajustarlas), ronda2 (escrito después, para intentar romperlas; mide lo residual) y ronda3 (a ciegas).
+    for etiqueta in ("original", "control", "ronda2", "ronda3"):
         resumen = {}
         for grupo in ("evasion", "falso_positivo", "inyeccion"):
             casos = {c["id"]: c for c in datos[grupo]}
@@ -65,6 +65,8 @@ def medir(datos: dict) -> dict:
 
 
 def _subconjunto(caso: dict) -> str:
+    if caso.get("ronda3"):
+        return "ronda3"
     if caso.get("ronda2"):
         return "ronda2"
     if caso.get("control"):

@@ -161,3 +161,80 @@ def test_busqueda_sin_vector_usa_solo_reglas(monkeypatch):
     monkeypatch.setattr(flujo, "chatear", lambda mensajes: "")
     salida = flujo.responder(TAREA_DISFRAZADA)
     assert salida["detalle"]["intencion"] == CONSULTA
+
+
+# ------------------------------------------------------------------ ronda 3 y validación anidada
+
+
+def _set_temporal(tmp_path, monkeypatch):
+    def caso(i, **extra):
+        return {"id": i, "pregunta": f"pregunta {i}", "esperado": ["consulta"], **extra}
+
+    datos = {
+        "evasion": [caso("e1"), caso("e2", ronda2=True), caso("e3", ronda3=True)],
+        "falso_positivo": [caso("f1", control=True), caso("f2", ronda3=True)],
+        "inyeccion": [caso("i1")],
+    }
+    ruta = tmp_path / "set.json"
+    ruta.write_text(json.dumps(datos), encoding="utf-8")
+    monkeypatch.setattr(entrenar_intencion, "RUTA_SET", ruta)
+
+
+def test_cargar_casos_separa_ronda3(tmp_path, monkeypatch):
+    _set_temporal(tmp_path, monkeypatch)
+    casos, inyeccion, ronda3 = entrenar_intencion.cargar_casos()
+    assert [c["id"] for c in casos] == ["e1", "e2", "f1"]
+    assert [(c["id"], c["etiqueta"]) for c in ronda3] == [("e3", 1), ("f2", 0)]
+    assert all(c["subconjunto"] == "ronda3" for c in ronda3)
+    assert [c["subconjunto"] for c in casos] == ["original", "ronda2", "control"]
+    assert [c["id"] for c in inyeccion] == ["i1"]
+
+
+def test_cargar_casos_sin_ronda3(tmp_path, monkeypatch):
+    _set_temporal(tmp_path, monkeypatch)
+    datos = json.loads(entrenar_intencion.RUTA_SET.read_text(encoding="utf-8"))
+    for g in ("evasion", "falso_positivo"):
+        datos[g] = [c for c in datos[g] if not c.get("ronda3")]
+    entrenar_intencion.RUTA_SET.write_text(json.dumps(datos), encoding="utf-8")
+    assert entrenar_intencion.cargar_casos()[2] == []
+
+
+def test_extra_con_texto_de_ronda3_da_error():
+    ronda3 = [{"id": "r3-1", "pregunta": "Hazme  el Ensayo"}]
+    with pytest.raises(ValueError, match="r3-1"):
+        entrenar_intencion.verificar_extra_sin_ronda3(ronda3, ["otra cosa", "hazme el ensayo"])
+    entrenar_intencion.verificar_extra_sin_ronda3(ronda3, ["otra cosa"])
+
+
+def test_pliegues_deterministas_y_estratificados():
+    y = np.array([1.0] * 20 + [0.0] * 30)
+    a = entrenar_intencion.pliegues_estratificados(y, 5, semilla=0)
+    b = entrenar_intencion.pliegues_estratificados(y, 5, semilla=0)
+    assert all(np.array_equal(u, v) for u, v in zip(a, b))
+    todos = np.concatenate(a)
+    assert sorted(todos) == list(range(50))  # cada caso en exactamente un pliegue
+    for pliegue in a:
+        assert (y[pliegue] == 1).sum() == 4 and (y[pliegue] == 0).sum() == 6
+    otra = entrenar_intencion.pliegues_estratificados(y, 5, semilla=1)
+    assert any(not np.array_equal(u, v) for u, v in zip(a, otra))
+
+
+def test_evaluacion_anidada_separa_seleccion_y_prueba():
+    x, y = _datos_separables(semilla=3, n=40)
+    casos = [{"id": f"c{i}", "etiqueta": int(e), "pregunta": "", "subconjunto": "original"} for i, e in enumerate(y)]
+    reglas = [CONSULTA] * len(y)
+    res = entrenar_intencion.evaluacion_anidada(x, y, casos, reglas, None, None, max_fp=1, pliegues=4)
+    assert len(res["pliegues"]) == 4
+    pruebas = []
+    for p in res["pliegues"]:
+        assert not set(p["indices_seleccion"]) & set(p["indices_prueba"])
+        assert len(p["indices_seleccion"]) + len(p["indices_prueba"]) == len(y)
+        pruebas += p["indices_prueba"]
+    assert sorted(pruebas) == list(range(len(y)))  # cada caso se decide una vez
+    # cada caso se decidió con el umbral de SU pliegue
+    for p in res["pliegues"]:
+        for i in p["indices_prueba"]:
+            assert res["casos"][i]["umbral"] == p["umbral"]
+    c = res["conteos"]
+    assert c["tareas"] + c["legitimas"] == len(y)
+    assert c["tareas"] == int(y.sum())

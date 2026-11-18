@@ -52,6 +52,7 @@ Temas libres dentro de la materia: los define quien la elija.
 
 - [ ] En español, de acceso abierto y con texto seleccionable
 - [ ] De 5 a 40 páginas, nivel prepa o primeros semestres
-- [ ] Nombre `materia_apellido_NN.pdf`
+- [ ] El nombre del PDF es el título del texto
+- [ ] Es el PDF del artículo, no la página web guardada como PDF
 - [ ] Fila completa en el catálogo (datos sacados del propio documento)
 - [ ] 5 preguntas con respuesta en los textos y 2 sin respuesta

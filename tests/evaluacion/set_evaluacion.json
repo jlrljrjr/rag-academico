@@ -24,8 +24,7 @@
       "pregunta": "¿Qué es la inercia según la primera ley de Newton?",
       "materia": null,
       "fuentes_esperadas": [
-        "fisica_ox_03",
-        "fisica_07"
+        "fisica_ox_03"
       ]
     },
     {
@@ -81,16 +80,7 @@
       "pregunta": "¿Qué es una reacción química y qué ejemplos cotidianos hay?",
       "materia": "quimica",
       "fuentes_esperadas": [
-        "quimica_04",
         "quimica_ox_02"
-      ]
-    },
-    {
-      "id": "cr11",
-      "pregunta": "¿Qué son las reacciones químicas oscilantes?",
-      "materia": null,
-      "fuentes_esperadas": [
-        "quimica_05"
       ]
     },
     {
@@ -140,6 +130,134 @@
       "fuentes_esperadas": [
         "geografia_mexico_04"
       ]
+    },
+    {
+      "id": "cr18",
+      "pregunta": "¿Cuáles son los tres postulados fundamentales de la teoría celular y quiénes participaron en su formulación?",
+      "materia": "biologia",
+      "fuentes_esperadas": [
+        "biologia_01"
+      ]
+    },
+    {
+      "id": "cr19",
+      "pregunta": "¿Qué diferencias estructurales principales existen entre una célula procariota y una célula eucariota?",
+      "materia": "biologia",
+      "fuentes_esperadas": [
+        "biologia_01"
+      ]
+    },
+    {
+      "id": "cr20",
+      "pregunta": "¿Cuál es la función de los cloroplastos y en qué fases se divide el proceso de la fotosíntesis?",
+      "materia": "biologia",
+      "fuentes_esperadas": [
+        "biologia_01"
+      ]
+    },
+    {
+      "id": "cr21",
+      "pregunta": "¿Qué establecen la Primera y Segunda Ley de Mendel sobre la herencia genética?",
+      "materia": "biologia",
+      "fuentes_esperadas": [
+        "biologia_01"
+      ]
+    },
+    {
+      "id": "cr22",
+      "pregunta": "¿Cuál es la diferencia entre las causas próximas y las causas remotas en biología según Ernst Mayr?",
+      "materia": "biologia",
+      "fuentes_esperadas": [
+        "biologia_04"
+      ]
+    },
+    {
+      "id": "cr23",
+      "pregunta": "¿Qué obra de Luis Villoro se considera un punto de partida de la historiografía profesional sobre la Independencia de México y en qué año fue publicada?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_01"
+      ]
+    },
+    {
+      "id": "cr24",
+      "pregunta": "Según François-Xavier Guerra, ¿cómo debe entenderse el proceso de Independencia de México?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_01"
+      ]
+    },
+    {
+      "id": "cr25",
+      "pregunta": "¿Cuáles fueron las principales transformaciones políticas durante el proceso de Independencia de México?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_01"
+      ]
+    },
+    {
+      "id": "cr26",
+      "pregunta": "¿Cuáles fueron dos de los principales cambios que la Revolución Mexicana incorporó a la Constitución de 1917?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_04"
+      ]
+    },
+    {
+      "id": "cr27",
+      "pregunta": "¿Qué derechos laborales se incorporaron al debate del Congreso Constituyente de 1917?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_04"
+      ]
+    },
+    {
+      "id": "cr28",
+      "pregunta": "¿Qué estableció la Ley Lerdo de 1856 respecto a las propiedades de las corporaciones civiles y religiosas?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_02"
+      ]
+    },
+    {
+      "id": "cr29",
+      "pregunta": "¿Cuál era el objetivo principal de las Leyes de Reforma impulsadas por los liberales?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_02"
+      ]
+    },
+    {
+      "id": "cr30",
+      "pregunta": "¿Qué establecía la Ley Juárez de 1855 respecto a los fueros militar y eclesiástico?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_02"
+      ]
+    },
+    {
+      "id": "cr31",
+      "pregunta": "¿Cuál fue una de las consecuencias de la promulgación de la Constitución de 1857?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_02"
+      ]
+    },
+    {
+      "id": "cr32",
+      "pregunta": "¿Cómo interpretó Frank Tannenbaum la naturaleza de la Revolución Mexicana de 1910?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_03"
+      ]
+    },
+    {
+      "id": "cr33",
+      "pregunta": "Según Manuel Gamio, ¿por qué había fracasado la incorporación de los pueblos indígenas a la nación mexicana?",
+      "materia": "historia_mexico",
+      "fuentes_esperadas": [
+        "historia_mexico_03"
+      ]
     }
   ],
   "sin_respuesta": [
@@ -176,6 +294,36 @@
     {
       "id": "sr07",
       "pregunta": "¿Cuántas Áreas Naturales Protegidas hay en México?",
+      "materia": null
+    },
+    {
+      "id": "sr08",
+      "pregunta": "¿Cómo se calcula la eficiencia de transferencia energética (ley del 10%) entre niveles tróficos en un ecosistema marino profundo y cuál es la productividad primaria neta promedio de los arrecifes de coral?",
+      "materia": "biologia"
+    },
+    {
+      "id": "sr09",
+      "pregunta": "¿Cuáles son los pasos bioquímicos detallados de la vía de fijación de carbono CAM (metabolismo ácido de las crasuláceas) comparados con las plantas C4 en zonas áridas?",
+      "materia": "biologia"
+    },
+    {
+      "id": "sr10",
+      "pregunta": "¿Qué acuerdos políticos se establecieron mediante los Tratados de Ciudad Juárez de 1911 y qué consecuencias tuvieron para el gobierno de Porfirio Díaz?",
+      "materia": "historia_mexico"
+    },
+    {
+      "id": "sr11",
+      "pregunta": "¿Cuál fue el impacto del Tratado de Libre Comercio (TLCAN) en la agricultura mexicana?",
+      "materia": "historia_mexico"
+    },
+    {
+      "id": "sr12",
+      "pregunta": "¿Qué participación tuvo México en las operaciones militares del Pacífico durante la Segunda Guerra Mundial?",
+      "materia": "historia_mexico"
+    },
+    {
+      "id": "sr13",
+      "pregunta": "¿Qué son las reacciones químicas oscilantes?",
       "materia": null
     }
   ],
