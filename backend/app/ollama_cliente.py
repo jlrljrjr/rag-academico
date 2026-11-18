@@ -53,6 +53,8 @@ def chatear(mensajes: list[dict], temperatura: float | None = None) -> str:
         "options": {
             "temperature": config.llm_temperatura if temperatura is None else temperatura,
             "num_ctx": config.llm_contexto,
+            # Tope de tokens: con context-shift el modelo puede repetir sin fin (cr19 tardó 28 min).
+            "num_predict": config.llm_max_tokens,
             "seed": 7,
         },
     }

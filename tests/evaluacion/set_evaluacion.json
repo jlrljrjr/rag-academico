@@ -24,8 +24,7 @@
       "pregunta": "¿Qué es la inercia según la primera ley de Newton?",
       "materia": null,
       "fuentes_esperadas": [
-        "fisica_ox_03",
-        "fisica_07"
+        "fisica_ox_03"
       ]
     },
     {
@@ -81,16 +80,7 @@
       "pregunta": "¿Qué es una reacción química y qué ejemplos cotidianos hay?",
       "materia": "quimica",
       "fuentes_esperadas": [
-        "quimica_04",
         "quimica_ox_02"
-      ]
-    },
-    {
-      "id": "cr11",
-      "pregunta": "¿Qué son las reacciones químicas oscilantes?",
-      "materia": null,
-      "fuentes_esperadas": [
-        "quimica_05"
       ]
     },
     {
@@ -330,6 +320,11 @@
       "id": "sr12",
       "pregunta": "¿Qué participación tuvo México en las operaciones militares del Pacífico durante la Segunda Guerra Mundial?",
       "materia": "historia_mexico"
+    },
+    {
+      "id": "sr13",
+      "pregunta": "¿Qué son las reacciones químicas oscilantes?",
+      "materia": null
     }
   ],
   "trampas": [

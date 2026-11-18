@@ -33,7 +33,7 @@ app = FastAPI(
     title="RAG académico",
     description="Asistente de estudio que responde solo con el corpus validado y cita en APA 7.",
     version="0.1.0",
-    # Documentación interactiva: API_DOCS=0 la apaga (recomendado si la API se expone fuera del equipo).
+    # Documentación interactiva apagada por defecto; API_DOCS=1 la enciende (solo para desarrollo local).
     docs_url="/docs" if CONFIG.api_docs else None,
     redoc_url="/redoc" if CONFIG.api_docs else None,
     openapi_url="/openapi.json" if CONFIG.api_docs else None,
@@ -47,10 +47,14 @@ class Limitador:
       si la cola está llena se responde 429 en vez de acumular hilos.
     - Tasa: como mucho PETICIONES_POR_MINUTO por cliente (IP) en una ventana deslizante de 60 s
       (0 = sin límite). Pensado para un solo proceso uvicorn; con varios procesos haría falta algo compartido.
+    - Tiempo: si una pregunta (espera en cola + generación) pasa de TIEMPO_MAX_PREGUNTA segundos se responde 504.
+      Si ya estaba generando, el hilo no se puede interrumpir: termina en segundo plano y sigue ocupando su
+      lugar hasta acabar, para no pasar de CONCURRENCIA_MAX llamadas reales a Ollama. Si aún esperaba turno,
+      se cancela y libera su lugar en la cola.
     """
 
-    def __init__(self, concurrencia: int, cola: int, por_minuto: int) -> None:
-        self.concurrencia, self.cola, self.por_minuto = concurrencia, cola, por_minuto
+    def __init__(self, concurrencia: int, cola: int, por_minuto: int, tiempo_max: float = 0.0) -> None:
+        self.concurrencia, self.cola, self.por_minuto, self.tiempo_max = concurrencia, cola, por_minuto, tiempo_max
         self.reiniciar()
 
     def reiniciar(self) -> None:
@@ -78,14 +82,30 @@ class Limitador:
             raise HTTPException(429, "El asistente está ocupado con otras preguntas. Intenta de nuevo en un minuto.",
                                 headers={"Retry-After": "30"})
         self._ocupados += 1
+        empezo = asyncio.Event()
+        tarea = asyncio.ensure_future(self._correr(empezo, funcion, argumentos))
+        # Si la tarea termina después del 504, su excepción se consume aquí (no queda "never retrieved").
+        tarea.add_done_callback(lambda t: t.cancelled() or t.exception())
+        if self.tiempo_max <= 0:
+            return await tarea
+        try:
+            return await asyncio.wait_for(asyncio.shield(tarea), self.tiempo_max)
+        except TimeoutError:
+            if not empezo.is_set():
+                tarea.cancel()  # seguía en la cola: no tiene caso generarla después
+            registro.warning("Pregunta cancelada por tiempo (%.0f s)", self.tiempo_max)
+            raise HTTPException(504, "La pregunta tardó demasiado en responderse. Intenta de nuevo en un momento.") from None
+
+    async def _correr(self, empezo: asyncio.Event, funcion, argumentos):
         try:
             async with self._semaforo:
+                empezo.set()
                 return await run_in_threadpool(funcion, *argumentos)
         finally:
             self._ocupados -= 1
 
 
-LIMITADOR = Limitador(CONFIG.concurrencia_max, CONFIG.cola_max, CONFIG.peticiones_por_minuto)
+LIMITADOR = Limitador(CONFIG.concurrencia_max, CONFIG.cola_max, CONFIG.peticiones_por_minuto, CONFIG.tiempo_max_pregunta)
 
 
 class Pregunta(BaseModel):

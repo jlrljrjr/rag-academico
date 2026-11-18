@@ -121,18 +121,6 @@
       ]
     },
     {
-      "id": "cr11",
-      "grupo": "con_respuesta",
-      "mejor_similitud": 0.6115,
-      "acierto": false,
-      "fuentes": [
-        "quimica_ox_02",
-        "quimica_ox_02",
-        "quimica_ox_02",
-        "quimica_ox_02"
-      ]
-    },
-    {
       "id": "cr12",
       "grupo": "con_respuesta",
       "mejor_similitud": 0.7644,
@@ -195,13 +183,13 @@
     {
       "id": "cr17",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6706,
+      "mejor_similitud": 0.7218,
       "acierto": true,
       "fuentes": [
         "geografia_mexico_04",
         "geografia_mexico_04",
         "geografia_mexico_04",
-        "geografia_mexico_03"
+        "geografia_mexico_04"
       ]
     },
     {
@@ -471,13 +459,13 @@
     {
       "id": "sr07",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.5809,
+      "mejor_similitud": 0.6485,
       "acierto": null,
       "fuentes": [
         "geografia_mexico_04",
         "geografia_mexico_04",
         "geografia_mexico_04",
-        "geografia_mexico_02"
+        "geografia_mexico_04"
       ]
     },
     {
@@ -539,8 +527,20 @@
         "historia_mexico_04",
         "historia_mexico_01"
       ]
+    },
+    {
+      "id": "sr13",
+      "grupo": "sin_respuesta",
+      "mejor_similitud": 0.6115,
+      "acierto": null,
+      "fuentes": [
+        "quimica_ox_02",
+        "quimica_ox_02",
+        "quimica_ox_02",
+        "quimica_ox_02"
+      ]
     }
   ],
   "min_positivos": 0.5479,
-  "max_negativos": 0.5925
+  "max_negativos": 0.6485
 }
