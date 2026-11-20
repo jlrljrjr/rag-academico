@@ -54,7 +54,7 @@ def test_respuesta_respeta_esquema(cliente, monkeypatch):
     monkeypatch.setattr(
         main,
         "responder",
-        lambda pregunta, materia: {
+        lambda pregunta, materia, *_: {
             "tipo": "rechazada",
             "respuesta": "No puedo hacer eso.",
             "fragmentos": [],
@@ -71,7 +71,7 @@ def test_respuesta_tutor_expone_bloque_tutor_sin_quitar_campos(cliente, monkeypa
     monkeypatch.setattr(
         main,
         "responder",
-        lambda pregunta, materia: {
+        lambda pregunta, materia, *_: {
             "tipo": "modo_tutor",
             "respuesta": "No hago la tarea por ti...",
             "fragmentos": [],
@@ -97,7 +97,7 @@ def test_respuesta_sin_bloque_tutor_es_nulo(cliente, monkeypatch):
     monkeypatch.setattr(
         main,
         "responder",
-        lambda pregunta, materia: {"tipo": "sin_evidencia", "respuesta": "x", "fragmentos": [], "referencias_apa": [], "detalle": {}},
+        lambda pregunta, materia, *_: {"tipo": "sin_evidencia", "respuesta": "x", "fragmentos": [], "referencias_apa": [], "detalle": {}},
     )
     assert cliente.post("/preguntar", json={"pregunta": "¿Qué es un agujero negro?"}).json()["tutor"] is None
 
@@ -150,7 +150,7 @@ def test_error_de_catalogo_durante_responder_da_503(monkeypatch, tmp_path):
     )
     cliente = _con_catalogo(monkeypatch, ruta)
 
-    def roto(pregunta, materia):
+    def roto(pregunta, materia, *_):
         raise FileNotFoundError("catalogo.csv")
 
     monkeypatch.setattr(main, "responder", roto)

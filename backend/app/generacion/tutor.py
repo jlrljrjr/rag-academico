@@ -134,10 +134,17 @@ def explicacion_extractiva(fragmentos: list[dict], max_oraciones: int = 2, max_c
     return " ".join(elegidas) or None
 
 
-def armar_texto_tutor(explicacion: str | None, lecturas: list[str], preguntas: list[str]) -> str:
+def armar_texto_tutor(
+    explicacion: str | None, lecturas: list[str], preguntas: list[str], ejemplos: list[str] | None = None
+) -> str:
     partes = [INTRO_TUTOR]
     if explicacion:
         partes.append(f"Concepto de fondo: {explicacion}")
+    if ejemplos:
+        partes.append(
+            "Ejemplo resuelto en el libro (estúdialo y luego intenta tu ejercicio con el mismo método):\n"
+            + "\n".join(f"- {e}" for e in ejemplos)
+        )
     if lecturas:
         partes.append("Qué leer:\n" + "\n".join(f"- {l}" for l in lecturas))
     partes.append("Preguntas guía:\n" + "\n".join(f"{i}. {p}" for i, p in enumerate(preguntas, start=1)))

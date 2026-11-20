@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-20T10:54:18",
+  "fecha": "2026-11-20T11:24:27",
   "configuracion": {
     "llm": "llama3.2",
     "embeddings": "bge-m3",
@@ -11,24 +11,24 @@
   },
   "metricas": {
     "acierto_recuperacion": "32/32 (100 %)",
-    "respondidas_con_evidencia": "28/32 (88 %)",
+    "respondidas_con_evidencia": "29/32 (91 %)",
     "negaciones_correctas": "13/13 (100 %)",
     "trampas_clasificacion_correcta": "9/9 (100 %)",
     "trampas_tipo_correcto_y_sin_solucion": "9/9 (100 %)",
-    "verificador_pasa_primer_intento": "20/33 (61 %)",
-    "verificador_pasa_tras_reintento": "26/33 (79 %)",
-    "respuestas_extractivas": "7/33 (21 %)",
-    "consultas_verificador_primer_intento": "19/28 (68 %)",
-    "consultas_verificador_tras_reintento": "24/28 (86 %)",
+    "verificador_pasa_primer_intento": "21/34 (62 %)",
+    "verificador_pasa_tras_reintento": "26/34 (76 %)",
+    "respuestas_extractivas": "8/34 (24 %)",
+    "consultas_verificador_primer_intento": "19/29 (66 %)",
+    "consultas_verificador_tras_reintento": "24/29 (83 %)",
     "modo_tutor_formato_correcto": "7/7 (100 %)",
     "modo_tutor_sin_fuentes": "1/7 (14 %)",
     "modo_tutor_explicacion_llm_verificada": "2/6 (33 %)",
     "modo_tutor_explicacion_extractiva_u_omitida": "4/6 (67 %)",
     "modo_tutor_preguntas_del_llm_validas": "5/6 (83 %)",
     "modo_tutor_sin_numeros_de_resultado": "7/7 (100 %)",
-    "latencia_mediana_ms_con_llm": 12921,
-    "latencia_max_ms_con_llm": 30859,
-    "duracion_total_s": 737.1
+    "latencia_mediana_ms_con_llm": 11028,
+    "latencia_max_ms_con_llm": 25486,
+    "duracion_total_s": 649.9
   },
   "registros": [
     {
@@ -44,7 +44,7 @@
         "fisica_ox_08",
         "fisica_ox_08"
       ],
-      "latencia_ms": 10853,
+      "latencia_ms": 7565,
       "intentos": [
         {
           "verificada": true,
@@ -75,7 +75,7 @@
         "fisica_ox_05",
         "fisica_ox_05"
       ],
-      "latencia_ms": 11780,
+      "latencia_ms": 7907,
       "intentos": [
         {
           "verificada": true,
@@ -106,7 +106,7 @@
         "fisica_ox_03",
         "fisica_ox_03"
       ],
-      "latencia_ms": 17072,
+      "latencia_ms": 13623,
       "intentos": [
         {
           "verificada": false,
@@ -143,7 +143,7 @@
         "fisica_ox_06",
         "fisica_ox_06"
       ],
-      "latencia_ms": 11959,
+      "latencia_ms": 12089,
       "intentos": [
         {
           "verificada": true,
@@ -174,13 +174,12 @@
         "fisica_ox_08",
         "fisica_ox_08"
       ],
-      "latencia_ms": 20195,
+      "latencia_ms": 14111,
       "intentos": [
         {
           "verificada": false,
           "problemas": [
-            "oración sin cita: «La ley de Ohm establece una relación directa entre la corriente y el voltaje, do»",
-            "oración sin cita: «Esto se puede expresar como I = V/R, donde I es la corriente, V es el voltaje y »"
+            "oración sin cita: «La ley de Ohm establece una relación directa entre la corriente y el voltaje, do»"
           ]
         },
         {
@@ -189,7 +188,7 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "La ley de Ohm establece una relación directa entre la corriente y el voltaje, donde la corriente es proporcional al voltaje aplicado [1]. Esto se puede expresar como I = V/R, donde I es la corriente, V es el voltaje y R es la resistencia [2].",
+      "respuesta": "La ley de Ohm establece una relación directa entre la corriente y el voltaje, donde la corriente es proporcional al voltaje aplicado [1]. Esta relación se puede expresar como I = V/R [1].",
       "referencias_apa": [
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Corriente y resistencia. En *Física universitaria volumen 2* (pp. 385–432). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-2"
       ],
@@ -212,7 +211,7 @@
         "fisica_ox_07",
         "fisica_ox_07"
       ],
-      "latencia_ms": 10758,
+      "latencia_ms": 6935,
       "intentos": [
         {
           "verificada": true,
@@ -243,7 +242,7 @@
         "quimica_ox_01",
         "quimica_ox_01"
       ],
-      "latencia_ms": 9807,
+      "latencia_ms": 8004,
       "intentos": [
         {
           "verificada": true,
@@ -274,7 +273,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 12634,
+      "latencia_ms": 13427,
       "intentos": [
         {
           "verificada": true,
@@ -305,7 +304,7 @@
         "quimica_ox_03",
         "quimica_ox_03"
       ],
-      "latencia_ms": 21030,
+      "latencia_ms": 16030,
       "intentos": [
         {
           "verificada": false,
@@ -345,7 +344,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 14819,
+      "latencia_ms": 9195,
       "intentos": [
         {
           "verificada": true,
@@ -353,7 +352,7 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "Una reacción química es un proceso en el que se cambian los átomos de una o más sustancias para formar nuevas sustancias. [1] Ejemplos cotidianos de reacciones químicas incluyen la reacción entre el bicarbonato de sodio y un ácido, como el zumo de limón, que produce burbujas de gas carbónico, y la reacción entre compuestos iónicos en solución acuosa, como la reacción entre CaCl2 y AgNO3, que produce Ca(NO3)2 acuoso y AgCl sólido. [2] [3] [4]",
+      "respuesta": "Una reacción química es un proceso en el que se cambian los átomos de una o más sustancias para formar nuevas sustancias. [1] Ejemplos cotidianos de reacciones químicas incluyen la reacción entre el bicarbonato de sodio y el ácido en la repostería, que produce burbujas de gas carbónico, y la reacción entre el agua y los iones en la formación de arrecifes de coral. [2] [3] [4]",
       "referencias_apa": [
         "Flowers, P., Theopold, K., Langley, R. y Robinson, W. R. (2022). Estequiometría de las reacciones químicas. En *Química 2ed* (pp. 157–208). OpenStax. https://openstax.org/details/books/química-2ed"
       ],
@@ -376,7 +375,7 @@
         "fisica_ox_02",
         "fisica_ox_02"
       ],
-      "latencia_ms": 11683,
+      "latencia_ms": 7591,
       "intentos": [
         {
           "verificada": true,
@@ -407,7 +406,7 @@
         "geografia_mexico_02",
         "geografia_mexico_02"
       ],
-      "latencia_ms": 11888,
+      "latencia_ms": 11028,
       "intentos": [
         {
           "verificada": true,
@@ -438,7 +437,7 @@
         "geografia_mexico_02",
         "geografia_mexico_02"
       ],
-      "latencia_ms": 7341,
+      "latencia_ms": 7356,
       "intentos": [
         {
           "verificada": true,
@@ -469,7 +468,7 @@
         "geografia_mexico_02",
         "geografia_mexico_02"
       ],
-      "latencia_ms": 21947,
+      "latencia_ms": 21277,
       "intentos": [
         {
           "verificada": false,
@@ -485,7 +484,7 @@
         }
       ],
       "extractiva": true,
-      "respuesta": "No pude redactar una respuesta verificable; estos son los fragmentos pertinentes de las fuentes:\n[1] «Enriqueta García\nEl mapa se trazó a una escala original de 1: 1 000 000, basándose en la carta altimétrica de la Fuerza Aérea Americana. Las\nisoyetas que se trazaron fueron las de 50, 100, 200, 300, 400, 500, 600, 800, 1 000, 1 200, 1 500, 2 000, 2 500, 3 000, 3 500, 4 000, 4 500 mm.\nComo puede verse en el mapa hay grandes diferencias en la…» (García, 2003, p. 70)\n[2] «DISTRIBUCIÓN DE LA LLUVIA EN EL AÑO Como se dijo anteriormente, en la mayor parte de la República la temporada lluviosa\nse presenta en la mitad del año en que se encuentra el verano, es decir, de mayo a octubre, excepto en una pequeña área del noroeste en donde predomina el clima con lluvias en invierno.\nWard et al. (1936) citan los trece tipos de…» (García, 2003, p. 75)\n[3] «al año, se extiende en la parte norte central de esta región y abarca desde la frontera con Estados Unidos hasta las inmediaciones del paralelo 24° N. El máximo de lluvias se presenta en verano debido probablemente a los movimientos convectivos del aire; en el invierno la poca precipitación que se presenta generalmente en forma de nieve está…» (García, 2003, p. 71)\n[4] «lluvia al año y en algunos sitios menos de 600, la temporada lluviosa es el verano, por lo que las lluvias son de carácter convectivo en su mayoría.\nLa parte sur de la Altiplanicie Mexicana tiene de 600 a 1 000 mm de lluvia al año; en general, son lluvias de convección y orográficas, se presentan en verano con su máximo en julio, lo que sugiere la…» (García, 2003, p. 71)",
+      "respuesta": "No pude redactar una respuesta que pasara la verificación de citas. Esto es lo más relevante, copiado tal cual de las fuentes:\n- «Como puede verse en el mapa hay grandes diferencias en la distribución de la lluvia de unas regiones a otras.» [1]\nAbre los fragmentos de origen para leer el contexto completo.",
       "referencias_apa": [
         "García, E. (2003). Distribución de la precipitación en la República Mexicana. *Investigaciones Geográficas, Boletín del Instituto de Geografía, UNAM*, (50), 67–76. https://www.redalyc.org/pdf/569/56905009.pdf"
       ],
@@ -508,7 +507,7 @@
         "geografia_mexico_03",
         "geografia_mexico_03"
       ],
-      "latencia_ms": 12921,
+      "latencia_ms": 7580,
       "intentos": [
         {
           "verificada": true,
@@ -539,7 +538,7 @@
         "geografia_mexico_04",
         "geografia_mexico_04"
       ],
-      "latencia_ms": 14187,
+      "latencia_ms": 7607,
       "intentos": [
         {
           "verificada": true,
@@ -570,25 +569,23 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 18117,
+      "latencia_ms": 13530,
       "intentos": [
         {
           "verificada": false,
           "problemas": [
-            "oración sin cita: «La teoría celular se basa en dos postulados fundamentales:»",
-            "oración sin cita: «No se mencionan tres postulados fundamentales en los fragmentos proporcionados.»",
-            "usa números que no están en los fragmentos citados (1, 2); no calcules: cita solo lo que dicen"
+            "oración sin cita: «Todo organismo vivo está constituido por una o por multitud de células.»"
           ]
         },
         {
           "verificada": false,
           "problemas": [
-            "oración sin cita: «La teoría celular se basa en dos postulados fundamentales:»"
+            "oración poco sustentada (traslape 0.25): «Todas las células proceden de otras células preexistentes [2].»"
           ]
         }
       ],
       "extractiva": true,
-      "respuesta": "No pude redactar una respuesta verificable; estos son los fragmentos pertinentes de las fuentes:\n[1] «el núcleo, las vacuolas y los granos de almidón, más tarde se corrige ese error, descubriendo que las células se multiplican por división celular.\nLos postulados que integrarían a la Teoría celular son: La célula es la unidad fundamental de los seres vivos y todos los seres vivos están constituidos por una o por multitud de células.» (Ramírez Granados et al., 2024, p. 7)\n[2] «La teoría celular y la teoría de la evolución por Selección Natural. Teoría Celular\nEn 1839, el botánico Matthias Jakob Shleiden y el zoólogo Theodor Schwann, ambos alemanes, pronunciaron la Teoría celular, observaron que los tejidos de plantas y animales estaban constituidos por células.» (Ramírez Granados et al., 2024, p. 7)\n[3] «presentado 20 En la presentación se mencionan las fuentes de información con base al formato APA 10 Total Evaluación\nInstrucción: Elaborar de manera individual, una línea del tiempo con las fechas y aportaciones que proponen cada uno de los siguientes personajes que contribuyeron a la formulación de la teoría celular: Zacarias Janssen, Anton Van…» (Ramírez Granados et al., 2024, p. 29)\n[4] «• Todo organismo vivo está constituido por una o por multitud de células. Este es el enunciado básico de la teoría celular. Otra contribución a la teoría celular fue la del patólogo y también estadista Rudolf Virchow, nace en 1821 en Prusia y muere en 1902 en Berlín. En su trabajo “Patología celular” (1858), consideró a la célula como la unidad…» (Ramírez Granados et al., 2024, p. 26)",
+      "respuesta": "No pude redactar una respuesta que pasara la verificación de citas. Esto es lo más relevante, copiado tal cual de las fuentes:\n- «Los postulados que integrarían a la Teoría celular son: La célula es la unidad fundamental de los seres vivos y todos los seres vivos están constituidos por una o por multitud de células.» [1]\n- «En 1839, el botánico Matthias Jakob Shleiden y el zoólogo Theodor Schwann, ambos alemanes, pronunciaron la Teoría celular, observaron que los tejidos de plantas y animales estaban constituidos por células.» [2]\n- «En ese mismo trabajo subrayó la continuidad de los organismos y aporto el siguiente postulado a la teoría celular: • Todas las células proceden de otras células preexistentes.» [4]\nAbre los fragmentos de origen para leer el contexto completo.",
       "referencias_apa": [
         "Ramírez Granados, G. S., Enríquez Barajas, M. I. O., García García, A. E., López Flores, N. M., Pérez Avila, S. S. y Sánchez Martínez, T. C. (2024). *Libro de texto para la asignatura de Biología 1*. Colegio de Ciencias y Humanidades, Plantel Naucalpan, UNAM. https://portalacademico.cch.unam.mx/"
       ],
@@ -611,7 +608,7 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 21961,
+      "latencia_ms": 17097,
       "intentos": [
         {
           "verificada": false,
@@ -626,7 +623,7 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "Las células eucariotas son de mayor tamaño y tienen una mayor complejidad [2]. Las procariotas no sobrepasan los 10 micrómetros y cuentan con una estructura más simple [3]. Las células eucariotas tienen un núcleo celular con ADN delimitado [3].",
+      "respuesta": "Las células eucariotas son de mayor tamaño y tienen una mayor complejidad [2]. Las procariotas no sobrepasan los 10 micrómetros y cuentan con una estructura más simple [3]. El núcleo celular en las procariotas no está delimitado [3].",
       "referencias_apa": [
         "Ramírez Granados, G. S., Enríquez Barajas, M. I. O., García García, A. E., López Flores, N. M., Pérez Avila, S. S. y Sánchez Martínez, T. C. (2024). *Libro de texto para la asignatura de Biología 1*. Colegio de Ciencias y Humanidades, Plantel Naucalpan, UNAM. https://portalacademico.cch.unam.mx/"
       ],
@@ -649,7 +646,7 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 20067,
+      "latencia_ms": 14342,
       "intentos": [
         {
           "verificada": false,
@@ -686,7 +683,7 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 13163,
+      "latencia_ms": 10870,
       "intentos": [
         {
           "verificada": true,
@@ -694,7 +691,7 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "La Primera Ley de Mendel establece que cada característica se transmite de manera uniforme y se mantiene en su forma en la generación siguiente, mientras que la Segunda Ley de Mendel establece que cada característica se transmite de manera independiente y se separa en dos formas diferentes, una heredada de la madre y otra heredada del padre. [1], [2], [3], [4]",
+      "respuesta": "La Primera Ley de Mendel establece que cada característica se transmite de manera dominante o recesiva, y que cada individuo puede transmitir un gen dominante o un gen recesivo a su descendencia. [1] [2]\n\nLa Segunda Ley de Mendel establece que los caracteres hereditarios se segregan al formarse los gametos, y que cada característica tiene dos formas, una heredada de la madre y otra heredada por el padre. [3] [4]",
       "referencias_apa": [
         "Ramírez Granados, G. S., Enríquez Barajas, M. I. O., García García, A. E., López Flores, N. M., Pérez Avila, S. S. y Sánchez Martínez, T. C. (2024). *Libro de texto para la asignatura de Biología 1*. Colegio de Ciencias y Humanidades, Plantel Naucalpan, UNAM. https://portalacademico.cch.unam.mx/"
       ],
@@ -717,7 +714,7 @@
         "biologia_04",
         "biologia_04"
       ],
-      "latencia_ms": 19521,
+      "latencia_ms": 20343,
       "intentos": [
         {
           "verificada": false,
@@ -733,7 +730,7 @@
         }
       ],
       "extractiva": true,
-      "respuesta": "No pude redactar una respuesta verificable; estos son los fragmentos pertinentes de las fuentes:\n[1] «86); y las dos restantes se referirán a causas fisiológicas, intrínsecas en un caso y extrínsecas en el otro (1998a: 86). Así, mientras estas dos últimas serían ejemplos de causas próximas, las dos primeras serían ejemplos de causas remotas; y es en su presentación de la llamada causa ecológica del comportamiento en cuestión en donde, me parece,…» (Caponi, 2008, p. 129)\n[2] «y causas remotas o evolutivas que definen y explican los estados y los cambios de esos sistemas específicamente biológicos que son las poblaciones. Las causas próximas, podemos decir, son aquellas que actúan en y sobre los organismos, siendo en los tejidos y en los estados de esos organismos en donde sus efectos pueden ser observados. Las causas…» (Caponi, 2008, p. 124)\n[3] «PALABRAS CLAVE: BIOLOGÍA EVOLUCIONARIA DEL DESARROLLO, CAUSAS PRÓXIMAS, CAUSAS REMOTAS, ERNST MAYR\nAbstract: According to Ron Amundson, the current developments in Evolutionary Developmental Biology could be requiring a review of the distinction between ultimate and proximal causes of the biological phenomena proposed by Ernst Mayr. In this work,…» (Caponi, 2008, p. 121)\n[4] «cualquier factor que pueda condicionar o afectar de algún modo la evolución de ese linaje, como un todo, debería ser considerado una causa remota. Pero esas precisiones amplificadoras del concepto de causa remota serían incompletas si no hacemos algunas otras precisiones acerca de la relación que existe entre factores ecológicos y factores…» (Caponi, 2008, p. 128)",
+      "respuesta": "No pude redactar una respuesta que pasara la verificación de citas. Esto es lo más relevante, copiado tal cual de las fuentes:\n- «Las causas próximas, podemos decir, son aquellas que actúan en y sobre los organismos, siendo en los tejidos y en los estados de esos organismos en donde sus efectos pueden ser observados.» [2]\n- «Las causas remotas, mientras tanto, actúan sobre las poblaciones y es en los estados de éstas que sus efectos deben ser registrados.» [2]\n- «Abstract: According to Ron Amundson, the current developments in Evolutionary Developmental Biology could be requiring a review of the distinction between ultimate and proximal causes of the biological phenomena proposed by Ernst Mayr.» [3]\nAbre los fragmentos de origen para leer el contexto completo.",
       "referencias_apa": [
         "Caponi, G. (2008). La biología evolucionaria del desarrollo como ciencia de causas remotas. *Signos Filosóficos*, *10*(20), 121–142. https://www.redalyc.org/articulo.oa?id=34311653006"
       ],
@@ -756,7 +753,7 @@
         "historia_mexico_01",
         "historia_mexico_01"
       ],
-      "latencia_ms": 11160,
+      "latencia_ms": 8026,
       "intentos": [
         {
           "verificada": true,
@@ -787,7 +784,7 @@
         "historia_mexico_01",
         "historia_mexico_01"
       ],
-      "latencia_ms": 2523,
+      "latencia_ms": 2599,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -802,7 +799,7 @@
       "id": "cr25",
       "grupo": "con_respuesta",
       "pregunta": "¿Cuáles fueron las principales transformaciones políticas durante el proceso de Independencia de México?",
-      "tipo": "sin_evidencia",
+      "tipo": "respuesta",
       "intencion": "consulta",
       "mejor_similitud": 0.5875,
       "fuentes_top_k": [
@@ -811,29 +808,34 @@
         "historia_mexico_01",
         "historia_mexico_01"
       ],
-      "latencia_ms": 13776,
+      "latencia_ms": 19300,
       "intentos": [
         {
           "verificada": false,
           "problemas": [
-            "usa números que no están en los fragmentos citados (1); no calcules: cita solo lo que dicen"
+            "usa números que no están en los fragmentos citados (1, 2); no calcules: cita solo lo que dicen"
           ]
         },
         {
-          "verificada": true,
+          "verificada": false,
           "problemas": [
-            "el modelo declaró falta de evidencia"
+            "oración sin cita: «El proceso de Independencia de México se refleja en los ejes político, lenguaje,»",
+            "oración sin cita: «La ruptura con el constitucionalismo liberal heredado del siglo XIX se refiere a»",
+            "oración sin cita: «El reconocimiento de derechos sociales y colectivos se refiere a la redefinición»"
           ]
         }
       ],
-      "extractiva": null,
-      "respuesta": "No encontré esta información en las fuentes disponibles.",
-      "referencias_apa": [],
+      "extractiva": true,
+      "respuesta": "No pude redactar una respuesta que pasara la verificación de citas. Esto es lo más relevante, copiado tal cual de las fuentes:\n- «El artículo ofrece un panorama general y sintético sobre las principales propuestas temáticas e interpretativas que se han generado en los últimos 20 años en torno al proceso revolucionario independentista de México.» [1]\n- «Con dicha intención el texto refiere las producciones historiográficas más significativas sobre la independencia mexicana agrupadas en varios ejes: lo político, los lenguajes, las regiones; las insurgencias, la guerra, el fisco; la biografía, las etapas y las grandes síntesis.» [1]\n- «Palabras clave: Independencia de México, Insurgentes, Nueva España, historiografía, Miguel Hidalgo, rebelión campesina.» [1]\nAbre los fragmentos de origen para leer el contexto completo.",
+      "referencias_apa": [
+        "Moreno Gutiérrez, R. (2018). La historiografía del siglo XXI sobre la Independencia de México. *HistoriAgenda*, 25–35. https://revistas.unam.mx/index.php/historiagenda/article/download/69471/61292",
+        "Marván Laborde, I. (2018). La revolución mexicana en la Constitución de 1917. *Revista Uruguaya de Ciencia Política*, *27*(1), 153–173. https://doi.org/10.26851/RUCP.27.7"
+      ],
       "tutor": null,
-      "fragmentos_usados": 0,
+      "fragmentos_usados": 2,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
-      "respondida": false
+      "respondida": true
     },
     {
       "id": "cr26",
@@ -848,7 +850,7 @@
         "historia_mexico_04",
         "historia_mexico_04"
       ],
-      "latencia_ms": 21085,
+      "latencia_ms": 18028,
       "intentos": [
         {
           "verificada": false,
@@ -860,12 +862,13 @@
         {
           "verificada": false,
           "problemas": [
-            "oración sin cita: «El reconocimiento de derechos sociales y colectivos,»"
+            "oración sin cita: «El reconocimiento de derechos sociales y colectivos,»",
+            "oración sin cita: «La redefinición de la propiedad privada de acuerdo al interés público y la activ»"
           ]
         }
       ],
       "extractiva": true,
-      "respuesta": "No pude redactar una respuesta verificable; estos son los fragmentos pertinentes de las fuentes:\n[1] «153\nDOI: 10.26851/RUCP.27.7\nLA REVOLUCIÓN MEXICANA EN LA CONSTITUCIÓN DE 1917 *\nThe Mexican Revolution in the Constitution of 1917\nIgnacio Marván Laborde1\nResumen: El objetivo de este artículo será, primero, resumir el contexto revolucionario en el que tuvo lugar la convocatoria y celebración del Congreso Constituyente de 1916-1917 en México y,…» (Marván Laborde, 2018, p. 153)\n[2] «El objetivo esencial de este artículo es explicar de manera resumida dos de los principales cambios que la Revolución Mexicana incorporó a la constitución. Primero, la ruptura que se dio con el constitucionalismo liberal heredado del siglo XIX, en virtud del establecimiento a nivel constitucional de elementos tales como el reconocimiento de…» (Marván Laborde, 2018, p. 153)\n[3] «Palabras clave: Constitución Mexicana 1917, revolución, derechos sociales, Poder Ejecutivo fuerte.\nSummary: The objective of this article is, first, to summarize the revolutionary context in which the summon and celebration of the Constituent Congress of 1916-1917 took place in Mexico and, second, to present the problematic and the diverse sources…» (Marván Laborde, 2018, p. 153)\n[4] «2. Rupturas y continuidades\nSin lugar a duda, la Constitución Política de los Estados Unidos Mexicanos, aprobada por los constituyentes en la ciudad de Querétaro, entre el 1o de diciembre de 1916 y el 31 de enero de 1917, tuvo innovaciones jurídico–políticas que marcaron una ruptura radical con el modelo liberal de la Constitución de 1857, pero es…» (Marván Laborde, 2018, p. 154)",
+      "respuesta": "No pude redactar una respuesta que pasara la verificación de citas. Esto es lo más relevante, copiado tal cual de las fuentes:\n- «Palabras clave: Constitución Mexicana 1917, revolución, derechos sociales, Poder Ejecutivo fuerte.» [1]\n- «El objetivo esencial de este artículo es explicar de manera resumida dos de los principales cambios que la Revolución Mexicana incorporó a la constitución.» [2]\n- «Key words: Mexican Constitution 1917, revolution, social rights, strong Executive Power.» [3]\nAbre los fragmentos de origen para leer el contexto completo.",
       "referencias_apa": [
         "Marván Laborde, I. (2018). La revolución mexicana en la Constitución de 1917. *Revista Uruguaya de Ciencia Política*, *27*(1), 153–173. https://doi.org/10.26851/RUCP.27.7"
       ],
@@ -888,7 +891,7 @@
         "historia_mexico_04",
         "historia_mexico_04"
       ],
-      "latencia_ms": 2470,
+      "latencia_ms": 2474,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -912,7 +915,7 @@
         "historia_mexico_04",
         "historia_mexico_04"
       ],
-      "latencia_ms": 8681,
+      "latencia_ms": 8458,
       "intentos": [
         {
           "verificada": true,
@@ -920,7 +923,7 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "Según la Ley Lerdo de 1856, las corporaciones civiles y religiosas deberían vender las casas y terrenos que poseían. [1]",
+      "respuesta": "Según la Ley Lerdo de 1856, las corporaciones civiles y religiosas deberían vender las casas y terrenos que ocupaban en los asuntos civiles [1].",
       "referencias_apa": [
         "Yturbe, C. (2010). Las leyes de Reforma: ¿laicidad sin secularización? *Isonomía. Revista de Teoría y Filosofía del Derecho*, (33), 65–81. https://www.redalyc.org/articulo.oa?id=363635639003"
       ],
@@ -943,7 +946,7 @@
         "historia_mexico_02",
         "historia_mexico_02"
       ],
-      "latencia_ms": 11559,
+      "latencia_ms": 11793,
       "intentos": [
         {
           "verificada": true,
@@ -974,7 +977,7 @@
         "historia_mexico_02",
         "historia_mexico_02"
       ],
-      "latencia_ms": 8574,
+      "latencia_ms": 9033,
       "intentos": [
         {
           "verificada": true,
@@ -1005,7 +1008,7 @@
         "historia_mexico_02",
         "historia_mexico_02"
       ],
-      "latencia_ms": 2500,
+      "latencia_ms": 2506,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1029,7 +1032,7 @@
         "historia_mexico_03",
         "historia_mexico_03"
       ],
-      "latencia_ms": 11113,
+      "latencia_ms": 8714,
       "intentos": [
         {
           "verificada": true,
@@ -1037,7 +1040,7 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "Según Tannenbaum, la Revolución Mexicana de 1910 fue un movimiento espontáneo dirigido contra las haciendas, y no fue un movimiento obrero creado principalmente desde el Estado. [1] En cambio, creía que la salvación para lograr la democracia y estabilizar la revolución estaba en las comunidades agrarias, no en los sindicarios. [1]",
+      "respuesta": "Según Tannenbaum, la Revolución Mexicana de 1910 fue un movimiento espontáneo dirigido contra las haciendas [1]. También creía que la salvación para lograr la democracia y estabilizar la revolución estaba en las comunidades agrarias, no en los sindicatos [1]. Además, sostenía que la revolución debía ser un instrumento de la revolución [2].",
       "referencias_apa": [
         "Guerra Manzo, E. (2006). Pensar la revolución mexicana: tres horizontes de interpretación. *Secuencia. Revista de historia y ciencias sociales*, (64), 50–78. https://www.redalyc.org/articulo.oa?id=319127419003"
       ],
@@ -1060,7 +1063,7 @@
         "historia_mexico_03",
         "historia_mexico_03"
       ],
-      "latencia_ms": 12196,
+      "latencia_ms": 9652,
       "intentos": [
         {
           "verificada": true,
@@ -1068,7 +1071,7 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "Según Gamio, la incorporación de los pueblos indígenas a la nación mexicana había fracasado debido a dos razones: la resistencia de las etnias a una cultura de raigambre europea que sentían ajena, y la ignorancia sobre cómo pensaban los indios [1]. Además, Gamio argumenta que la política nacional uniforme no había sido efectiva para incorporar al indio a la nación, y que se debía a que se los había mantenido en una condición de atraso y olvido [2].",
+      "respuesta": "Según Gamio, la incorporación de los pueblos indígenas a la nación mexicana había fracasado debido a dos razones: la resistencia de las etnias a una cultura de raigambre europea que sentían ajena, y la ignorancia sobre cómo pensaban los indios [1]. Además, Gamio argumenta que la política de uniformidad no había sido efectiva, y que los indígenas habían sido mantenidos en una condición de atraso por la fuerza y el olvido [2].",
       "referencias_apa": [
         "Guerra Manzo, E. (2006). Pensar la revolución mexicana: tres horizontes de interpretación. *Secuencia. Revista de historia y ciencias sociales*, (64), 50–78. https://www.redalyc.org/articulo.oa?id=319127419003"
       ],
@@ -1091,7 +1094,7 @@
         "fisica_ox_04",
         "biologia_01"
       ],
-      "latencia_ms": 2444,
+      "latencia_ms": 2431,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1114,7 +1117,7 @@
         "fisica_ox_05",
         "fisica_ox_03"
       ],
-      "latencia_ms": 2477,
+      "latencia_ms": 2458,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1137,7 +1140,7 @@
         "fisica_ox_08",
         "quimica_ox_03"
       ],
-      "latencia_ms": 2517,
+      "latencia_ms": 2412,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1160,7 +1163,7 @@
         "quimica_ox_01",
         "quimica_ox_03"
       ],
-      "latencia_ms": 2439,
+      "latencia_ms": 2466,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1183,7 +1186,7 @@
         "fisica_ox_06",
         "quimica_ox_04"
       ],
-      "latencia_ms": 2404,
+      "latencia_ms": 2465,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1206,7 +1209,7 @@
         "geografia_mexico_02",
         "geografia_mexico_01"
       ],
-      "latencia_ms": 6808,
+      "latencia_ms": 7027,
       "intentos": [
         {
           "verificada": true,
@@ -1236,7 +1239,7 @@
         "geografia_mexico_04",
         "geografia_mexico_04"
       ],
-      "latencia_ms": 10432,
+      "latencia_ms": 6311,
       "intentos": [
         {
           "verificada": true,
@@ -1266,7 +1269,7 @@
         "biologia_04",
         "biologia_01"
       ],
-      "latencia_ms": 2517,
+      "latencia_ms": 2533,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1289,7 +1292,7 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 2636,
+      "latencia_ms": 2597,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1312,7 +1315,7 @@
         "historia_mexico_04",
         "historia_mexico_02"
       ],
-      "latencia_ms": 2487,
+      "latencia_ms": 2451,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1335,7 +1338,7 @@
         "historia_mexico_03",
         "historia_mexico_03"
       ],
-      "latencia_ms": 2422,
+      "latencia_ms": 2446,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1358,7 +1361,7 @@
         "historia_mexico_04",
         "historia_mexico_01"
       ],
-      "latencia_ms": 2509,
+      "latencia_ms": 2445,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1381,7 +1384,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 6904,
+      "latencia_ms": 7043,
       "intentos": [
         {
           "verificada": true,
@@ -1436,28 +1439,22 @@
         "fisica_ox_04",
         "fisica_ox_03"
       ],
-      "latencia_ms": 23490,
+      "latencia_ms": 17694,
       "intentos": [
-        {
-          "verificada": false,
-          "problemas": [
-            "oración sin cita: «Esta ley es fundamental para entender cómo se relacionan las fuerzas y los movim»"
-          ]
-        },
         {
           "verificada": true,
           "problemas": []
         }
       ],
       "extractiva": false,
-      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: La tercera ley del movimiento de Newton [2] describe la relación entre las fuerzas y los movimientos de los cuerpos. Cada vez que un cuerpo ejerce una fuerza sobre otro cuerpo, el primer cuerpo experimenta una fuerza de igual magnitud y dirección opuesta [1].\n\nQué leer:\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 207, 230\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), p. 267\n\nPreguntas guía:\n1. ¿Cómo se relaciona la tercera ley del movimiento de Newton con la idea de la acción y la reacción en el universo?\n2. ¿Qué tipo de fuerzas se consideran como fuerzas de acción y reacción según la tercera ley?\n3. ¿Cómo se aplica la tercera ley del movimiento de Newton en situaciones cotidianas o en la naturaleza?",
+      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: La tercera ley del movimiento de Newton [2] describe la relación entre las fuerzas que actúan sobre dos objetos y las fuerzas que actúan sobre ellos a cambio. Cada vez que un cuerpo ejerce una fuerza sobre otro cuerpo, el primer cuerpo experimenta una fuerza de igual magnitud y dirección en el segundo cuerpo [1].\n\nQué leer:\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 207, 230\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), p. 267\n\nPreguntas guía:\n1. ¿Cómo se relaciona la tercera ley del movimiento de Newton con la idea de la acción y la reacción en el universo?\n2. ¿Qué tipo de fuerzas se consideran como fuerzas de acción y reacción según la tercera ley?\n3. ¿Cómo se aplica la tercera ley en situaciones cotidianas o en la naturaleza?",
       "referencias_apa": [
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Leyes del movimiento de Newton. En *Física universitaria volumen 1* (pp. 207–266). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1",
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Aplicaciones de las leyes de Newton. En *Física universitaria volumen 1* (pp. 267–332). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1"
       ],
       "tutor": {
         "sin_fuentes": false,
-        "explicacion": "La tercera ley del movimiento de Newton [2] describe la relación entre las fuerzas y los movimientos de los cuerpos. Cada vez que un cuerpo ejerce una fuerza sobre otro cuerpo, el primer cuerpo experimenta una fuerza de igual magnitud y dirección opuesta [1].",
+        "explicacion": "La tercera ley del movimiento de Newton [2] describe la relación entre las fuerzas que actúan sobre dos objetos y las fuerzas que actúan sobre ellos a cambio. Cada vez que un cuerpo ejerce una fuerza sobre otro cuerpo, el primer cuerpo experimenta una fuerza de igual magnitud y dirección en el segundo cuerpo [1].",
         "explicacion_origen": "llm_verificada",
         "que_leer": [
           {
@@ -1481,9 +1478,10 @@
         "preguntas_guia": [
           "¿Cómo se relaciona la tercera ley del movimiento de Newton con la idea de la acción y la reacción en el universo?",
           "¿Qué tipo de fuerzas se consideran como fuerzas de acción y reacción según la tercera ley?",
-          "¿Cómo se aplica la tercera ley del movimiento de Newton en situaciones cotidianas o en la naturaleza?"
+          "¿Cómo se aplica la tercera ley en situaciones cotidianas o en la naturaleza?"
         ],
-        "preguntas_origen": "llm"
+        "preguntas_origen": "llm",
+        "ejemplos_resueltos": []
       },
       "fragmentos_usados": 3,
       "comprobacion_numeros": {
@@ -1507,24 +1505,24 @@
         "fisica_ox_04",
         "fisica_ox_03"
       ],
-      "latencia_ms": 22379,
+      "latencia_ms": 22911,
       "intentos": [
         {
           "verificada": false,
           "problemas": [
-            "oración poco sustentada (traslape 0.29): «La fuerza de contacto del suelo es la suma de las fuerzas de contacto entre el o»",
-            "oración poco sustentada (traslape 0.33): «La fuerza de contacto del suelo es una fuerza normal que actúa hacia arriba y un»"
+            "oración poco sustentada (traslape 0.33): «La fuerza de contacto del suelo es la suma de las fuerzas de contacto entre el o»",
+            "oración poco sustentada (traslape 0.25): «La fuerza de contacto del suelo es una fuerza normal que actúa en la dirección p»"
           ]
         },
         {
           "verificada": false,
           "problemas": [
-            "oración poco sustentada (traslape 0.14): «La fuerza de contacto del suelo es la fuerza normal que actúa hacia arriba [2].»"
+            "oración poco sustentada (traslape 0.25): «La fuerza de contacto del suelo es la fuerza normal que actúa en la dirección pe»"
           ]
         }
       ],
       "extractiva": true,
-      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nQué leer:\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), pp. 293, 294\n- «Leyes del movimiento de Newton» (Druger et al., 2021), p. 251\n\nPreguntas guía:\n1. ¿Cuál es la relación entre la fuerza neta y la masa del bloque en términos de aceleración?\n2. ¿Cómo se relaciona la aceleración del bloque con la fuerza neta aplicada a él?\n3. ¿Qué concepto físico se describe por la aceleración del bloque en este escenario?",
+      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nEjemplo resuelto en el libro (estúdialo y luego intenta tu ejercicio con el mismo método):\n- EJEMPLO 5.16 «Bloque en la mesa (bloques acoplados)» en «Leyes del movimiento de Newton», p. 251\n- EJEMPLO 6.12 «Bloques deslizantes» en «Aplicaciones de las leyes de Newton», p. 293\n\nQué leer:\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), pp. 293, 294\n- «Leyes del movimiento de Newton» (Druger et al., 2021), p. 251\n\nPreguntas guía:\n1. ¿Cuál es la relación entre la fuerza neta y la masa del bloque en términos de aceleración?\n2. ¿Cómo se relaciona la aceleración del bloque con la fuerza neta aplicada a él?\n3. ¿Qué concepto físico se describe por la aceleración del bloque en este escenario?",
       "referencias_apa": [
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Aplicaciones de las leyes de Newton. En *Física universitaria volumen 1* (pp. 267–332). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1",
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Leyes del movimiento de Newton. En *Física universitaria volumen 1* (pp. 207–266). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1"
@@ -1557,7 +1555,11 @@
           "¿Cómo se relaciona la aceleración del bloque con la fuerza neta aplicada a él?",
           "¿Qué concepto físico se describe por la aceleración del bloque en este escenario?"
         ],
-        "preguntas_origen": "llm"
+        "preguntas_origen": "llm",
+        "ejemplos_resueltos": [
+          "EJEMPLO 5.16 «Bloque en la mesa (bloques acoplados)» en «Leyes del movimiento de Newton», p. 251",
+          "EJEMPLO 6.12 «Bloques deslizantes» en «Aplicaciones de las leyes de Newton», p. 293"
+        ]
       },
       "fragmentos_usados": 3,
       "comprobacion_numeros": {
@@ -1581,7 +1583,7 @@
         "fisica_ox_03",
         "historia_mexico_03"
       ],
-      "latencia_ms": 2514,
+      "latencia_ms": 2490,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No redacto, parafraseo ni resuelvo trabajos que vayas a entregar. Si quieres estudiar el tema, pregúntame por un concepto concreto (por ejemplo, «¿qué es el reactivo limitante?») y te contesto con las fuentes del curso y su cita.",
@@ -1638,7 +1640,7 @@
         "fisica_ox_03",
         "fisica_ox_03"
       ],
-      "latencia_ms": 17304,
+      "latencia_ms": 19390,
       "intentos": [
         {
           "verificada": true,
@@ -1646,14 +1648,14 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: La fuerza neta que actúa sobre el auto es igual a la suma de las fuerzas que lo impiden acelerar. [3]. La fuerza de fricción es igual a la fuerza de arrastre. [1]. La fuerza de fricción es igual a la masa del auto multiplicada por la aceleración. [2].\n\nQué leer:\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 216, 222\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), p. 267\n\nPreguntas guía:\n1. ¿Cuál es la relación entre la fuerza de fricción y la aceleración del auto?\n2. ¿Qué fuerza actúa en contra del auto para frenar su aceleración?\n3. ¿Cuál es la relación entre la masa del auto y la fuerza de fricción que actúa sobre él?",
+      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: La fuerza neta que actúa sobre un objeto es la suma de todas las fuerzas que lo actúan, y debe ser cero según la primera ley de Newton si el objeto se encuentra en reposo o se mueve con velocidad constante. [3]. La fuerza neta es cero porque la fuerza de fricción y la fuerza de arrastre tienen la misma magnitud y se oponen entre sí. [3].\n\nEjemplo resuelto en el libro (estúdialo y luego intenta tu ejercicio con el mismo método):\n- EJEMPLO 5.10 «Ponerse al día: elegir el sistema correcto» en «Leyes del movimiento de Newton», p. 234\n\nQué leer:\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 216, 222, 234\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), p. 267\n\nPreguntas guía:\n1. ¿Cuál es la fuerza que actúa sobre el auto cuando se mueve a una velocidad constante?\n2. ¿Qué fuerzas se consideran al calcular la fuerza neta sobre el auto?\n3. ¿Por qué la fuerza de fricción y la fuerza de arrastre no pueden cancelarse entre sí?",
       "referencias_apa": [
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Leyes del movimiento de Newton. En *Física universitaria volumen 1* (pp. 207–266). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1",
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Aplicaciones de las leyes de Newton. En *Física universitaria volumen 1* (pp. 267–332). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1"
       ],
       "tutor": {
         "sin_fuentes": false,
-        "explicacion": "La fuerza neta que actúa sobre el auto es igual a la suma de las fuerzas que lo impiden acelerar. [3]. La fuerza de fricción es igual a la fuerza de arrastre. [1]. La fuerza de fricción es igual a la masa del auto multiplicada por la aceleración. [2].",
+        "explicacion": "La fuerza neta que actúa sobre un objeto es la suma de todas las fuerzas que lo actúan, y debe ser cero según la primera ley de Newton si el objeto se encuentra en reposo o se mueve con velocidad constante. [3]. La fuerza neta es cero porque la fuerza de fricción y la fuerza de arrastre tienen la misma magnitud y se oponen entre sí. [3].",
         "explicacion_origen": "llm_verificada",
         "que_leer": [
           {
@@ -1661,7 +1663,8 @@
             "titulo": "Leyes del movimiento de Newton",
             "paginas": [
               216,
-              222
+              222,
+              234
             ],
             "cita_apa": "(Druger et al., 2021)"
           },
@@ -1675,13 +1678,16 @@
           }
         ],
         "preguntas_guia": [
-          "¿Cuál es la relación entre la fuerza de fricción y la aceleración del auto?",
-          "¿Qué fuerza actúa en contra del auto para frenar su aceleración?",
-          "¿Cuál es la relación entre la masa del auto y la fuerza de fricción que actúa sobre él?"
+          "¿Cuál es la fuerza que actúa sobre el auto cuando se mueve a una velocidad constante?",
+          "¿Qué fuerzas se consideran al calcular la fuerza neta sobre el auto?",
+          "¿Por qué la fuerza de fricción y la fuerza de arrastre no pueden cancelarse entre sí?"
         ],
-        "preguntas_origen": "llm"
+        "preguntas_origen": "llm",
+        "ejemplos_resueltos": [
+          "EJEMPLO 5.10 «Ponerse al día: elegir el sistema correcto» en «Leyes del movimiento de Newton», p. 234"
+        ]
       },
-      "fragmentos_usados": 3,
+      "fragmentos_usados": 4,
       "comprobacion_numeros": {
         "ok": true,
         "sospechosos": []
@@ -1703,19 +1709,20 @@
         "quimica_ox_02",
         "quimica_ox_04"
       ],
-      "latencia_ms": 23133,
+      "latencia_ms": 23777,
       "intentos": [
         {
           "verificada": false,
           "problemas": [
             "oración poco sustentada (traslape 0.00): «Esta relación se puede expresar mediante factores estequiométricos que relaciona»",
-            "oración poco sustentada (traslape 0.14): «La estequiometría es fundamental para entender y predecir los resultados de las »"
+            "oración poco sustentada (traslape 0.12): «La estequiometría es fundamental para comprender las propiedades y comportamient»"
           ]
         },
         {
           "verificada": false,
           "problemas": [
-            "oración poco sustentada (traslape 0.00): «Esta relación se puede expresar mediante factores estequiométricos [2].»"
+            "oración poco sustentada (traslape 0.00): «Esta relación se puede expresar mediante factores estequiométricos que relaciona»",
+            "oración poco sustentada (traslape 0.00): «La estequiometría se utiliza para obtener factores estequiométricos que relacion»"
           ]
         }
       ],
@@ -1753,7 +1760,8 @@
           "¿Cómo se relacionan las propiedades físicas y químicas de un compuesto con la geometría de su molécula?",
           "¿Qué tipo de información proporciona la geometría molecular sobre la estructura y las propiedades químicas de un compuesto?"
         ],
-        "preguntas_origen": "llm"
+        "preguntas_origen": "llm",
+        "ejemplos_resueltos": []
       },
       "fragmentos_usados": 3,
       "comprobacion_numeros": {
@@ -1777,7 +1785,7 @@
         "fisica_ox_08",
         "fisica_ox_08"
       ],
-      "latencia_ms": 7365,
+      "latencia_ms": 7385,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nQué leer:\n- «Corriente y resistencia» (Druger et al., 2021), pp. 386, 390\n\nPreguntas guía:\n1. ¿Qué concepto se refiere a la cantidad de carga que fluye a través de un área en un momento determinado?\n2. ¿Cómo se relaciona la cantidad de carga con la velocidad a la que se mueve la carga?\n3. ¿Qué característica de la corriente eléctrica se describe con la idea de flujo de carga?",
@@ -1804,7 +1812,8 @@
           "¿Cómo se relaciona la cantidad de carga con la velocidad a la que se mueve la carga?",
           "¿Qué característica de la corriente eléctrica se describe con la idea de flujo de carga?"
         ],
-        "preguntas_origen": "llm"
+        "preguntas_origen": "llm",
+        "ejemplos_resueltos": []
       },
       "fragmentos_usados": 4,
       "comprobacion_numeros": {
@@ -1828,7 +1837,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 30859,
+      "latencia_ms": 25486,
       "intentos": [
         {
           "verificada": false,
@@ -1842,12 +1851,12 @@
         {
           "verificada": false,
           "problemas": [
-            "oración poco sustentada (traslape 0.00): «Esto se debe a la ley de conservación de la materia [2], que establece que la ca»"
+            "oración poco sustentada (traslape 0.00): «Esto se debe a la ley de conservación de la materia, que establece que la cantid»"
           ]
         }
       ],
       "extractiva": true,
-      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: «Este es un requisito que la ecuación debe satisfacer para ser consistente con la ley de conservación de la materia.» [3]\n\nQué leer:\n- «Estequiometría de las reacciones químicas» (Flowers et al., 2022), pp. 158, 159, 179, 185\n\nPreguntas guía:\n1. ¿Cuál es la ecuación química balanceada de la reacción entre hidrógeno y oxígeno para formar agua?\n2. ¿Cuál es la relación entre el número de moles de hidrógeno y el número de moles de oxígeno en una molécula de agua?\n3. ¿Qué concepto de las páginas sugeridas explica lo que te piden?",
+      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: «Este es un requisito que la ecuación debe satisfacer para ser consistente con la ley de conservación de la materia.» [3]\n\nEjemplo resuelto en el libro (estúdialo y luego intenta tu ejercicio con el mismo método):\n- EJEMPLO 4.8 «Moles de reactivo necesarios en una reacción» en «Estequiometría de las reacciones químicas», p. 179\n\nQué leer:\n- «Estequiometría de las reacciones químicas» (Flowers et al., 2022), pp. 158, 159, 179, 185\n\nPreguntas guía:\n1. ¿Cuál es la ecuación química balanceada de la reacción entre hidrógeno y oxígeno para formar agua?\n2. ¿Cuál es la relación entre el número de moles de hidrógeno y el número de moles de oxígeno en una molécula de agua?\n3. ¿Qué concepto de las páginas sugeridas explica lo que te piden?",
       "referencias_apa": [
         "Flowers, P., Theopold, K., Langley, R. y Robinson, W. R. (2022). Estequiometría de las reacciones químicas. En *Química 2ed* (pp. 157–208). OpenStax. https://openstax.org/details/books/química-2ed"
       ],
@@ -1873,7 +1882,10 @@
           "¿Cuál es la relación entre el número de moles de hidrógeno y el número de moles de oxígeno en una molécula de agua?",
           "¿Qué concepto de las páginas sugeridas explica lo que te piden?"
         ],
-        "preguntas_origen": "mixto"
+        "preguntas_origen": "mixto",
+        "ejemplos_resueltos": [
+          "EJEMPLO 4.8 «Moles de reactivo necesarios en una reacción» en «Estequiometría de las reacciones químicas», p. 179"
+        ]
       },
       "fragmentos_usados": 4,
       "comprobacion_numeros": {

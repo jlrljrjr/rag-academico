@@ -93,11 +93,17 @@ def consultar_fuentes(url: str) -> dict:
         return {"ok": False, "error": str(error)[:200]}
 
 
-def preguntar_api(pregunta: str, materia: str | None) -> dict:
+def preguntar_api(
+    pregunta: str, materia: str | None, tema: str | None = None, pregunta_anterior: str | None = None
+) -> dict:
     """Devuelve {'ok': True, 'datos': ...} o {'ok': False, 'error': mensaje claro}."""
     cuerpo = {"pregunta": pregunta}
     if materia:
         cuerpo["materia"] = materia
+    if tema:
+        cuerpo["tema"] = tema
+    if pregunta_anterior:
+        cuerpo["pregunta_anterior"] = pregunta_anterior
     try:
         r = requests.post(f"{URL_API}/preguntar", json=cuerpo, timeout=TIMEOUT_PREGUNTA)
     except requests.ConnectionError:
@@ -151,14 +157,26 @@ def mostrar_respuesta(datos: dict) -> None:
         st.caption(f"Tiempo de respuesta: {float(detalle['latencia_ms']) / 1000:.1f} s")
 
 
-def mostrar_mensaje(mensaje: dict) -> None:
+def bonito(clave: str) -> str:
+    return clave.replace("_", " ").capitalize()
+
+
+def mostrar_mensaje(mensaje: dict, indice: int | None = None, pregunta_previa: str | None = None) -> None:
     with st.chat_message(mensaje["rol"]):
         if mensaje["rol"] == "user":
+            if mensaje.get("seguimiento_de"):
+                st.caption(f"↪ Seguimiento de: {mensaje['seguimiento_de']}")
             st.text(mensaje["texto"])
         elif mensaje.get("error"):
             st.error(mensaje["error"])
         else:
             mostrar_respuesta(mensaje["datos"])
+            # El botón va debajo de cada respuesta útil y usa la pregunta que la originó.
+            tipo = mensaje["datos"].get("tipo")
+            if pregunta_previa and indice is not None and tipo in ("respuesta", "modo_tutor"):
+                if st.button("↪ Hacer una pregunta de seguimiento", key=f"seguir_{indice}"):
+                    st.session_state.seguimiento = pregunta_previa
+                    st.rerun()
 
 
 # ---------------------------------------------------------------- barra lateral
@@ -194,20 +212,31 @@ with st.sidebar:
     materias = sorted({f["materia"] for f in fuentes["datos"]}) if fuentes["ok"] else []
     if not materias and salud["ok"]:
         materias = sorted(salud["datos"].get("indice", {}).get("materias", []) or [])
-    opcion = st.selectbox("Buscar en", ["Todas"] + materias, format_func=lambda m: m.replace("_", " ").capitalize())
+    opcion = st.selectbox("Buscar en", ["Todas"] + materias, format_func=bonito)
     materia = None if opcion == "Todas" else opcion
+    tema = None
+    if materia and fuentes["ok"]:
+        temas = sorted({f["topico"] for f in fuentes["datos"] if f["materia"] == materia and f.get("topico")})
+        opcion_tema = st.selectbox("Tema", ["Todos"] + temas, format_func=bonito, key=f"tema_{materia}")
+        tema = None if opcion_tema == "Todos" else opcion_tema
 
     st.header("Catálogo de fuentes")
     if not fuentes["ok"]:
         st.caption(f"No se pudo cargar el catálogo: {fuentes['error']}")
     else:
-        for f in fuentes["datos"]:
+        visibles = [
+            f for f in fuentes["datos"]
+            if (not materia or f["materia"] == materia) and (not tema or f.get("topico") == tema)
+        ]
+        st.caption(f"{len(visibles)} fuentes" + (f" de {bonito(materia)}" if materia else ""))
+        for f in visibles:
             with st.expander(str(f.get("titulo", f.get("id", "fuente")))):
-                st.caption(f"Materia: {f.get('materia', '')}")
+                st.caption(f"Materia: {bonito(f.get('materia', ''))} · Tema: {bonito(f.get('topico', ''))}")
                 st.text(sin_asteriscos(f.get("referencia_apa", "")))
 
     if st.button("Borrar conversación"):
         st.session_state.mensajes = []
+        st.session_state.seguimiento = None
         st.rerun()
 
 # ---------------------------------------------------------------- cuerpo
@@ -219,18 +248,32 @@ st.info(
 
 if "mensajes" not in st.session_state:
     st.session_state.mensajes = []
+if "seguimiento" not in st.session_state:
+    st.session_state.seguimiento = None
 
-for m in st.session_state.mensajes:
-    mostrar_mensaje(m)
+for i, m in enumerate(st.session_state.mensajes):
+    previa = st.session_state.mensajes[i - 1] if i else None
+    mostrar_mensaje(m, i, previa["texto"] if previa and previa["rol"] == "user" else None)
 
-pregunta = st.chat_input("Escribe tu pregunta sobre las fuentes…")
+# Memoria solo a pedido: la siguiente pregunta lleva la anterior como contexto si el alumno pulsó el botón.
+anterior = st.session_state.seguimiento
+if anterior:
+    col_texto, col_boton = st.columns([5, 1])
+    col_texto.info(f"↪ Tu siguiente pregunta se responderá como seguimiento de: «{anterior}»")
+    if col_boton.button("Cancelar", key="cancelar_seguimiento"):
+        st.session_state.seguimiento = None
+        st.rerun()
+
+texto_entrada = "Escribe tu pregunta de seguimiento…" if anterior else "Escribe tu pregunta sobre las fuentes…"
+pregunta = st.chat_input(texto_entrada)
 if pregunta:
-    entrada = {"rol": "user", "texto": pregunta}
+    entrada = {"rol": "user", "texto": pregunta, "seguimiento_de": anterior}
     st.session_state.mensajes.append(entrada)
+    st.session_state.seguimiento = None
     mostrar_mensaje(entrada)
     with st.chat_message("assistant"):
-        with st.spinner("Buscando en las fuentes y redactando la respuesta (puede tardar 20-40 s)…"):
-            resultado = preguntar_api(pregunta, materia)
+        with st.spinner("Buscando en las fuentes y redactando la respuesta (suele tardar 10-30 s)…"):
+            resultado = preguntar_api(pregunta, materia, tema, anterior)
         if resultado["ok"]:
             salida = {"rol": "assistant", "datos": resultado["datos"]}
         else:
@@ -240,3 +283,4 @@ if pregunta:
         else:
             mostrar_respuesta(salida["datos"])
     st.session_state.mensajes.append(salida)
+    st.rerun()  # vuelve a dibujar el historial con el botón de seguimiento bajo esta respuesta
