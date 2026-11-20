@@ -34,10 +34,18 @@ def _post(ruta: str, cuerpo: dict, timeout: float) -> dict:
     return respuesta.json()
 
 
-def embeber(textos: list[str]) -> list[list[float]]:
-    """Embeddings normalizados (bge-m3 vía Ollama) para una lista de textos."""
+def embeber(textos: list[str], en_cpu: bool | None = None) -> list[list[float]]:
+    """Embeddings normalizados (bge-m3 vía Ollama) para una lista de textos.
+
+    Por defecto (EMBEDDINGS_EN_CPU=1) bge-m3 corre en CPU: en una GPU de 4 GB no caben los dos modelos y
+    Ollama descargaba llama3.2 en cada pregunta (unos 20 s de carga). El indexado pasa en_cpu=False.
+    """
     config = obtener_configuracion()
-    datos = _post("/api/embed", {"model": config.embeddings_modelo, "input": textos}, config.llm_timeout)
+    cpu = config.embeddings_en_cpu if en_cpu is None else en_cpu
+    cuerpo = {"model": config.embeddings_modelo, "input": textos, "keep_alive": config.ollama_keep_alive}
+    if cpu:
+        cuerpo["options"] = {"num_gpu": 0}
+    datos = _post("/api/embed", cuerpo, config.llm_timeout)
     embeddings = datos.get("embeddings")
     if not embeddings or len(embeddings) != len(textos):
         raise OllamaNoDisponible("Ollama devolvió una respuesta de embeddings inesperada.")
@@ -50,6 +58,7 @@ def chatear(mensajes: list[dict], temperatura: float | None = None) -> str:
         "model": config.llm_modelo,
         "messages": mensajes,
         "stream": False,
+        "keep_alive": config.ollama_keep_alive,
         "options": {
             "temperature": config.llm_temperatura if temperatura is None else temperatura,
             "num_ctx": config.llm_contexto,

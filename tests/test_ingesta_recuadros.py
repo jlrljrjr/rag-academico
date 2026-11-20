@@ -140,7 +140,7 @@ def test_indexado_incremental_borra_obsoletos_y_no_reembebe(monkeypatch):
     coleccion = _ColeccionFalsa(viejos)
     monkeypatch.setattr(modulo_indexar, "cargar_fragmentos", lambda _: nuevos)
     monkeypatch.setattr(modulo_indexar, "obtener_coleccion", lambda crear=False: coleccion)
-    monkeypatch.setattr(modulo_indexar, "embeber", lambda textos: [[0.0]] * len(textos))
+    monkeypatch.setattr(modulo_indexar, "embeber", lambda textos, **_: [[0.0]] * len(textos))
     monkeypatch.setattr(modulo_indexar, "obtener_configuracion", lambda: SimpleNamespace(ruta_procesados=None, embeddings_lote=16))
 
     resumen = modulo_indexar.indexar()

@@ -11,6 +11,42 @@ disponibles."* sin llamar al modelo.
 de reglas y no hace la tarea: si le piden redactar un trabajo o resolver un ejercicio, entra en
 **modo tutor** (explica el concepto con citas, indica qué leer y propone 3 preguntas guía).
 
+## Probar en tu computadora (equipo)
+
+Para correr el asistente en tu laptop sin construir el índice desde cero.
+
+**Necesitas:** Windows 10 u 11, 8 GB de RAM como mínimo (mejor 16), unos 6 GB libres en disco y conexión a internet la primera vez. Con tarjeta NVIDIA responde más rápido; sin ella también funciona, pero tarda más.
+
+1. Instala [Python 3.13](https://www.python.org/downloads/) (marca «Add python.exe to PATH») y [Ollama](https://ollama.com/download).
+2. Crea una carpeta, por ejemplo `RAG_ACADEMICO`, y dentro descarga este repositorio con el nombre `Codigo`:
+   ```
+   git clone https://github.com/jlrljrjr/rag-academico.git Codigo
+   ```
+   Si no tienes git, en GitHub usa «Code → Download ZIP», descomprímelo y renombra la carpeta a `Codigo`.
+3. Del Drive del equipo, en `Documentos finales/RAG funcional`, baja `RAG_Academico_datos_<fecha>.zip` y descomprímelo. Trae dos carpetas:
+   - `Fuentes`: va dentro de `RAG_ACADEMICO`, junto a `Codigo`.
+   - `datos`: va dentro de `Codigo` (reemplaza la que trae el repositorio). Es el índice ya construido.
+
+   Debe quedar así:
+   ```
+   RAG_ACADEMICO/
+   ├── Fuentes/          (catalogo.csv y una carpeta por materia)
+   └── Codigo/
+       ├── datos/vectorstore/chroma.sqlite3
+       ├── iniciar.bat
+       └── ...
+   ```
+4. Doble clic en `Codigo\iniciar.bat`. La primera vez crea el entorno de Python, instala las dependencias y baja los modelos `llama3.2` y `bge-m3` (3.2 GB). Puede tardar de 10 a 20 minutos según tu internet. Las siguientes veces arranca en segundos.
+5. Se abre el navegador en `http://localhost:8501`. Si no, abre esa dirección tú. En el panel izquierdo debe decir «Sistema listo» con 3441 fragmentos y 24 fuentes.
+
+**Qué probar:** una pregunta de cada materia, una pregunta que no esté en las fuentes (debe negarse), una petición de tarea como «hazme un ensayo sobre…» (debe entrar a modo tutor) y algo ajeno al estudio (debe rechazarlo). Anota en el grupo la pregunta, lo que respondió y cuánto tardó.
+
+**Si algo falla:**
+- «Ollama no disponible»: abre la app de Ollama o corre `ollama serve` en una terminal.
+- «Falta la carpeta Fuentes»: revisa que `Fuentes` esté junto a `Codigo` y no dentro.
+- La interfaz dice 0 fragmentos: la carpeta `datos` no quedó dentro de `Codigo`.
+- Tarda más de un minuto por respuesta: es normal sin tarjeta NVIDIA. Cierra otros programas pesados.
+
 ## Estructura
 
 ```

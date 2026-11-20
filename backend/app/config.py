@@ -65,6 +65,9 @@ class Configuracion:
     peticiones_por_minuto: int = 6
     tiempo_max_pregunta: float = 150.0
     api_docs: bool = False
+    # bge-m3 en CPU: llama3.2 se queda cargado en la GPU de 4 GB y no se intercambian modelos en cada pregunta.
+    embeddings_en_cpu: bool = True
+    ollama_keep_alive: str = "30m"
 
 
 @lru_cache(maxsize=1)
@@ -102,4 +105,6 @@ def obtener_configuracion() -> Configuracion:
         peticiones_por_minuto=max(0, _entero("PETICIONES_POR_MINUTO", 6)),
         tiempo_max_pregunta=max(0.0, _flotante("TIEMPO_MAX_PREGUNTA", 150.0)),
         api_docs=_booleano("API_DOCS", False),
+        embeddings_en_cpu=_booleano("EMBEDDINGS_EN_CPU", True),
+        ollama_keep_alive=os.getenv("OLLAMA_KEEP_ALIVE", "30m").strip() or "30m",
     )
