@@ -15,7 +15,7 @@ import requests
 import streamlit as st
 
 URL_API = os.environ.get("RAG_API_URL", "http://127.0.0.1:8000").rstrip("/")
-TIMEOUT_PREGUNTA = 120  # las respuestas tardan ~20-40 s
+TIMEOUT_PREGUNTA = 170  # más que TIEMPO_MAX_PREGUNTA (150 s) de la API, para que llegue su aviso 504
 TIMEOUT_CORTO = 10
 
 # tipo -> (icono, etiqueta, explicación para el alumno, función de color de st)

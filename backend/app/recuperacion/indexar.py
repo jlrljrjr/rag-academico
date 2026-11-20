@@ -60,7 +60,7 @@ def indexar(materias: set[str] | None = None, reconstruir: bool = False) -> dict
     lote = config.embeddings_lote
     for i in range(0, len(pendientes), lote):
         grupo = pendientes[i : i + lote]
-        vectores = embeber([f["texto"] for f in grupo])
+        vectores = embeber([f["texto"] for f in grupo], en_cpu=False)
         coleccion.upsert(
             ids=[f["id"] for f in grupo],
             embeddings=vectores,
