@@ -39,7 +39,13 @@ Para correr el asistente en tu laptop sin construir el índice desde cero.
 4. Doble clic en `Codigo\iniciar.bat`. La primera vez crea el entorno de Python, instala las dependencias y baja los modelos `llama3.2` y `bge-m3` (3.2 GB). Puede tardar de 10 a 20 minutos según tu internet. Las siguientes veces arranca en segundos.
 5. Se abre el navegador en `http://localhost:8501`. Si no, abre esa dirección tú. En el panel izquierdo debe decir «Sistema listo» con 3441 fragmentos y 24 fuentes.
 
-**Qué probar:** una pregunta de cada materia, una pregunta que no esté en las fuentes (debe negarse), una petición de tarea como «hazme un ensayo sobre…» (debe entrar a modo tutor) y algo ajeno al estudio (debe rechazarlo). Anota en el grupo la pregunta, lo que respondió y cuánto tardó.
+**Cómo se usa la interfaz:**
+- En el panel izquierdo, «Buscar en» limita la búsqueda a una materia y «Tema» a un tema de esa materia (por ejemplo, Física → Energía). El catálogo de abajo muestra solo las fuentes del filtro.
+- Cada pregunta se responde sola, sin memoria. Para seguir con el mismo tema («explícalo más», «¿y en el caso de…?»), pulsa **↪ Hacer una pregunta de seguimiento** debajo de la respuesta y luego escribe. Solo esa pregunta lleva el contexto de la anterior.
+- Si pides un ejercicio («dame un ejercicio de estequiometría», «¿cómo calculo la fuerza si la masa es 5 kg?»), entra al modo tutor: explica el concepto, señala el ejemplo resuelto del libro con su página y propone preguntas guía. No da el resultado.
+- Si el modelo no logra una redacción que pase la verificación de citas, en lugar del texto redactado verás las oraciones más relevantes copiadas tal cual de las fuentes.
+
+**Qué probar:** una pregunta de cada materia, una pregunta que no esté en las fuentes (debe negarse), una pregunta de seguimiento, un ejercicio, una petición de tarea como «hazme un ensayo sobre…» (debe entrar a modo tutor) y algo ajeno al estudio (debe rechazarlo). Anota en el grupo la pregunta, lo que respondió y cuánto tardó.
 
 **Si algo falla:**
 - «Ollama no disponible»: abre la app de Ollama o corre `ollama serve` en una terminal.
@@ -115,6 +121,10 @@ $cuerpo = @{ pregunta = "¿Qué establece el teorema de trabajo-energía?"; mate
 Invoke-RestMethod http://127.0.0.1:8000/preguntar -Method Post -ContentType "application/json; charset=utf-8" -Body ([Text.Encoding]::UTF8.GetBytes($cuerpo))
 ```
 
+Campos opcionales del cuerpo: `materia`, `tema` (la columna `topico` del catálogo; debe pertenecer a la materia si
+se manda) y `pregunta_anterior` (solo para preguntas de seguimiento: se busca y se clasifica junto con la
+anterior, así que una tarea partida en dos mensajes también entra a modo tutor).
+
 `POST /preguntar` devuelve:
 
 ```json
@@ -138,14 +148,19 @@ Con `tipo = "modo_tutor"`, `respuesta` trae el texto ya armado y `tutor` trae la
   "explicacion_origen": "llm_verificada | extractiva | omitida | omitida_por_numeros | omitida_parafrasis",
   "que_leer": [{"id_fuente": "fisica_ox_03", "titulo": "...", "paginas": [214, 216], "cita_apa": "(Druger et al., 2021)"}],
   "preguntas_guia": ["¿...?", "¿...?", "¿...?"],
-  "preguntas_origen": "llm | mixto | plantilla"
+  "preguntas_origen": "llm | mixto | plantilla",
+  "ejemplos_resueltos": ["EJEMPLO 3.14 «Caída libre de una pelota» en «Movimiento rectilíneo», p. 137"]
 }
 ```
+
+Si el verificador rechaza los dos intentos del LLM en una consulta, `detalle.respaldo` dice qué se mostró:
+`resumen` (las oraciones de los fragmentos más parecidas a la pregunta, textuales y con [n]) o `fragmentos`
+(el volcado anterior, si ninguna oración sirve).
 
 Si la petición de tarea no tiene evidencia suficiente, `tutor.sin_fuentes` es `true`, `respuesta` es una
 plantilla fija y no hay fragmentos. En `detalle` se agrega `comprobacion_numeros` (`ok`, `sospechosos`).
 
-Errores: 422 si la pregunta está vacía, pasa de `MAX_LONGITUD_PREGUNTA` o la materia no existe;
+Errores: 422 si la pregunta está vacía, pasa de `MAX_LONGITUD_PREGUNTA` o la materia o el tema no existen;
 503 si Ollama no responde o el índice está vacío (con un mensaje que lo dice).
 
 ## Pruebas

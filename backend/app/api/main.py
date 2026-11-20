@@ -111,6 +111,17 @@ LIMITADOR = Limitador(CONFIG.concurrencia_max, CONFIG.cola_max, CONFIG.peticione
 class Pregunta(BaseModel):
     pregunta: str = Field(..., min_length=3, max_length=CONFIG.max_longitud_pregunta)
     materia: str | None = Field(default=None, max_length=50)
+    tema: str | None = Field(default=None, max_length=50)
+    # Solo cuando el alumno pulsa "Pregunta de seguimiento": la pregunta anterior da el contexto.
+    pregunta_anterior: str | None = Field(default=None, max_length=CONFIG.max_longitud_pregunta)
+
+    @field_validator("pregunta_anterior")
+    @classmethod
+    def _anterior_limpia(cls, valor: str | None) -> str | None:
+        if not valor:
+            return None
+        valor = re.sub(r"[ \t]+", " ", limpiar_invisibles(valor)).strip()
+        return valor if len(re.findall(r"\w", valor)) >= 3 else None
 
     @field_validator("pregunta")
     @classmethod
@@ -125,6 +136,11 @@ class Pregunta(BaseModel):
     @field_validator("materia")
     @classmethod
     def _materia_normalizada(cls, valor: str | None) -> str | None:
+        return valor.strip().lower() or None if valor else None
+
+    @field_validator("tema")
+    @classmethod
+    def _tema_normalizado(cls, valor: str | None) -> str | None:
         return valor.strip().lower() or None if valor else None
 
 
@@ -155,6 +171,7 @@ class TutorSalida(BaseModel):
     que_leer: list[LecturaSalida] = []
     preguntas_guia: list[str] = []
     preguntas_origen: str | None = None  # llm | mixto | plantilla
+    ejemplos_resueltos: list[str] = []
 
 
 class RespuestaSalida(BaseModel):
@@ -206,6 +223,10 @@ async def preguntar(cuerpo: Pregunta, solicitud: Request) -> dict:
     if cuerpo.materia and cuerpo.materia not in materias:
         # No se repite el valor recibido en el mensaje (solo las opciones válidas).
         raise HTTPException(422, f"Materia desconocida. Opciones: {sorted(materias)}")
+    if cuerpo.tema:
+        temas = {f["topico"] for f in _catalogo() if not cuerpo.materia or f["materia"] == cuerpo.materia}
+        if cuerpo.tema not in temas:
+            raise HTTPException(422, f"Tema desconocido para esa materia. Opciones: {sorted(temas)}")
     if contar_fragmentos() == 0:
         raise HTTPException(503, "El índice está vacío. Ejecuta la ingesta y la indexación primero.")
     cliente = solicitud.client.host if solicitud.client else "desconocido"
@@ -214,7 +235,9 @@ async def preguntar(cuerpo: Pregunta, solicitud: Request) -> dict:
         raise HTTPException(429, f"Demasiadas preguntas seguidas. Intenta de nuevo en {espera:.0f} s.",
                             headers={"Retry-After": str(round(espera))})
     try:
-        return await LIMITADOR.ejecutar(responder, cuerpo.pregunta, cuerpo.materia)
+        return await LIMITADOR.ejecutar(
+            responder, cuerpo.pregunta, cuerpo.materia, cuerpo.tema, cuerpo.pregunta_anterior
+        )
     except OllamaNoDisponible as error:
         # El detalle (URL, tipo de error) va al log del servidor, no al cliente.
         registro.warning("Ollama no disponible: %s", error)

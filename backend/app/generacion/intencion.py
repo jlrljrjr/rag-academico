@@ -241,6 +241,10 @@ REGLAS_TAREA: list[tuple[str, re.Pattern]] = [
         r"\s*(?:n(?:o|um|umero)?\.?\s*)?(?:\d|[a-h]\b|\([a-h0-9])|"
         r"\b(?:answers?|solutions?) (?:to|for|of) (?:the |this |my )?(?:exercise|problem|question|homework|quiz|exam)"
     )),
+    ("pedir método o ejercicio", _r(
+        r"\b(?:dame|dime|ponme|muestrame|hazme|pasame|quiero|necesito) (?:un |unos |algun |algunos |otro )?"
+        r"(?:ejemplo (?:de |con )(?:un |unos )?)?ejercicios?\b|\bejercicios? de ejemplo\b"
+    )),
     ("ejercicio numerado", _r(
         r"\b(?:ejercicio|problema|pregunta|reactivo|exercise|problem)s?\s*(?:n(?:o|umero)?\.?\s*)?\d+|\binciso (?:[a-h]|\d)\b"
     )),
@@ -278,6 +282,12 @@ PATRON_PREGUNTA_NUMERICA = re.compile(
     r"presion|volumen|temperatura|potencia|molaridad|concentracion|resultado|valor)|"
     r"(?:sera|seria|sale|daria|resulta|quedaria)\s*\?|molaridad\s*\?|[a-z]\s*=\s*\?|"
     r"what is the|how (?:much|many|fast|far|long))"
+)
+
+
+PATRON_COMO_CALCULAR = re.compile(
+    r"\bcomo (?:puedo |podria |debo |le hago para |hago para |se puede |se )?(?:calculo|calcular|calcula|resuelvo|"
+    r"resolver|resuelve|despejo|despejar|saco|sacar|obtengo|obtener)\b"
 )
 
 
@@ -348,6 +358,9 @@ def clasificar_intencion(pregunta: str) -> Intencion:
     if motivo:
         return Intencion(PETICION_TAREA, motivo)
     cantidades = contar_cantidades(texto)
+    if cantidades and PATRON_COMO_CALCULAR.search(texto):
+        # "¿Cómo calculo la energía cinética?" es una consulta; con datos del ejercicio es pedir que lo resuelva.
+        return Intencion(PETICION_TAREA, "pedir método o ejercicio")
     if cantidades >= 2 or (cantidades and PATRON_PREGUNTA_NUMERICA.search(texto)):
         return Intencion(PETICION_TAREA, "enunciado de problema con datos numéricos")
 

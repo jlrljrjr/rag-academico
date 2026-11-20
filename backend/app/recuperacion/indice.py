@@ -58,7 +58,11 @@ def metadatos_para_indice(fragmento: dict) -> dict:
 
 
 def buscar(
-    pregunta: str, top_k: int | None = None, materia: str | None = None, devolver_vector: bool = False
+    pregunta: str,
+    top_k: int | None = None,
+    materia: str | None = None,
+    devolver_vector: bool = False,
+    tema: str | None = None,
 ) -> list[Resultado] | tuple[list[Resultado], list[float]]:
     """Recupera los top-k fragmentos más parecidos a la pregunta (similitud coseno).
 
@@ -68,7 +72,10 @@ def buscar(
     config = obtener_configuracion()
     coleccion = obtener_coleccion()
     vector = embeber([pregunta])[0]
-    filtro = {"materia": materia} if materia else None
+    condiciones = [{"materia": materia}] if materia else []
+    if tema:
+        condiciones.append({"topico": tema})  # el tema viene de la columna "topico" del catálogo
+    filtro = condiciones[0] if len(condiciones) == 1 else ({"$and": condiciones} if condiciones else None)
     respuesta = coleccion.query(
         query_embeddings=[vector],
         n_results=top_k or config.top_k,

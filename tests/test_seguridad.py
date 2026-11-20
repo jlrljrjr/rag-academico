@@ -108,7 +108,7 @@ def cliente(monkeypatch):
     monkeypatch.setattr(
         main,
         "responder",
-        lambda pregunta, materia: {"tipo": "sin_evidencia", "respuesta": pregunta, "fragmentos": [],
+        lambda pregunta, materia, *_: {"tipo": "sin_evidencia", "respuesta": pregunta, "fragmentos": [],
                                    "referencias_apa": [], "detalle": {}},
     )
     yield TestClient(main.app)

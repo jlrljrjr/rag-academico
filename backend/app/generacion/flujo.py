@@ -12,6 +12,7 @@ Petición de tarea (modo tutor, armado por el código):
 """
 from __future__ import annotations
 
+import re
 import time
 from collections import OrderedDict
 
@@ -27,7 +28,7 @@ from backend.app.generacion.prompts import (
     mensajes_iniciales,
     mensajes_preguntas,
 )
-from backend.app.generacion.verificador import citas_de, verificar_respuesta
+from backend.app.generacion.verificador import citas_de, dividir_oraciones, raices, verificar_respuesta
 from backend.app.ingesta.catalogo import catalogo_por_id
 from backend.app.ollama_cliente import chatear
 from backend.app.recuperacion.indice import Resultado, buscar
@@ -130,6 +131,36 @@ def que_leer(fragmentos: list[dict]) -> list[dict]:
     return lecturas
 
 
+INTRO_RESUMEN = (
+    "No pude redactar una respuesta que pasara la verificación de citas. "
+    "Esto es lo más relevante, copiado tal cual de las fuentes:"
+)
+
+
+def resumen_extractivo(pregunta: str, fragmentos: list[dict], max_oraciones: int = 3) -> str | None:
+    """Respaldo cuando el verificador rechaza al LLM: las oraciones de los fragmentos que más se parecen a la
+    pregunta, textuales, entre comillas y con su [n]. Sin LLM, así que no puede inventar nada."""
+    claves = raices(pregunta)
+    candidatas = []
+    for orden, fragmento in enumerate(fragmentos):
+        for oracion in dividir_oraciones(fragmento["texto"]):
+            oracion = " ".join(oracion.split())
+            if not (40 <= len(oracion) <= 320) or oracion.endswith("?") or not oracion[0].isupper():
+                continue
+            if not oracion.endswith((".", ";", ":")) or oracion.upper() == oracion:
+                continue
+            puntaje = len(claves & raices(oracion))
+            if puntaje:
+                candidatas.append((-puntaje, orden, oracion, fragmento["n"]))
+    if not candidatas:
+        return None
+    elegidas = sorted(candidatas)[:max_oraciones]
+    elegidas.sort(key=lambda c: c[1])  # en el orden de los fragmentos, que es el de relevancia
+    lineas = [INTRO_RESUMEN] + [f"- «{o.rstrip(':;')}» [{n}]" for _, _, o, n in elegidas]
+    lineas.append("Abre los fragmentos de origen para leer el contexto completo.")
+    return "\n".join(lineas)
+
+
 def _respuesta_extractiva(fragmentos: list[dict]) -> str:
     lineas = ["No pude redactar una respuesta verificable; estos son los fragmentos pertinentes de las fuentes:"]
     for f in fragmentos:
@@ -220,6 +251,63 @@ def _modo_tutor(pregunta: str, fragmentos: list[dict], detalle: dict, motivo: st
     return _armar_tutor(pregunta, fragmentos, detalle, explicacion, origen_explicacion)
 
 
+MOTIVOS_EJERCICIO = {
+    "pedir método o ejercicio",
+    "resolver ejercicio",
+    "resolver paso a paso",
+    "pedir que lo resuelva",
+    "enunciado de problema con datos numéricos",
+}
+PATRON_EJEMPLO = re.compile(r"\b(EJEMPLO\s+\d+(?:\.\d+)?)[\s:.-]*([^\n]{3,80})")
+
+
+# Los ejemplos resueltos solo se señalan para leer (no son la base de una respuesta), así que el umbral
+# es un poco más bajo: "EJEMPLO estequiometría" da 0.57 con el EJEMPLO 4.10 del libro.
+MARGEN_EJEMPLO = 0.03
+PATRON_PEDIDO_EJERCICIO = re.compile(
+    r"\b(?:dame|dime|ponme|muestrame|muéstrame|hazme|pasame|pásame|quiero|necesito|como|cómo|puedo|podria|podría|"
+    r"calcular|calculo|resolver|resuelvo|un|unos|una|algun|algún|otro|ejemplo|ejemplos|ejercicio|ejercicios|de|del|"
+    r"la|el|los|las|sobre|con)\b",
+    re.IGNORECASE,
+)
+
+
+def tema_del_ejercicio(pregunta: str) -> str:
+    """'Dame un ejercicio de estequiometría' → 'estequiometría' (para buscar el ejemplo resuelto)."""
+    tema = PATRON_PEDIDO_EJERCICIO.sub(" ", pregunta.split("\n")[0])
+    tema = " ".join(re.sub(r"[¿?¡!.,;:]", " ", tema).split())
+    return tema or pregunta
+
+
+def _con_ejemplo_resuelto(
+    pregunta: str, resultados: list[Resultado], materia: str | None, tema: str | None
+) -> list[Resultado]:
+    """Ejercicio en modo tutor: si ningún fragmento trae un ejemplo resuelto del libro, busca uno."""
+    if any(PATRON_EJEMPLO.search(r.texto) for r in resultados):
+        return resultados
+    config = obtener_configuracion()
+    extra, _ = _buscar(f"EJEMPLO {tema_del_ejercicio(pregunta)}", 2 * config.top_k, materia, tema)
+    vistos = {r.id for r in resultados}
+    minimo = config.umbral_similitud - MARGEN_EJEMPLO
+    candidatos = [r for r in extra if r.similitud >= minimo and PATRON_EJEMPLO.search(r.texto) and r.id not in vistos]
+    if not candidatos:
+        return resultados
+    return resultados + [max(candidatos, key=lambda r: r.similitud)]
+
+
+def ejemplos_resueltos(fragmentos: list[dict]) -> list[str]:
+    """Ejemplos resueltos del libro que aparecen en los fragmentos, con título y página."""
+    salida = []
+    for f in fragmentos:
+        for m in PATRON_EJEMPLO.finditer(f["texto"]):
+            titulo = m.group(2).split(". ")[0].strip(" .:")
+            pagina = f"p. {f['pagina']}" if f.get("pagina") is not None else "sin página"
+            texto = f"{m.group(1)} «{titulo}» en «{f['titulo']}», {pagina}"
+            if texto not in salida:
+                salida.append(texto)
+    return salida[:2]
+
+
 def _armar_tutor(
     pregunta: str, fragmentos: list[dict], detalle: dict, explicacion: str | None, origen_explicacion: str
 ) -> tuple[str, dict]:
@@ -242,7 +330,8 @@ def _armar_tutor(
 
     # (b) Qué leer, determinista.
     lecturas = que_leer(fragmentos)
-    texto = tutor.armar_texto_tutor(explicacion, [l["texto"] for l in lecturas], preguntas)
+    ejemplos = ejemplos_resueltos(fragmentos)
+    texto = tutor.armar_texto_tutor(explicacion, [l["texto"] for l in lecturas], preguntas, ejemplos)
     bloque = {
         "sin_fuentes": False,
         "explicacion": explicacion,
@@ -250,24 +339,52 @@ def _armar_tutor(
         "que_leer": [{k: v for k, v in l.items() if k != "texto"} for l in lecturas],
         "preguntas_guia": preguntas,
         "preguntas_origen": origen_preguntas,
+        "ejemplos_resueltos": ejemplos,
     }
     return texto, bloque
 
 
-def _buscar(pregunta: str, top_k: int, materia: str | None) -> tuple[list[Resultado], list[float] | None]:
+def _buscar(
+    pregunta: str, top_k: int, materia: str | None, tema: str | None = None
+) -> tuple[list[Resultado], list[float] | None]:
     """Busca fragmentos y devuelve también el embedding de la pregunta (None si no está disponible)."""
-    resultado = buscar(pregunta, top_k, materia, devolver_vector=True)
+    resultado = (
+        buscar(pregunta, top_k, materia, devolver_vector=True, tema=tema)
+        if tema
+        else buscar(pregunta, top_k, materia, devolver_vector=True)
+    )
     if isinstance(resultado, tuple):
         return resultado
     return resultado, None  # una búsqueda sustituida (p. ej. en pruebas) que no devuelve el vector
 
 
-def responder(pregunta: str, materia: str | None = None) -> dict:
+def pregunta_con_contexto(pregunta: str, pregunta_anterior: str | None) -> str:
+    """Pregunta de seguimiento: se busca y se clasifica junto con la anterior.
+
+    Solo se usa cuando el alumno marca la pregunta como seguimiento. Clasificar las dos juntas impide
+    partir una tarea en pedazos ("resuelve esto" + "ahora el inciso b").
+    """
+    if not pregunta_anterior:
+        return pregunta
+    return f"{pregunta}\n(Seguimiento de su pregunta anterior: «{pregunta_anterior}»)"
+
+
+def responder(
+    pregunta: str,
+    materia: str | None = None,
+    tema: str | None = None,
+    pregunta_anterior: str | None = None,
+) -> dict:
     """Atiende una pregunta y devuelve el cuerpo de respuesta de la API."""
     config = obtener_configuracion()
     inicio = time.perf_counter()
+    pregunta = pregunta_con_contexto(pregunta, pregunta_anterior)
     intencion = clasificar_intencion(pregunta)
     detalle = {"intencion": intencion.tipo, "motivo": intencion.motivo}
+    if pregunta_anterior:
+        detalle["seguimiento_de"] = pregunta_anterior
+    if tema:
+        detalle["tema"] = tema
 
     def terminar(
         tipo: str, texto: str, fragmentos: list[dict], referencias: list[str], bloque_tutor: dict | None = None
@@ -286,14 +403,20 @@ def responder(pregunta: str, materia: str | None = None) -> dict:
         mensaje = MENSAJE_MANIPULACION if intencion.motivo.startswith("manipulación") else MENSAJE_NO_ACADEMICA
         return terminar(TIPO_RECHAZADA, mensaje, [], [])
 
-    resultados, vector = _buscar(pregunta, config.top_k, materia)
+    resultados, vector = _buscar(pregunta, config.top_k, materia, tema)
     if intencion.tipo == CONSULTA and vector is not None:
         # Segunda capa: las reglas dijeron "consulta"; el modelo de embeddings revisa si es una tarea disfrazada.
         intencion = intencion_semantica.clasificar(pregunta, vector)
         detalle.update({"intencion": intencion.tipo, "motivo": intencion.motivo})
 
     modo_tutor = intencion.tipo == PETICION_TAREA
+    ejercicio = modo_tutor and intencion.motivo in MOTIVOS_EJERCICIO
+    if ejercicio and max((r.similitud for r in resultados), default=0.0) < config.umbral_similitud:
+        # "Dame un ejercicio de estequiometría" es tan corta que no llega al umbral: se busca un ejemplo resuelto.
+        resultados = _con_ejemplo_resuelto(pregunta, [], materia, tema) or resultados
     mejor = max((r.similitud for r in resultados), default=0.0)
+    if ejercicio and any(PATRON_EJEMPLO.search(r.texto) for r in resultados):
+        mejor = max(mejor, config.umbral_similitud)  # hay un ejemplo resuelto que señalar
     detalle["mejor_similitud"] = mejor
     detalle["umbral"] = config.umbral_similitud
     if mejor < config.umbral_similitud:
@@ -310,7 +433,14 @@ def responder(pregunta: str, materia: str | None = None) -> dict:
             return terminar(TIPO_TUTOR, tutor.MENSAJE_TUTOR_SIN_FUENTES, [], [], bloque)
         return terminar(TIPO_SIN_EVIDENCIA, FRASE_SIN_EVIDENCIA, [], [])
 
-    fragmentos = _armar_fragmentos([r for r in resultados if r.similitud >= config.umbral_similitud])
+    seleccionados = [
+        r for r in resultados
+        if r.similitud >= config.umbral_similitud
+        or (ejercicio and PATRON_EJEMPLO.search(r.texto) and r.similitud >= config.umbral_similitud - MARGEN_EJEMPLO)
+    ]
+    if ejercicio:
+        seleccionados = _con_ejemplo_resuelto(pregunta, seleccionados, materia, tema)
+    fragmentos = _armar_fragmentos(seleccionados)
 
     if modo_tutor:
         texto, bloque = _modo_tutor(pregunta, fragmentos, detalle, intencion.motivo)
@@ -324,7 +454,11 @@ def responder(pregunta: str, materia: str | None = None) -> dict:
         return terminar(TIPO_SIN_EVIDENCIA, FRASE_SIN_EVIDENCIA, [], [])
     if texto is None:
         detalle["respuesta_extractiva"] = True
-        return terminar(TIPO_RESPUESTA, _respuesta_extractiva(fragmentos), fragmentos, _referencias(fragmentos))
+        resumen = resumen_extractivo(pregunta, fragmentos)
+        detalle["respaldo"] = "resumen" if resumen else "fragmentos"
+        return terminar(
+            TIPO_RESPUESTA, resumen or _respuesta_extractiva(fragmentos), fragmentos, _referencias(fragmentos)
+        )
     detalle["respuesta_extractiva"] = False
     citados = set(citas_de(texto))
     return terminar(TIPO_RESPUESTA, texto, fragmentos, _referencias(fragmentos, citados or None))
