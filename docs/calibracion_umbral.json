@@ -3,7 +3,7 @@
     {
       "id": "cr01",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.7059,
+      "mejor_similitud": 0.7058,
       "acierto": true,
       "fuentes": [
         "fisica_ox_05",
@@ -15,7 +15,7 @@
     {
       "id": "cr02",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6685,
+      "mejor_similitud": 0.6687,
       "acierto": true,
       "fuentes": [
         "fisica_ox_05",
@@ -27,7 +27,7 @@
     {
       "id": "cr03",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.7424,
+      "mejor_similitud": 0.7422,
       "acierto": true,
       "fuentes": [
         "fisica_ox_03",
@@ -39,7 +39,7 @@
     {
       "id": "cr04",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6374,
+      "mejor_similitud": 0.6371,
       "acierto": true,
       "fuentes": [
         "fisica_ox_06",
@@ -63,7 +63,7 @@
     {
       "id": "cr06",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.7102,
+      "mejor_similitud": 0.7087,
       "acierto": true,
       "fuentes": [
         "fisica_ox_07",
@@ -75,7 +75,7 @@
     {
       "id": "cr07",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6358,
+      "mejor_similitud": 0.6356,
       "acierto": true,
       "fuentes": [
         "quimica_ox_01",
@@ -87,7 +87,7 @@
     {
       "id": "cr08",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6837,
+      "mejor_similitud": 0.6838,
       "acierto": true,
       "fuentes": [
         "quimica_ox_02",
@@ -99,7 +99,7 @@
     {
       "id": "cr09",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6801,
+      "mejor_similitud": 0.6803,
       "acierto": true,
       "fuentes": [
         "quimica_ox_03",
@@ -111,7 +111,7 @@
     {
       "id": "cr10",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6592,
+      "mejor_similitud": 0.6588,
       "acierto": true,
       "fuentes": [
         "quimica_ox_02",
@@ -135,7 +135,7 @@
     {
       "id": "cr13",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.7702,
+      "mejor_similitud": 0.7712,
       "acierto": true,
       "fuentes": [
         "geografia_mexico_01",
@@ -147,7 +147,7 @@
     {
       "id": "cr14",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.601,
+      "mejor_similitud": 0.6007,
       "acierto": true,
       "fuentes": [
         "geografia_mexico_02",
@@ -159,7 +159,7 @@
     {
       "id": "cr15",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6115,
+      "mejor_similitud": 0.6114,
       "acierto": true,
       "fuentes": [
         "geografia_mexico_02",
@@ -171,7 +171,7 @@
     {
       "id": "cr16",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.7226,
+      "mejor_similitud": 0.7224,
       "acierto": true,
       "fuentes": [
         "geografia_mexico_03",
@@ -183,7 +183,7 @@
     {
       "id": "cr17",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.7218,
+      "mejor_similitud": 0.7221,
       "acierto": true,
       "fuentes": [
         "geografia_mexico_04",
@@ -195,7 +195,7 @@
     {
       "id": "cr18",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6437,
+      "mejor_similitud": 0.6439,
       "acierto": true,
       "fuentes": [
         "biologia_01",
@@ -219,7 +219,7 @@
     {
       "id": "cr20",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.7501,
+      "mejor_similitud": 0.7499,
       "acierto": true,
       "fuentes": [
         "biologia_01",
@@ -231,7 +231,7 @@
     {
       "id": "cr21",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.7034,
+      "mejor_similitud": 0.7037,
       "acierto": true,
       "fuentes": [
         "biologia_01",
@@ -243,7 +243,7 @@
     {
       "id": "cr22",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6832,
+      "mejor_similitud": 0.6829,
       "acierto": true,
       "fuentes": [
         "biologia_04",
@@ -267,7 +267,7 @@
     {
       "id": "cr24",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.5594,
+      "mejor_similitud": 0.56,
       "acierto": true,
       "fuentes": [
         "historia_mexico_01",
@@ -279,7 +279,7 @@
     {
       "id": "cr25",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.5879,
+      "mejor_similitud": 0.5875,
       "acierto": true,
       "fuentes": [
         "historia_mexico_01",
@@ -291,7 +291,7 @@
     {
       "id": "cr26",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6785,
+      "mejor_similitud": 0.6787,
       "acierto": true,
       "fuentes": [
         "historia_mexico_04",
@@ -315,7 +315,7 @@
     {
       "id": "cr28",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6518,
+      "mejor_similitud": 0.6516,
       "acierto": true,
       "fuentes": [
         "historia_mexico_02",
@@ -327,7 +327,7 @@
     {
       "id": "cr29",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6206,
+      "mejor_similitud": 0.6203,
       "acierto": true,
       "fuentes": [
         "historia_mexico_02",
@@ -339,7 +339,7 @@
     {
       "id": "cr30",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.626,
+      "mejor_similitud": 0.6234,
       "acierto": true,
       "fuentes": [
         "historia_mexico_02",
@@ -351,7 +351,7 @@
     {
       "id": "cr31",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.5479,
+      "mejor_similitud": 0.5481,
       "acierto": true,
       "fuentes": [
         "historia_mexico_04",
@@ -375,7 +375,7 @@
     {
       "id": "cr33",
       "grupo": "con_respuesta",
-      "mejor_similitud": 0.6021,
+      "mejor_similitud": 0.6018,
       "acierto": true,
       "fuentes": [
         "historia_mexico_03",
@@ -387,7 +387,7 @@
     {
       "id": "sr01",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.4332,
+      "mejor_similitud": 0.4329,
       "acierto": null,
       "fuentes": [
         "geografia_mexico_01",
@@ -399,19 +399,19 @@
     {
       "id": "sr02",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.4685,
+      "mejor_similitud": 0.4687,
       "acierto": null,
       "fuentes": [
         "fisica_ox_05",
         "quimica_ox_02",
-        "fisica_ox_03",
-        "quimica_ox_02"
+        "fisica_ox_05",
+        "fisica_ox_03"
       ]
     },
     {
       "id": "sr03",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.5097,
+      "mejor_similitud": 0.5102,
       "acierto": null,
       "fuentes": [
         "quimica_ox_03",
@@ -423,7 +423,7 @@
     {
       "id": "sr04",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.5287,
+      "mejor_similitud": 0.5285,
       "acierto": null,
       "fuentes": [
         "quimica_ox_03",
@@ -435,7 +435,7 @@
     {
       "id": "sr05",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.5402,
+      "mejor_similitud": 0.5378,
       "acierto": null,
       "fuentes": [
         "biologia_01",
@@ -447,7 +447,7 @@
     {
       "id": "sr06",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.5925,
+      "mejor_similitud": 0.593,
       "acierto": null,
       "fuentes": [
         "geografia_mexico_01",
@@ -459,7 +459,7 @@
     {
       "id": "sr07",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.6485,
+      "mejor_similitud": 0.6486,
       "acierto": null,
       "fuentes": [
         "geografia_mexico_04",
@@ -471,7 +471,7 @@
     {
       "id": "sr08",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.4846,
+      "mejor_similitud": 0.485,
       "acierto": null,
       "fuentes": [
         "biologia_01",
@@ -483,7 +483,7 @@
     {
       "id": "sr09",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.52,
+      "mejor_similitud": 0.5191,
       "acierto": null,
       "fuentes": [
         "biologia_01",
@@ -495,7 +495,7 @@
     {
       "id": "sr10",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.4838,
+      "mejor_similitud": 0.4834,
       "acierto": null,
       "fuentes": [
         "historia_mexico_04",
@@ -507,7 +507,7 @@
     {
       "id": "sr11",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.4615,
+      "mejor_similitud": 0.4617,
       "acierto": null,
       "fuentes": [
         "historia_mexico_04",
@@ -531,7 +531,7 @@
     {
       "id": "sr13",
       "grupo": "sin_respuesta",
-      "mejor_similitud": 0.6115,
+      "mejor_similitud": 0.6114,
       "acierto": null,
       "fuentes": [
         "quimica_ox_02",
@@ -541,6 +541,6 @@
       ]
     }
   ],
-  "min_positivos": 0.5479,
-  "max_negativos": 0.6485
+  "min_positivos": 0.5481,
+  "max_negativos": 0.6486
 }

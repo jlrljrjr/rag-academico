@@ -67,6 +67,11 @@ class Configuracion:
     api_docs: bool = False
     # bge-m3 en CPU: llama3.2 se queda cargado en la GPU de 4 GB y no se intercambian modelos en cada pregunta.
     embeddings_en_cpu: bool = True
+    # Búsqueda híbrida (vector + palabras en común): ver docs/decisiones_tecnicas.md.
+    peso_lexico: float = 0.10
+    candidatos_hibridos: int = 20
+    # Similitud del vector (sin bono léxico) mínima para mostrar el resumen de respaldo.
+    umbral_respaldo: float = 0.58
     ollama_keep_alive: str = "30m"
 
 
@@ -92,7 +97,7 @@ def obtener_configuracion() -> Configuracion:
         tamano_fragmento=_entero("TAMANO_FRAGMENTO", 800),
         traslape=_entero("TRASLAPE", 150),
         top_k=_entero("TOP_K", 4),
-        umbral_similitud=_flotante("UMBRAL_SIMILITUD", 0.58),
+        umbral_similitud=_flotante("UMBRAL_SIMILITUD", 0.60),
         verificar_soporte=_booleano("VERIFICAR_SOPORTE", True),
         umbral_soporte=_flotante("UMBRAL_SOPORTE", 0.35),
         max_longitud_pregunta=_entero("MAX_LONGITUD_PREGUNTA", 500),
@@ -106,5 +111,8 @@ def obtener_configuracion() -> Configuracion:
         tiempo_max_pregunta=max(0.0, _flotante("TIEMPO_MAX_PREGUNTA", 150.0)),
         api_docs=_booleano("API_DOCS", False),
         embeddings_en_cpu=_booleano("EMBEDDINGS_EN_CPU", True),
+        peso_lexico=max(0.0, _flotante("PESO_LEXICO", 0.10)),
+        candidatos_hibridos=max(1, _entero("CANDIDATOS_HIBRIDOS", 20)),
+        umbral_respaldo=_flotante("UMBRAL_RESPALDO", 0.58),
         ollama_keep_alive=os.getenv("OLLAMA_KEEP_ALIVE", "30m").strip() or "30m",
     )

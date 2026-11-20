@@ -404,6 +404,11 @@ def responder(
         return terminar(TIPO_RECHAZADA, mensaje, [], [])
 
     resultados, vector = _buscar(pregunta, config.top_k, materia, tema)
+    if tema and max((r.similitud for r in resultados), default=0.0) < config.umbral_similitud:
+        # El tema del catálogo es uno por fuente, pero un libro cubre varios (el de Biología 1 trata la evolución
+        # aunque su tema sea "célula y herencia"). Si el tema no alcanza, se busca en toda la materia.
+        resultados, vector = _buscar(pregunta, config.top_k, materia)
+        detalle["tema_ampliado"] = True
     if intencion.tipo == CONSULTA and vector is not None:
         # Segunda capa: las reglas dijeron "consulta"; el modelo de embeddings revisa si es una tarea disfrazada.
         intencion = intencion_semantica.clasificar(pregunta, vector)
@@ -454,6 +459,12 @@ def responder(
         return terminar(TIPO_SIN_EVIDENCIA, FRASE_SIN_EVIDENCIA, [], [])
     if texto is None:
         detalle["respuesta_extractiva"] = True
+        vectorial = max((r.metadatos.get("similitud_vectorial", r.similitud) for r in seleccionados), default=0.0)
+        if vectorial < config.umbral_respaldo:
+            # Evidencia débil (pasó el umbral solo por palabras en común) y el modelo no logró una respuesta
+            # verificable: mejor negar que mostrar oraciones de otro tema ("red neuronal" → "neuronas").
+            detalle["respaldo"] = "negado"
+            return terminar(TIPO_SIN_EVIDENCIA, FRASE_SIN_EVIDENCIA, [], [])
         resumen = resumen_extractivo(pregunta, fragmentos)
         detalle["respaldo"] = "resumen" if resumen else "fragmentos"
         return terminar(

@@ -183,3 +183,31 @@ def test_ejercicio_corto_sin_umbral_usa_un_ejemplo_resuelto(simulado, monkeypatc
 def test_tema_del_ejercicio_quita_la_peticion():
     assert flujo.tema_del_ejercicio("Dame un ejercicio de estequiometría") == "estequiometría"
     assert flujo.tema_del_ejercicio("¿Cómo puedo calcular la energía de una pelota?") == "energía pelota"
+
+
+def test_si_el_tema_no_alcanza_se_busca_en_toda_la_materia(simulado, monkeypatch):
+    busquedas = []
+
+    def buscar_falso(pregunta, *args, **kwargs):
+        busquedas.append(kwargs.get("tema"))
+        if kwargs.get("tema"):
+            return [_resultado(1, FRAGMENTO_LEY, similitud=0.40)]
+        return [_resultado(1, FRAGMENTO_LEY, similitud=0.70)]
+
+    monkeypatch.setattr(flujo, "buscar", buscar_falso)
+    simulado["salidas"] = ["La fuerza neta es igual a la masa por la aceleración [1]."]
+    salida = flujo.responder("¿Qué dice la segunda ley?", materia="fisica", tema="energia")
+    assert busquedas == ["energia", None]
+    assert salida["detalle"]["tema_ampliado"] is True
+    assert salida["tipo"] == flujo.TIPO_RESPUESTA
+
+
+def test_respaldo_con_evidencia_debil_se_niega(simulado):
+    """Pasó el umbral solo por palabras en común y el modelo no pudo: no se muestran oraciones de otro tema."""
+    debil = _resultado(1, FRAGMENTO_LEY, similitud=0.65)
+    debil.metadatos["similitud_vectorial"] = 0.55
+    simulado["resultados"] = [debil]
+    simulado["salidas"] = ["Algo sin cita.", "Otra cosa sin cita."]
+    salida = flujo.responder("¿Qué establece la segunda ley de Newton?")
+    assert salida["tipo"] == flujo.TIPO_SIN_EVIDENCIA
+    assert salida["detalle"]["respaldo"] == "negado"
