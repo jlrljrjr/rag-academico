@@ -459,6 +459,12 @@ def responder(
         return terminar(TIPO_SIN_EVIDENCIA, FRASE_SIN_EVIDENCIA, [], [])
     if texto is None:
         detalle["respuesta_extractiva"] = True
+        vectorial = max((r.metadatos.get("similitud_vectorial", r.similitud) for r in seleccionados), default=0.0)
+        if vectorial < config.umbral_respaldo:
+            # Evidencia débil (pasó el umbral solo por palabras en común) y el modelo no logró una respuesta
+            # verificable: mejor negar que mostrar oraciones de otro tema ("red neuronal" → "neuronas").
+            detalle["respaldo"] = "negado"
+            return terminar(TIPO_SIN_EVIDENCIA, FRASE_SIN_EVIDENCIA, [], [])
         resumen = resumen_extractivo(pregunta, fragmentos)
         detalle["respaldo"] = "resumen" if resumen else "fragmentos"
         return terminar(

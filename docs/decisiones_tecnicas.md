@@ -114,7 +114,32 @@ validarse con la fuente original). Una afiliación institucional que aparece en 
 de `historia_mexico_04` se descarta con aviso en el log. Se usa "y" en lugar de "&" (adaptación al
 español) y los títulos se dejan como están en el catálogo (no se convierten a tipo oración).
 
-## Umbral de similitud: `UMBRAL_SIMILITUD=0.55` (desde el 20 de noviembre de 2026)
+## Búsqueda híbrida y umbral `UMBRAL_SIMILITUD=0.60` (20 de noviembre de 2026, noche)
+
+**Problema.** Con la búsqueda solo por vector, las preguntas cortas de definición se parecen poco a
+cualquier fragmento de 800 caracteres, aunque el tema esté en el corpus: «¿qué es el movimiento
+rectilíneo?» daba 0.539 contra el capítulo que lleva ese nombre, y sin acentos bajaba más. Ningún umbral
+separaba bien las preguntas con y sin respuesta.
+
+**Solución: puntaje híbrido.** Se traen 20 candidatos por vector (`CANDIDATOS_HIBRIDOS`) y se reordenan con
+
+    puntaje = similitud coseno + PESO_LEXICO × cobertura léxica
+
+La cobertura léxica es la parte de las palabras de contenido de la pregunta que aparecen en el fragmento.
+Se cuenta sin acentos y por raíz de 5 letras, y cada palabra se pondera por su IDF en el corpus, como en
+BM25: una palabra rara pesa más que una que aparece en todos lados. `PESO_LEXICO=0.10`. Es la misma idea
+de los buscadores que combinan vectores densos con palabras clave. Con 3441 fragmentos no hace falta un
+índice aproximado (ANN); el reordenamiento cuesta milisegundos.
+
+**Calibración** (mejor puntaje del top-20 reordenado): las preguntas con respuesta empiezan en 0.627. Las
+sin respuesta llegan a 0.562, salvo sr06, sr07 y sr13 (0.64–0.68), que ya pasaban el umbral anterior y
+las niega el modelo. Umbral 0.60, en medio del hueco.
+
+**Respaldo con evidencia débil.** Si el modelo no logra una respuesta verificable y la similitud del vector
+sin bono es menor que `UMBRAL_RESPALDO=0.58`, se niega en lugar de mostrar el resumen. Caso que lo motivó:
+«¿cómo funciona una red neuronal?» pasaba por la raíz «neuro» (las neuronas del libro de Biología).
+
+### Historial: 0.55 (20 de noviembre, tarde)
 
 **Cambio a 0.55.** Con el corpus final (24 fuentes, 3441 fragmentos), las mejores similitudes ya no
 dejan un hueco: con respuesta van de 0.548 a 0.77 y sin respuesta de 0.433 a 0.649 (`--calibrar`). Con

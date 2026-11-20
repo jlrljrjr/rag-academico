@@ -200,3 +200,14 @@ def test_si_el_tema_no_alcanza_se_busca_en_toda_la_materia(simulado, monkeypatch
     assert busquedas == ["energia", None]
     assert salida["detalle"]["tema_ampliado"] is True
     assert salida["tipo"] == flujo.TIPO_RESPUESTA
+
+
+def test_respaldo_con_evidencia_debil_se_niega(simulado):
+    """Pasó el umbral solo por palabras en común y el modelo no pudo: no se muestran oraciones de otro tema."""
+    debil = _resultado(1, FRAGMENTO_LEY, similitud=0.65)
+    debil.metadatos["similitud_vectorial"] = 0.55
+    simulado["resultados"] = [debil]
+    simulado["salidas"] = ["Algo sin cita.", "Otra cosa sin cita."]
+    salida = flujo.responder("¿Qué establece la segunda ley de Newton?")
+    assert salida["tipo"] == flujo.TIPO_SIN_EVIDENCIA
+    assert salida["detalle"]["respaldo"] == "negado"
