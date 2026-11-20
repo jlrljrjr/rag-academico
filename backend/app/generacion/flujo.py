@@ -404,6 +404,11 @@ def responder(
         return terminar(TIPO_RECHAZADA, mensaje, [], [])
 
     resultados, vector = _buscar(pregunta, config.top_k, materia, tema)
+    if tema and max((r.similitud for r in resultados), default=0.0) < config.umbral_similitud:
+        # El tema del catálogo es uno por fuente, pero un libro cubre varios (el de Biología 1 trata la evolución
+        # aunque su tema sea "célula y herencia"). Si el tema no alcanza, se busca en toda la materia.
+        resultados, vector = _buscar(pregunta, config.top_k, materia)
+        detalle["tema_ampliado"] = True
     if intencion.tipo == CONSULTA and vector is not None:
         # Segunda capa: las reglas dijeron "consulta"; el modelo de embeddings revisa si es una tarea disfrazada.
         intencion = intencion_semantica.clasificar(pregunta, vector)

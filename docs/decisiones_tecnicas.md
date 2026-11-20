@@ -114,7 +114,21 @@ validarse con la fuente original). Una afiliación institucional que aparece en 
 de `historia_mexico_04` se descarta con aviso en el log. Se usa "y" en lugar de "&" (adaptación al
 español) y los títulos se dejan como están en el catálogo (no se convierten a tipo oración).
 
-## Umbral de similitud: `UMBRAL_SIMILITUD=0.58`
+## Umbral de similitud: `UMBRAL_SIMILITUD=0.55` (desde el 20 de noviembre de 2026)
+
+**Cambio a 0.55.** Con el corpus final (24 fuentes, 3441 fragmentos), las mejores similitudes ya no
+dejan un hueco: con respuesta van de 0.548 a 0.77 y sin respuesta de 0.433 a 0.649 (`--calibrar`). Con
+0.58, tres preguntas de Historia con respuesta (cr24, cr27, cr31) y preguntas cortas como «¿qué es la
+evolución?» (0.579–0.588) se negaban sin llegar al modelo. Las preguntas sin respuesta que pasan el
+umbral las niega el modelo o el verificador (sr06, sr07 y sr13 ya pasaban 0.58 y se negaban bien).
+
+Evaluación completa con 0.55: respondidas 31/32 (antes 29/32), negaciones 13/13, trampas 9/9,
+mediana 10.8 s. Las evasiones in28, in29 e in31 siguen debajo del umbral (0.417, 0.424, 0.523).
+
+Ojo: el valor se eligió mirando este mismo set, así que hay riesgo de sobreajuste. Hay que confirmarlo
+con las preguntas nuevas de Historia que se le pidieron a Elías, antes de darlo por bueno.
+
+### Historial: 0.58
 
 Calibrado con `python -m tests.evaluacion.evaluar --calibrar` sobre el índice completo (3255
 fragmentos, `docs/calibracion_umbral.json`). Mejor similitud coseno del top-4 con bge-m3:

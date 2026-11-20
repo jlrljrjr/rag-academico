@@ -153,6 +153,8 @@ def mostrar_respuesta(datos: dict) -> None:
         st.code("\n\n".join(sin_asteriscos(r) for r in referencias), language=None, wrap_lines=True)
 
     detalle = datos.get("detalle") or {}
+    if detalle.get("tema_ampliado"):
+        st.caption("En el tema elegido no había suficiente evidencia, así que busqué en toda la materia.")
     if detalle.get("latencia_ms") is not None:
         st.caption(f"Tiempo de respuesta: {float(detalle['latencia_ms']) / 1000:.1f} s")
 

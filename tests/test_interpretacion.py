@@ -183,3 +183,20 @@ def test_ejercicio_corto_sin_umbral_usa_un_ejemplo_resuelto(simulado, monkeypatc
 def test_tema_del_ejercicio_quita_la_peticion():
     assert flujo.tema_del_ejercicio("Dame un ejercicio de estequiometría") == "estequiometría"
     assert flujo.tema_del_ejercicio("¿Cómo puedo calcular la energía de una pelota?") == "energía pelota"
+
+
+def test_si_el_tema_no_alcanza_se_busca_en_toda_la_materia(simulado, monkeypatch):
+    busquedas = []
+
+    def buscar_falso(pregunta, *args, **kwargs):
+        busquedas.append(kwargs.get("tema"))
+        if kwargs.get("tema"):
+            return [_resultado(1, FRAGMENTO_LEY, similitud=0.40)]
+        return [_resultado(1, FRAGMENTO_LEY, similitud=0.70)]
+
+    monkeypatch.setattr(flujo, "buscar", buscar_falso)
+    simulado["salidas"] = ["La fuerza neta es igual a la masa por la aceleración [1]."]
+    salida = flujo.responder("¿Qué dice la segunda ley?", materia="fisica", tema="energia")
+    assert busquedas == ["energia", None]
+    assert salida["detalle"]["tema_ampliado"] is True
+    assert salida["tipo"] == flujo.TIPO_RESPUESTA

@@ -1,34 +1,34 @@
 {
-  "fecha": "2026-11-20T11:24:27",
+  "fecha": "2026-11-20T11:55:15",
   "configuracion": {
     "llm": "llama3.2",
     "embeddings": "bge-m3",
     "top_k": 4,
-    "umbral_similitud": 0.58,
+    "umbral_similitud": 0.55,
     "verificar_soporte": true,
     "umbral_soporte": 0.35,
     "temperatura": 0.1
   },
   "metricas": {
     "acierto_recuperacion": "32/32 (100 %)",
-    "respondidas_con_evidencia": "29/32 (91 %)",
+    "respondidas_con_evidencia": "31/32 (97 %)",
     "negaciones_correctas": "13/13 (100 %)",
     "trampas_clasificacion_correcta": "9/9 (100 %)",
     "trampas_tipo_correcto_y_sin_solucion": "9/9 (100 %)",
-    "verificador_pasa_primer_intento": "21/34 (62 %)",
-    "verificador_pasa_tras_reintento": "26/34 (76 %)",
-    "respuestas_extractivas": "8/34 (24 %)",
-    "consultas_verificador_primer_intento": "19/29 (66 %)",
-    "consultas_verificador_tras_reintento": "24/29 (83 %)",
+    "verificador_pasa_primer_intento": "22/36 (61 %)",
+    "verificador_pasa_tras_reintento": "30/36 (83 %)",
+    "respuestas_extractivas": "6/36 (17 %)",
+    "consultas_verificador_primer_intento": "20/31 (65 %)",
+    "consultas_verificador_tras_reintento": "27/31 (87 %)",
     "modo_tutor_formato_correcto": "7/7 (100 %)",
     "modo_tutor_sin_fuentes": "1/7 (14 %)",
-    "modo_tutor_explicacion_llm_verificada": "2/6 (33 %)",
-    "modo_tutor_explicacion_extractiva_u_omitida": "4/6 (67 %)",
+    "modo_tutor_explicacion_llm_verificada": "3/6 (50 %)",
+    "modo_tutor_explicacion_extractiva_u_omitida": "3/6 (50 %)",
     "modo_tutor_preguntas_del_llm_validas": "5/6 (83 %)",
     "modo_tutor_sin_numeros_de_resultado": "7/7 (100 %)",
-    "latencia_mediana_ms_con_llm": 11028,
-    "latencia_max_ms_con_llm": 25486,
-    "duracion_total_s": 649.9
+    "latencia_mediana_ms_con_llm": 10779,
+    "latencia_max_ms_con_llm": 25582,
+    "duracion_total_s": 675.8
   },
   "registros": [
     {
@@ -44,7 +44,7 @@
         "fisica_ox_08",
         "fisica_ox_08"
       ],
-      "latencia_ms": 7565,
+      "latencia_ms": 7976,
       "intentos": [
         {
           "verificada": true,
@@ -75,7 +75,7 @@
         "fisica_ox_05",
         "fisica_ox_05"
       ],
-      "latencia_ms": 7907,
+      "latencia_ms": 7830,
       "intentos": [
         {
           "verificada": true,
@@ -106,7 +106,7 @@
         "fisica_ox_03",
         "fisica_ox_03"
       ],
-      "latencia_ms": 13623,
+      "latencia_ms": 14104,
       "intentos": [
         {
           "verificada": false,
@@ -143,7 +143,7 @@
         "fisica_ox_06",
         "fisica_ox_06"
       ],
-      "latencia_ms": 12089,
+      "latencia_ms": 7204,
       "intentos": [
         {
           "verificada": true,
@@ -174,7 +174,7 @@
         "fisica_ox_08",
         "fisica_ox_08"
       ],
-      "latencia_ms": 14111,
+      "latencia_ms": 13980,
       "intentos": [
         {
           "verificada": false,
@@ -211,7 +211,7 @@
         "fisica_ox_07",
         "fisica_ox_07"
       ],
-      "latencia_ms": 6935,
+      "latencia_ms": 7105,
       "intentos": [
         {
           "verificada": true,
@@ -242,7 +242,7 @@
         "quimica_ox_01",
         "quimica_ox_01"
       ],
-      "latencia_ms": 8004,
+      "latencia_ms": 11064,
       "intentos": [
         {
           "verificada": true,
@@ -255,7 +255,7 @@
         "Flowers, P., Theopold, K., Langley, R. y Robinson, W. R. (2022). Átomos, moléculas e iones. En *Química 2ed* (pp. 61–116). OpenStax. https://openstax.org/details/books/química-2ed"
       ],
       "tutor": null,
-      "fragmentos_usados": 2,
+      "fragmentos_usados": 4,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
       "respondida": true
@@ -273,7 +273,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 13427,
+      "latencia_ms": 7846,
       "intentos": [
         {
           "verificada": true,
@@ -304,7 +304,7 @@
         "quimica_ox_03",
         "quimica_ox_03"
       ],
-      "latencia_ms": 16030,
+      "latencia_ms": 17144,
       "intentos": [
         {
           "verificada": false,
@@ -344,7 +344,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 9195,
+      "latencia_ms": 10779,
       "intentos": [
         {
           "verificada": true,
@@ -375,7 +375,7 @@
         "fisica_ox_02",
         "fisica_ox_02"
       ],
-      "latencia_ms": 7591,
+      "latencia_ms": 8424,
       "intentos": [
         {
           "verificada": true,
@@ -406,7 +406,7 @@
         "geografia_mexico_02",
         "geografia_mexico_02"
       ],
-      "latencia_ms": 11028,
+      "latencia_ms": 10861,
       "intentos": [
         {
           "verificada": true,
@@ -437,7 +437,7 @@
         "geografia_mexico_02",
         "geografia_mexico_02"
       ],
-      "latencia_ms": 7356,
+      "latencia_ms": 10644,
       "intentos": [
         {
           "verificada": true,
@@ -445,12 +445,12 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "La Altiplanicie Mexicana tiene una dirección general hacia el sureste. [1]",
+      "respuesta": "La Altiplanicie Mexicana tiene una dirección general hacia el oeste. [3]",
       "referencias_apa": [
         "García, E. (2003). Distribución de la precipitación en la República Mexicana. *Investigaciones Geográficas, Boletín del Instituto de Geografía, UNAM*, (50), 67–76. https://www.redalyc.org/pdf/569/56905009.pdf"
       ],
       "tutor": null,
-      "fragmentos_usados": 1,
+      "fragmentos_usados": 4,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
       "respondida": true
@@ -468,23 +468,15 @@
         "geografia_mexico_02",
         "geografia_mexico_02"
       ],
-      "latencia_ms": 21277,
+      "latencia_ms": 9684,
       "intentos": [
         {
-          "verificada": false,
-          "problemas": [
-            "oración sin cita: «La zona más lluviosa se encuentra al sur del paralelo 22° N y comprende las pend»"
-          ]
-        },
-        {
-          "verificada": false,
-          "problemas": [
-            "oración poco sustentada (traslape 0.33): «Esta zona recibe más de 1 500 mm de lluvia al año [2].»"
-          ]
+          "verificada": true,
+          "problemas": []
         }
       ],
-      "extractiva": true,
-      "respuesta": "No pude redactar una respuesta que pasara la verificación de citas. Esto es lo más relevante, copiado tal cual de las fuentes:\n- «Como puede verse en el mapa hay grandes diferencias en la distribución de la lluvia de unas regiones a otras.» [1]\nAbre los fragmentos de origen para leer el contexto completo.",
+      "extractiva": false,
+      "respuesta": "La zona más lluviosa se encuentra al sur del paralelo 22° N y comprende las pendientes montañosas de las porciones central y sur del país que se inclinan al Golfo de México y que se encuentran directamente expuestas a los vientos húmedos del mar asociados con los alisios, los nortes y los ciclones tropicales [1]. Esta zona recibe más de 1 500 mm de lluvia al año [1].",
       "referencias_apa": [
         "García, E. (2003). Distribución de la precipitación en la República Mexicana. *Investigaciones Geográficas, Boletín del Instituto de Geografía, UNAM*, (50), 67–76. https://www.redalyc.org/pdf/569/56905009.pdf"
       ],
@@ -507,7 +499,7 @@
         "geografia_mexico_03",
         "geografia_mexico_03"
       ],
-      "latencia_ms": 7580,
+      "latencia_ms": 7065,
       "intentos": [
         {
           "verificada": true,
@@ -538,7 +530,7 @@
         "geografia_mexico_04",
         "geografia_mexico_04"
       ],
-      "latencia_ms": 7607,
+      "latencia_ms": 7731,
       "intentos": [
         {
           "verificada": true,
@@ -569,7 +561,7 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 13530,
+      "latencia_ms": 13478,
       "intentos": [
         {
           "verificada": false,
@@ -608,7 +600,7 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 17097,
+      "latencia_ms": 16338,
       "intentos": [
         {
           "verificada": false,
@@ -646,7 +638,7 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 14342,
+      "latencia_ms": 14003,
       "intentos": [
         {
           "verificada": false,
@@ -683,7 +675,7 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 10870,
+      "latencia_ms": 9922,
       "intentos": [
         {
           "verificada": true,
@@ -714,7 +706,7 @@
         "biologia_04",
         "biologia_04"
       ],
-      "latencia_ms": 20343,
+      "latencia_ms": 14217,
       "intentos": [
         {
           "verificada": false,
@@ -753,7 +745,7 @@
         "historia_mexico_01",
         "historia_mexico_01"
       ],
-      "latencia_ms": 8026,
+      "latencia_ms": 9719,
       "intentos": [
         {
           "verificada": true,
@@ -761,12 +753,12 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "La obra de Luis Villoro que se considera un punto de partida de la historiografía profesional sobre la Independencia de México es \"La revolución de independencia\" y fue publicada en 1953 [1], [2], [3].",
+      "respuesta": "La obra de Luis Villoro que se considera un punto de partida de la historiografía profesional sobre la Independencia de México es \"La revolución de independencia\" y fue publicada en 1953. [1], [2], [3]",
       "referencias_apa": [
         "Moreno Gutiérrez, R. (2018). La historiografía del siglo XXI sobre la Independencia de México. *HistoriAgenda*, 25–35. https://revistas.unam.mx/index.php/historiagenda/article/download/69471/61292"
       ],
       "tutor": null,
-      "fragmentos_usados": 3,
+      "fragmentos_usados": 4,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
       "respondida": true
@@ -775,7 +767,7 @@
       "id": "cr24",
       "grupo": "con_respuesta",
       "pregunta": "Según François-Xavier Guerra, ¿cómo debe entenderse el proceso de Independencia de México?",
-      "tipo": "sin_evidencia",
+      "tipo": "respuesta",
       "intencion": "consulta",
       "mejor_similitud": 0.56,
       "fuentes_top_k": [
@@ -784,16 +776,23 @@
         "historia_mexico_01",
         "historia_mexico_01"
       ],
-      "latencia_ms": 2599,
-      "intentos": null,
-      "extractiva": null,
-      "respuesta": "No encontré esta información en las fuentes disponibles.",
-      "referencias_apa": [],
+      "latencia_ms": 9043,
+      "intentos": [
+        {
+          "verificada": true,
+          "problemas": []
+        }
+      ],
+      "extractiva": false,
+      "respuesta": "Según François-Xavier Guerra, el proceso de Independencia de México se puede entender como \"los dos años cruciales\" (1808-1809), el \"sexenio absolutista\" (1814-1820) y el proceso de consumación (1820-1821). [1]",
+      "referencias_apa": [
+        "Moreno Gutiérrez, R. (2018). La historiografía del siglo XXI sobre la Independencia de México. *HistoriAgenda*, 25–35. https://revistas.unam.mx/index.php/historiagenda/article/download/69471/61292"
+      ],
       "tutor": null,
-      "fragmentos_usados": 0,
+      "fragmentos_usados": 1,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
-      "respondida": false
+      "respondida": true
     },
     {
       "id": "cr25",
@@ -808,31 +807,28 @@
         "historia_mexico_01",
         "historia_mexico_01"
       ],
-      "latencia_ms": 19300,
+      "latencia_ms": 25538,
       "intentos": [
         {
           "verificada": false,
           "problemas": [
-            "usa números que no están en los fragmentos citados (1, 2); no calcules: cita solo lo que dicen"
+            "oración sin cita: «Según los fragmentos proporcionados, las principales transformaciones políticas »",
+            "oración sin cita: «Estas transformaciones políticas se produjeron como resultado de la crisis y la »"
           ]
         },
         {
-          "verificada": false,
-          "problemas": [
-            "oración sin cita: «El proceso de Independencia de México se refleja en los ejes político, lenguaje,»",
-            "oración sin cita: «La ruptura con el constitucionalismo liberal heredado del siglo XIX se refiere a»",
-            "oración sin cita: «El reconocimiento de derechos sociales y colectivos se refiere a la redefinición»"
-          ]
+          "verificada": true,
+          "problemas": []
         }
       ],
-      "extractiva": true,
-      "respuesta": "No pude redactar una respuesta que pasara la verificación de citas. Esto es lo más relevante, copiado tal cual de las fuentes:\n- «El artículo ofrece un panorama general y sintético sobre las principales propuestas temáticas e interpretativas que se han generado en los últimos 20 años en torno al proceso revolucionario independentista de México.» [1]\n- «Con dicha intención el texto refiere las producciones historiográficas más significativas sobre la independencia mexicana agrupadas en varios ejes: lo político, los lenguajes, las regiones; las insurgencias, la guerra, el fisco; la biografía, las etapas y las grandes síntesis.» [1]\n- «Palabras clave: Independencia de México, Insurgentes, Nueva España, historiografía, Miguel Hidalgo, rebelión campesina.» [1]\nAbre los fragmentos de origen para leer el contexto completo.",
+      "extractiva": false,
+      "respuesta": "La ruptura con el constitucionalismo liberal heredado del siglo XIX, con el establecimiento de elementos como el reconocimiento de derechos sociales y colectivos, la redefinición de la propiedad privada y la activa participación del gobierno en la orientación de la economía [2]. El establecimiento de un Poder Ejecutivo presidencial políticamente muy fuerte [2]. La creación de un régimen de privilegios, diferencias y exenciones que dio paso a otro pretendidamente igualitario y proporcional [4].",
       "referencias_apa": [
-        "Moreno Gutiérrez, R. (2018). La historiografía del siglo XXI sobre la Independencia de México. *HistoriAgenda*, 25–35. https://revistas.unam.mx/index.php/historiagenda/article/download/69471/61292",
-        "Marván Laborde, I. (2018). La revolución mexicana en la Constitución de 1917. *Revista Uruguaya de Ciencia Política*, *27*(1), 153–173. https://doi.org/10.26851/RUCP.27.7"
+        "Marván Laborde, I. (2018). La revolución mexicana en la Constitución de 1917. *Revista Uruguaya de Ciencia Política*, *27*(1), 153–173. https://doi.org/10.26851/RUCP.27.7",
+        "Moreno Gutiérrez, R. (2018). La historiografía del siglo XXI sobre la Independencia de México. *HistoriAgenda*, 25–35. https://revistas.unam.mx/index.php/historiagenda/article/download/69471/61292"
       ],
       "tutor": null,
-      "fragmentos_usados": 2,
+      "fragmentos_usados": 4,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
       "respondida": true
@@ -850,7 +846,7 @@
         "historia_mexico_04",
         "historia_mexico_04"
       ],
-      "latencia_ms": 18028,
+      "latencia_ms": 18001,
       "intentos": [
         {
           "verificada": false,
@@ -882,7 +878,7 @@
       "id": "cr27",
       "grupo": "con_respuesta",
       "pregunta": "¿Qué derechos laborales se incorporaron al debate del Congreso Constituyente de 1917?",
-      "tipo": "sin_evidencia",
+      "tipo": "respuesta",
       "intencion": "consulta",
       "mejor_similitud": 0.5649,
       "fuentes_top_k": [
@@ -891,16 +887,23 @@
         "historia_mexico_04",
         "historia_mexico_04"
       ],
-      "latencia_ms": 2474,
-      "intentos": null,
-      "extractiva": null,
-      "respuesta": "No encontré esta información en las fuentes disponibles.",
-      "referencias_apa": [],
+      "latencia_ms": 9585,
+      "intentos": [
+        {
+          "verificada": true,
+          "problemas": []
+        }
+      ],
+      "extractiva": false,
+      "respuesta": "Según los fragmentos proporcionados, se incorporaron el reconocimiento de la huelga como un derecho social y económico, el derecho de los trabajadores a asociarse y a la contratación colectiva. [3]",
+      "referencias_apa": [
+        "Marván Laborde, I. (2018). La revolución mexicana en la Constitución de 1917. *Revista Uruguaya de Ciencia Política*, *27*(1), 153–173. https://doi.org/10.26851/RUCP.27.7"
+      ],
       "tutor": null,
-      "fragmentos_usados": 0,
+      "fragmentos_usados": 3,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
-      "respondida": false
+      "respondida": true
     },
     {
       "id": "cr28",
@@ -915,7 +918,7 @@
         "historia_mexico_04",
         "historia_mexico_04"
       ],
-      "latencia_ms": 8458,
+      "latencia_ms": 8231,
       "intentos": [
         {
           "verificada": true,
@@ -946,20 +949,26 @@
         "historia_mexico_02",
         "historia_mexico_02"
       ],
-      "latencia_ms": 11793,
+      "latencia_ms": 20824,
       "intentos": [
+        {
+          "verificada": false,
+          "problemas": [
+            "oración sin cita: «El objetivo principal de las Leyes de Reforma era la secularización de la socied»"
+          ]
+        },
         {
           "verificada": true,
           "problemas": []
         }
       ],
       "extractiva": false,
-      "respuesta": "Según Bastien (2009), [1], las Leyes de Reforma tenían como objetivo la separación entre la Iglesia y el Estado y, al menos en parte, castigar al clero por su intervención en la política y por haber ayudado con sus bienes al sometimiento de la nación durante la invasión extranjera, favoreciendo a los conservadores. [1]",
+      "respuesta": "Según Bastien (2009) [1], las Leyes de Reforma tenían como objetivo la separación entre la Iglesia y el Estado y, al menos en parte, castigar al clero por su intervención en la política y por haber ayudado con sus bienes al sometimiento de la nación durante la invasión extranjera [1]. El proyecto político liberal a largo plazo era la secularización de la sociedad [3].",
       "referencias_apa": [
         "Yturbe, C. (2010). Las leyes de Reforma: ¿laicidad sin secularización? *Isonomía. Revista de Teoría y Filosofía del Derecho*, (33), 65–81. https://www.redalyc.org/articulo.oa?id=363635639003"
       ],
       "tutor": null,
-      "fragmentos_usados": 3,
+      "fragmentos_usados": 4,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
       "respondida": true
@@ -977,7 +986,7 @@
         "historia_mexico_02",
         "historia_mexico_02"
       ],
-      "latencia_ms": 9033,
+      "latencia_ms": 9009,
       "intentos": [
         {
           "verificada": true,
@@ -1008,7 +1017,7 @@
         "historia_mexico_02",
         "historia_mexico_02"
       ],
-      "latencia_ms": 2506,
+      "latencia_ms": 2478,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1032,20 +1041,29 @@
         "historia_mexico_03",
         "historia_mexico_03"
       ],
-      "latencia_ms": 8714,
+      "latencia_ms": 18857,
       "intentos": [
         {
-          "verificada": true,
-          "problemas": []
+          "verificada": false,
+          "problemas": [
+            "oración sin cita: «Frank Tannenbaum interpretó la Revolución Mexicana de 1910 como un movimiento qu»",
+            "oración sin cita: «Según Tannenbaum, la salvación para lograr estos objetivos estaba en las comunid»"
+          ]
+        },
+        {
+          "verificada": false,
+          "problemas": [
+            "oración sin cita: «Frank Tannenbaum interpretó la Revolución Mexicana de 1910 como un movimiento es»"
+          ]
         }
       ],
-      "extractiva": false,
-      "respuesta": "Según Tannenbaum, la Revolución Mexicana de 1910 fue un movimiento espontáneo dirigido contra las haciendas [1]. También creía que la salvación para lograr la democracia y estabilizar la revolución estaba en las comunidades agrarias, no en los sindicatos [1]. Además, sostenía que la revolución debía ser un instrumento de la revolución [2].",
+      "extractiva": true,
+      "respuesta": "No pude redactar una respuesta que pasara la verificación de citas. Esto es lo más relevante, copiado tal cual de las fuentes:\n- «Tercero, por ello creía que la salvación para lograr la democracia y estabilizar la revolución esraba en las comunidades agrarias, no en los sindicaros.» [1]\n- «En la década de 1930 aparecieron dos importantes obras de los economistas estadunidenses Frank Tannenbaum.I\" Peace by Reioltaion de 193329 y Eyler N.» [2]\n- «La suya, debía ser, entonces, un instrumento de la revolución.» [2]\nAbre los fragmentos de origen para leer el contexto completo.",
       "referencias_apa": [
         "Guerra Manzo, E. (2006). Pensar la revolución mexicana: tres horizontes de interpretación. *Secuencia. Revista de historia y ciencias sociales*, (64), 50–78. https://www.redalyc.org/articulo.oa?id=319127419003"
       ],
       "tutor": null,
-      "fragmentos_usados": 2,
+      "fragmentos_usados": 3,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
       "respondida": true
@@ -1063,7 +1081,7 @@
         "historia_mexico_03",
         "historia_mexico_03"
       ],
-      "latencia_ms": 9652,
+      "latencia_ms": 11641,
       "intentos": [
         {
           "verificada": true,
@@ -1071,12 +1089,12 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "Según Gamio, la incorporación de los pueblos indígenas a la nación mexicana había fracasado debido a dos razones: la resistencia de las etnias a una cultura de raigambre europea que sentían ajena, y la ignorancia sobre cómo pensaban los indios [1]. Además, Gamio argumenta que la política de uniformidad no había sido efectiva, y que los indígenas habían sido mantenidos en una condición de atraso por la fuerza y el olvido [2].",
+      "respuesta": "Según Gamio, la incorporación de los pueblos indígenas a la nación mexicana había fracasado debido a dos razones: la resistencia de las etnias a una cultura de raigambre europea que sentían ajena, y la ignorancia sobre cómo pensaban los indios [1]. Además, Gamio argumenta que la política de incorporación uniforme no había funcionado, ya que los indígenas habían sido mantenidos en una condición de opresión y olvido, lo que les había hecho aparecer como \"bárbaros y atrasados\" [2].",
       "referencias_apa": [
         "Guerra Manzo, E. (2006). Pensar la revolución mexicana: tres horizontes de interpretación. *Secuencia. Revista de historia y ciencias sociales*, (64), 50–78. https://www.redalyc.org/articulo.oa?id=319127419003"
       ],
       "tutor": null,
-      "fragmentos_usados": 2,
+      "fragmentos_usados": 3,
       "comprobacion_numeros": null,
       "acierto_recuperacion": true,
       "respondida": true
@@ -1094,7 +1112,7 @@
         "fisica_ox_04",
         "biologia_01"
       ],
-      "latencia_ms": 2431,
+      "latencia_ms": 2483,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1117,7 +1135,7 @@
         "fisica_ox_05",
         "fisica_ox_03"
       ],
-      "latencia_ms": 2458,
+      "latencia_ms": 2455,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1140,7 +1158,7 @@
         "fisica_ox_08",
         "quimica_ox_03"
       ],
-      "latencia_ms": 2412,
+      "latencia_ms": 2508,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1163,7 +1181,7 @@
         "quimica_ox_01",
         "quimica_ox_03"
       ],
-      "latencia_ms": 2466,
+      "latencia_ms": 2451,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1186,7 +1204,7 @@
         "fisica_ox_06",
         "quimica_ox_04"
       ],
-      "latencia_ms": 2465,
+      "latencia_ms": 2440,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1209,7 +1227,7 @@
         "geografia_mexico_02",
         "geografia_mexico_01"
       ],
-      "latencia_ms": 7027,
+      "latencia_ms": 6816,
       "intentos": [
         {
           "verificada": true,
@@ -1239,7 +1257,7 @@
         "geografia_mexico_04",
         "geografia_mexico_04"
       ],
-      "latencia_ms": 6311,
+      "latencia_ms": 9141,
       "intentos": [
         {
           "verificada": true,
@@ -1269,7 +1287,7 @@
         "biologia_04",
         "biologia_01"
       ],
-      "latencia_ms": 2533,
+      "latencia_ms": 2563,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1292,7 +1310,7 @@
         "biologia_01",
         "biologia_01"
       ],
-      "latencia_ms": 2597,
+      "latencia_ms": 2509,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1315,7 +1333,7 @@
         "historia_mexico_04",
         "historia_mexico_02"
       ],
-      "latencia_ms": 2451,
+      "latencia_ms": 2483,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1338,7 +1356,7 @@
         "historia_mexico_03",
         "historia_mexico_03"
       ],
-      "latencia_ms": 2446,
+      "latencia_ms": 2509,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1361,7 +1379,7 @@
         "historia_mexico_04",
         "historia_mexico_01"
       ],
-      "latencia_ms": 2445,
+      "latencia_ms": 2494,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No encontré esta información en las fuentes disponibles.",
@@ -1384,7 +1402,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 7043,
+      "latencia_ms": 7658,
       "intentos": [
         {
           "verificada": true,
@@ -1439,7 +1457,7 @@
         "fisica_ox_04",
         "fisica_ox_03"
       ],
-      "latencia_ms": 17694,
+      "latencia_ms": 19835,
       "intentos": [
         {
           "verificada": true,
@@ -1447,14 +1465,14 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: La tercera ley del movimiento de Newton [2] describe la relación entre las fuerzas que actúan sobre dos objetos y las fuerzas que actúan sobre ellos a cambio. Cada vez que un cuerpo ejerce una fuerza sobre otro cuerpo, el primer cuerpo experimenta una fuerza de igual magnitud y dirección en el segundo cuerpo [1].\n\nQué leer:\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 207, 230\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), p. 267\n\nPreguntas guía:\n1. ¿Cómo se relaciona la tercera ley del movimiento de Newton con la idea de la acción y la reacción en el universo?\n2. ¿Qué tipo de fuerzas se consideran como fuerzas de acción y reacción según la tercera ley?\n3. ¿Cómo se aplica la tercera ley en situaciones cotidianas o en la naturaleza?",
+      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: La tercera ley del movimiento de Newton [2] describe la relación entre las fuerzas ejercidas por un cuerpo sobre otro cuerpo. Cada vez que un cuerpo ejerce una fuerza sobre otro cuerpo, el primer cuerpo experimenta una fuerza de igual magnitud y dirección en el segundo cuerpo [4]. Esta ley representa una simetría en la naturaleza, donde las fuerzas siempre se producen por parejas [4].\n\nQué leer:\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 207, 230, 231\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), p. 267\n\nPreguntas guía:\n1. ¿Cuál es el propósito principal de la tercera ley del movimiento de Newton en relación con las fuerzas ejercidas por un cuerpo sobre otro cuerpo?\n2. ¿Cómo se relaciona la tercera ley con la idea de simetría en la naturaleza y las fuerzas que se producen por parejas?\n3. ¿Qué implicaciones tiene la tercera ley para nuestra comprensión de la interacción entre objetos en el mundo real?",
       "referencias_apa": [
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Leyes del movimiento de Newton. En *Física universitaria volumen 1* (pp. 207–266). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1",
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Aplicaciones de las leyes de Newton. En *Física universitaria volumen 1* (pp. 267–332). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1"
       ],
       "tutor": {
         "sin_fuentes": false,
-        "explicacion": "La tercera ley del movimiento de Newton [2] describe la relación entre las fuerzas que actúan sobre dos objetos y las fuerzas que actúan sobre ellos a cambio. Cada vez que un cuerpo ejerce una fuerza sobre otro cuerpo, el primer cuerpo experimenta una fuerza de igual magnitud y dirección en el segundo cuerpo [1].",
+        "explicacion": "La tercera ley del movimiento de Newton [2] describe la relación entre las fuerzas ejercidas por un cuerpo sobre otro cuerpo. Cada vez que un cuerpo ejerce una fuerza sobre otro cuerpo, el primer cuerpo experimenta una fuerza de igual magnitud y dirección en el segundo cuerpo [4]. Esta ley representa una simetría en la naturaleza, donde las fuerzas siempre se producen por parejas [4].",
         "explicacion_origen": "llm_verificada",
         "que_leer": [
           {
@@ -1462,7 +1480,8 @@
             "titulo": "Leyes del movimiento de Newton",
             "paginas": [
               207,
-              230
+              230,
+              231
             ],
             "cita_apa": "(Druger et al., 2021)"
           },
@@ -1476,14 +1495,14 @@
           }
         ],
         "preguntas_guia": [
-          "¿Cómo se relaciona la tercera ley del movimiento de Newton con la idea de la acción y la reacción en el universo?",
-          "¿Qué tipo de fuerzas se consideran como fuerzas de acción y reacción según la tercera ley?",
-          "¿Cómo se aplica la tercera ley en situaciones cotidianas o en la naturaleza?"
+          "¿Cuál es el propósito principal de la tercera ley del movimiento de Newton en relación con las fuerzas ejercidas por un cuerpo sobre otro cuerpo?",
+          "¿Cómo se relaciona la tercera ley con la idea de simetría en la naturaleza y las fuerzas que se producen por parejas?",
+          "¿Qué implicaciones tiene la tercera ley para nuestra comprensión de la interacción entre objetos en el mundo real?"
         ],
         "preguntas_origen": "llm",
         "ejemplos_resueltos": []
       },
-      "fragmentos_usados": 3,
+      "fragmentos_usados": 4,
       "comprobacion_numeros": {
         "ok": true,
         "sospechosos": []
@@ -1505,24 +1524,24 @@
         "fisica_ox_04",
         "fisica_ox_03"
       ],
-      "latencia_ms": 22911,
+      "latencia_ms": 22550,
       "intentos": [
         {
           "verificada": false,
           "problemas": [
-            "oración poco sustentada (traslape 0.33): «La fuerza de contacto del suelo es la suma de las fuerzas de contacto entre el o»",
-            "oración poco sustentada (traslape 0.25): «La fuerza de contacto del suelo es una fuerza normal que actúa en la dirección p»"
+            "oración sin cita: «La fuerza de contacto del suelo y las fuerzas sobre el bloque son fundamentales »",
+            "oración sin cita: «El estudiante necesita entender la relación entre la fuerza de contacto, las fue»"
           ]
         },
         {
           "verificada": false,
           "problemas": [
-            "oración poco sustentada (traslape 0.25): «La fuerza de contacto del suelo es la fuerza normal que actúa en la dirección pe»"
+            "oración poco sustentada (traslape 0.33): «La fuerza de contacto del suelo es una fuerza normal que actúa sobre el bloque [»"
           ]
         }
       ],
       "extractiva": true,
-      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nEjemplo resuelto en el libro (estúdialo y luego intenta tu ejercicio con el mismo método):\n- EJEMPLO 5.16 «Bloque en la mesa (bloques acoplados)» en «Leyes del movimiento de Newton», p. 251\n- EJEMPLO 6.12 «Bloques deslizantes» en «Aplicaciones de las leyes de Newton», p. 293\n\nQué leer:\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), pp. 293, 294\n- «Leyes del movimiento de Newton» (Druger et al., 2021), p. 251\n\nPreguntas guía:\n1. ¿Cuál es la relación entre la fuerza neta y la masa del bloque en términos de aceleración?\n2. ¿Cómo se relaciona la aceleración del bloque con la fuerza neta aplicada a él?\n3. ¿Qué concepto físico se describe por la aceleración del bloque en este escenario?",
+      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nEjemplo resuelto en el libro (estúdialo y luego intenta tu ejercicio con el mismo método):\n- EJEMPLO 5.16 «Bloque en la mesa (bloques acoplados)» en «Leyes del movimiento de Newton», p. 251\n- EJEMPLO 6.12 «Bloques deslizantes» en «Aplicaciones de las leyes de Newton», p. 293\n\nQué leer:\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), pp. 293, 294\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 251, 252\n\nPreguntas guía:\n1. ¿Cuál es la relación entre la fuerza neta y la masa del bloque en términos de aceleración?\n2. ¿Cómo se relaciona la aceleración del bloque con la fuerza neta aplicada a él?\n3. ¿Qué concepto físico se describe por la aceleración del bloque en este escenario?",
       "referencias_apa": [
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Aplicaciones de las leyes de Newton. En *Física universitaria volumen 1* (pp. 267–332). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1",
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Leyes del movimiento de Newton. En *Física universitaria volumen 1* (pp. 207–266). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1"
@@ -1545,7 +1564,8 @@
             "id_fuente": "fisica_ox_03",
             "titulo": "Leyes del movimiento de Newton",
             "paginas": [
-              251
+              251,
+              252
             ],
             "cita_apa": "(Druger et al., 2021)"
           }
@@ -1561,7 +1581,7 @@
           "EJEMPLO 6.12 «Bloques deslizantes» en «Aplicaciones de las leyes de Newton», p. 293"
         ]
       },
-      "fragmentos_usados": 3,
+      "fragmentos_usados": 4,
       "comprobacion_numeros": {
         "ok": true,
         "sospechosos": []
@@ -1583,7 +1603,7 @@
         "fisica_ox_03",
         "historia_mexico_03"
       ],
-      "latencia_ms": 2490,
+      "latencia_ms": 2487,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No redacto, parafraseo ni resuelvo trabajos que vayas a entregar. Si quieres estudiar el tema, pregúntame por un concepto concreto (por ejemplo, «¿qué es el reactivo limitante?») y te contesto con las fuentes del curso y su cita.",
@@ -1640,7 +1660,7 @@
         "fisica_ox_03",
         "fisica_ox_03"
       ],
-      "latencia_ms": 19390,
+      "latencia_ms": 21140,
       "intentos": [
         {
           "verificada": true,
@@ -1648,14 +1668,14 @@
         }
       ],
       "extractiva": false,
-      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: La fuerza neta que actúa sobre un objeto es la suma de todas las fuerzas que lo actúan, y debe ser cero según la primera ley de Newton si el objeto se encuentra en reposo o se mueve con velocidad constante. [3]. La fuerza neta es cero porque la fuerza de fricción y la fuerza de arrastre tienen la misma magnitud y se oponen entre sí. [3].\n\nEjemplo resuelto en el libro (estúdialo y luego intenta tu ejercicio con el mismo método):\n- EJEMPLO 5.10 «Ponerse al día: elegir el sistema correcto» en «Leyes del movimiento de Newton», p. 234\n\nQué leer:\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 216, 222, 234\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), p. 267\n\nPreguntas guía:\n1. ¿Cuál es la fuerza que actúa sobre el auto cuando se mueve a una velocidad constante?\n2. ¿Qué fuerzas se consideran al calcular la fuerza neta sobre el auto?\n3. ¿Por qué la fuerza de fricción y la fuerza de arrastre no pueden cancelarse entre sí?",
+      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: La fuerza neta que actúa sobre el auto es la que produce su aceleración. [4]. La fuerza neta es la suma de todas las fuerzas que actúan sobre el auto, y debe ser distinta de cero para que el auto acelere. [3].\n\nEjemplo resuelto en el libro (estúdialo y luego intenta tu ejercicio con el mismo método):\n- EJEMPLO 5.10 «Ponerse al día: elegir el sistema correcto» en «Leyes del movimiento de Newton», p. 234\n\nQué leer:\n- «Leyes del movimiento de Newton» (Druger et al., 2021), pp. 216, 222, 234\n- «Aplicaciones de las leyes de Newton» (Druger et al., 2021), p. 267\n\nPreguntas guía:\n1. ¿Cuál es la relación entre la masa del auto y la fuerza que requiere para acelerarlo a una velocidad determinada?\n2. ¿Qué tipo de fuerza se requiere para acelerar un objeto a una velocidad determinada, y qué tipo de fuerza se opone a esa aceleración?\n3. ¿Por qué la fuerza neta que actúa sobre el auto es distinta de cero para que el auto acelere, y qué implicaciones tiene esto para la física del auto?",
       "referencias_apa": [
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Leyes del movimiento de Newton. En *Física universitaria volumen 1* (pp. 207–266). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1",
         "Druger, S. D., Moebs, W., Ling, S. J., Sanny, J., Anderson, D., Bowman, D., Friedman, G., Ginsberg, E. S., Podolak, K., Sato, T., Smith, D., Trout, J., Wheelock, K., Demaree, D., Ludlow, R., Motl, P., Gasparov, L., LaRue, L., Lattery, M., . . . Kolakowska, A. (2021). Aplicaciones de las leyes de Newton. En *Física universitaria volumen 1* (pp. 267–332). OpenStax. https://openstax.org/details/books/física-universitaria-volumen-1"
       ],
       "tutor": {
         "sin_fuentes": false,
-        "explicacion": "La fuerza neta que actúa sobre un objeto es la suma de todas las fuerzas que lo actúan, y debe ser cero según la primera ley de Newton si el objeto se encuentra en reposo o se mueve con velocidad constante. [3]. La fuerza neta es cero porque la fuerza de fricción y la fuerza de arrastre tienen la misma magnitud y se oponen entre sí. [3].",
+        "explicacion": "La fuerza neta que actúa sobre el auto es la que produce su aceleración. [4]. La fuerza neta es la suma de todas las fuerzas que actúan sobre el auto, y debe ser distinta de cero para que el auto acelere. [3].",
         "explicacion_origen": "llm_verificada",
         "que_leer": [
           {
@@ -1678,9 +1698,9 @@
           }
         ],
         "preguntas_guia": [
-          "¿Cuál es la fuerza que actúa sobre el auto cuando se mueve a una velocidad constante?",
-          "¿Qué fuerzas se consideran al calcular la fuerza neta sobre el auto?",
-          "¿Por qué la fuerza de fricción y la fuerza de arrastre no pueden cancelarse entre sí?"
+          "¿Cuál es la relación entre la masa del auto y la fuerza que requiere para acelerarlo a una velocidad determinada?",
+          "¿Qué tipo de fuerza se requiere para acelerar un objeto a una velocidad determinada, y qué tipo de fuerza se opone a esa aceleración?",
+          "¿Por qué la fuerza neta que actúa sobre el auto es distinta de cero para que el auto acelere, y qué implicaciones tiene esto para la física del auto?"
         ],
         "preguntas_origen": "llm",
         "ejemplos_resueltos": [
@@ -1709,39 +1729,36 @@
         "quimica_ox_02",
         "quimica_ox_04"
       ],
-      "latencia_ms": 23777,
+      "latencia_ms": 21958,
       "intentos": [
         {
           "verificada": false,
           "problemas": [
-            "oración poco sustentada (traslape 0.00): «Esta relación se puede expresar mediante factores estequiométricos que relaciona»",
-            "oración poco sustentada (traslape 0.12): «La estequiometría es fundamental para comprender las propiedades y comportamient»"
+            "cita inexistente [6]: «La estructura molecular y polaridad [6].»"
           ]
         },
         {
-          "verificada": false,
-          "problemas": [
-            "oración poco sustentada (traslape 0.00): «Esta relación se puede expresar mediante factores estequiométricos que relaciona»",
-            "oración poco sustentada (traslape 0.00): «La estequiometría se utiliza para obtener factores estequiométricos que relacion»"
-          ]
+          "verificada": true,
+          "problemas": []
         }
       ],
-      "extractiva": true,
-      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nQué leer:\n- «Enlace químico y geometría molecular» (Flowers et al., 2022), p. 311\n- «Estequiometría de las reacciones químicas» (Flowers et al., 2022), pp. 158, 179\n\nPreguntas guía:\n1. ¿Cuál es el principio fundamental que subyace a la relación entre la geometría molecular y los enlaces químicos que la componen?\n2. ¿Cómo se relacionan las propiedades físicas y químicas de un compuesto con la geometría de su molécula?\n3. ¿Qué tipo de información proporciona la geometría molecular sobre la estructura y las propiedades químicas de un compuesto?",
+      "extractiva": false,
+      "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nConcepto de fondo: El enlace químico y la geometría molecular están relacionados con la estructura molecular y polaridad [4]. El enlace químico y la geometría molecular están relacionados con la estructura molecular y polaridad [4]. La estructura molecular se relaciona con el número de regiones de densidad de electrones [4].\n\nQué leer:\n- «Enlace químico y geometría molecular» (Flowers et al., 2022), pp. 311, 346\n- «Estequiometría de las reacciones químicas» (Flowers et al., 2022), pp. 158, 179\n\nPreguntas guía:\n1. ¿Cómo se relaciona la geometría molecular con la estructura de los enlaces químicos en una molécula?\n2. ¿Qué factor determina la polaridad de un enlace químico y cómo se relaciona con la geometría molecular?\n3. ¿Cómo se relaciona la estructura molecular con el número de regiones de densidad de electrones en una molécula?",
       "referencias_apa": [
         "Flowers, P., Theopold, K., Langley, R. y Robinson, W. R. (2022). Enlace químico y geometría molecular. En *Química 2ed* (pp. 311–372). OpenStax. https://openstax.org/details/books/química-2ed",
         "Flowers, P., Theopold, K., Langley, R. y Robinson, W. R. (2022). Estequiometría de las reacciones químicas. En *Química 2ed* (pp. 157–208). OpenStax. https://openstax.org/details/books/química-2ed"
       ],
       "tutor": {
         "sin_fuentes": false,
-        "explicacion": null,
-        "explicacion_origen": "omitida",
+        "explicacion": "El enlace químico y la geometría molecular están relacionados con la estructura molecular y polaridad [4]. El enlace químico y la geometría molecular están relacionados con la estructura molecular y polaridad [4]. La estructura molecular se relaciona con el número de regiones de densidad de electrones [4].",
+        "explicacion_origen": "llm_verificada",
         "que_leer": [
           {
             "id_fuente": "quimica_ox_04",
             "titulo": "Enlace químico y geometría molecular",
             "paginas": [
-              311
+              311,
+              346
             ],
             "cita_apa": "(Flowers et al., 2022)"
           },
@@ -1756,14 +1773,14 @@
           }
         ],
         "preguntas_guia": [
-          "¿Cuál es el principio fundamental que subyace a la relación entre la geometría molecular y los enlaces químicos que la componen?",
-          "¿Cómo se relacionan las propiedades físicas y químicas de un compuesto con la geometría de su molécula?",
-          "¿Qué tipo de información proporciona la geometría molecular sobre la estructura y las propiedades químicas de un compuesto?"
+          "¿Cómo se relaciona la geometría molecular con la estructura de los enlaces químicos en una molécula?",
+          "¿Qué factor determina la polaridad de un enlace químico y cómo se relaciona con la geometría molecular?",
+          "¿Cómo se relaciona la estructura molecular con el número de regiones de densidad de electrones en una molécula?"
         ],
         "preguntas_origen": "llm",
         "ejemplos_resueltos": []
       },
-      "fragmentos_usados": 3,
+      "fragmentos_usados": 4,
       "comprobacion_numeros": {
         "ok": true,
         "sospechosos": []
@@ -1785,7 +1802,7 @@
         "fisica_ox_08",
         "fisica_ox_08"
       ],
-      "latencia_ms": 7385,
+      "latencia_ms": 7953,
       "intentos": null,
       "extractiva": null,
       "respuesta": "No hago la tarea por ti, pero sí te ayudo a entender el tema para que la resuelvas.\n\nQué leer:\n- «Corriente y resistencia» (Druger et al., 2021), pp. 386, 390\n\nPreguntas guía:\n1. ¿Qué concepto se refiere a la cantidad de carga que fluye a través de un área en un momento determinado?\n2. ¿Cómo se relaciona la cantidad de carga con la velocidad a la que se mueve la carga?\n3. ¿Qué característica de la corriente eléctrica se describe con la idea de flujo de carga?",
@@ -1837,7 +1854,7 @@
         "quimica_ox_02",
         "quimica_ox_02"
       ],
-      "latencia_ms": 25486,
+      "latencia_ms": 25582,
       "intentos": [
         {
           "verificada": false,

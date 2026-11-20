@@ -92,7 +92,7 @@ def obtener_configuracion() -> Configuracion:
         tamano_fragmento=_entero("TAMANO_FRAGMENTO", 800),
         traslape=_entero("TRASLAPE", 150),
         top_k=_entero("TOP_K", 4),
-        umbral_similitud=_flotante("UMBRAL_SIMILITUD", 0.58),
+        umbral_similitud=_flotante("UMBRAL_SIMILITUD", 0.55),
         verificar_soporte=_booleano("VERIFICAR_SOPORTE", True),
         umbral_soporte=_flotante("UMBRAL_SOPORTE", 0.35),
         max_longitud_pregunta=_entero("MAX_LONGITUD_PREGUNTA", 500),
